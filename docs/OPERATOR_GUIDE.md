@@ -6,7 +6,7 @@
 
 Open **Check my event**. Choose the organizer reference first, then the listing or announcement attendees are using. Enter a supported URL or paste the original wording for each. For an English poster, use **Sources → Read poster** and review flagged lines before saving the transcription.
 
-![Organizer evidence desk comparing the two archived Bengaluru venue claims](media/evidence-desk.png)
+![Organizer evidence desk comparing the two archived Bengaluru venue claims](media/workbench-live.webp)
 
 The screenshot shows the archived Bengaluru case. On your own audit, open the highest-priority field and read both excerpts and dates.
 

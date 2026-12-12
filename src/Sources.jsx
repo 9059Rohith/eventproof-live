@@ -70,23 +70,25 @@ function Editor({ side, source, act, busy }) {
         </details>
       )}
       <div className="modes">
-        {[
-          ['paste', FileText, 'Paste text'],
-          ['url', Link, 'Import URL'],
-          ['ocr', ScanLine, 'Read poster'],
-        ].map(([k, Icon, l]) => (
-          <button
-            key={k}
-            className={mode === k ? 'chip active' : 'chip'}
-            onClick={() => {
-              setMode(k);
-              setError('');
-            }}
-          >
-            <Icon size={15} />
-            {l}
-          </button>
-        ))}
+        {
+          /** @type {[string, import('lucide-react').LucideIcon, string][]} */ ([
+            ['paste', FileText, 'Paste text'],
+            ['url', Link, 'Import URL'],
+            ['ocr', ScanLine, 'Read poster'],
+          ]).map(([k, Icon, l]) => (
+            <button
+              key={k}
+              className={mode === k ? 'chip active' : 'chip'}
+              onClick={() => {
+                setMode(k);
+                setError('');
+              }}
+            >
+              <Icon size={15} />
+              {l}
+            </button>
+          ))
+        }
       </div>
       {mode === 'url' ? (
         <label>

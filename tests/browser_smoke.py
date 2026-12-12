@@ -3,6 +3,7 @@
 import argparse
 from urllib.parse import urlparse
 import io
+import json
 import re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -120,6 +121,11 @@ def run(base):
         with guest.expect_download() as event:
             guest.get_by_role("link", name="Download calendar").click()
         assert "DTSTART:20261214T033000Z" in Path(event.value.path()).read_text()
+        with page.expect_download() as receipt_download:
+            btn("Download verification receipt").click()
+        receipt = json.loads(Path(receipt_download.value.path()).read_text(encoding="utf-8"))
+        assert receipt["guide"]["status"] == "Verified" and receipt["calendar"]["status"] == "Verified"
+        assert receipt["edition"] == 1 and "owner" not in receipt
         btn("Verify outputs").click()
         btn("Run audit").click()
         expect(page.get_by_text("Source check finished")).to_be_visible()

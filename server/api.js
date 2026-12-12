@@ -4,6 +4,14 @@ import { publicSession, listPublishedSessions, sessionUID } from './sessions.js'
 import { pilotReport, publicAuditSummary, recordInteraction } from './operations.js';
 import { readCase, saveCase } from './store.js';
 import { calendar } from './calendar.js';
+import { answerQuestion } from './assistant.js';
+import { gmailStatus, startGoogle, finishGoogle, disconnectGoogle, searchGoogle } from './gmail.js';
+import {
+  whatsappStatus,
+  verifyWhatsAppSubscription,
+  receiveWhatsApp,
+  rawWebhook,
+} from './whatsapp.js';
 const validId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const buckets = new Map();
 function rate(req) {
@@ -63,6 +71,15 @@ export async function api(req, res) {
       path = u.searchParams.get('route') || u.pathname.replace(/^\/api\/?/, '');
     if (req.method === 'GET' && path === 'health')
       return send(200, { status: 'ok', service: 'EventProof', version: '1.0.0' });
+    if (path === 'integrations/gmail/callback' && req.method === 'GET')
+      return await finishGoogle(u, req, res);
+    if (path === 'integrations/whatsapp' && req.method === 'GET')
+      return send(200, verifyWhatsAppSubscription(u.searchParams), 'text/plain; charset=utf-8');
+    if (path === 'integrations/whatsapp' && req.method === 'POST')
+      return send(
+        200,
+        await receiveWhatsApp(await rawWebhook(req), req.headers['x-hub-signature-256']),
+      );
     const post = req.method === 'POST';
     if (!post && req.method !== 'GET') fail(405, 'Unsupported method.');
     if (post) {
@@ -126,6 +143,15 @@ export async function api(req, res) {
     if (!canEdit)
       fail(403, 'Organizer access required. Use the browser that created this workspace.');
     if (!post && !action) return send(200, desk(rec.data));
+    if (!post && action === 'integrations')
+      return send(200, {
+        gmail: await gmailStatus(id),
+        whatsapp: whatsappStatus(id),
+        openai: {
+          configured: Boolean(process.env.OPENAI_API_KEY),
+          model: process.env.EVENTPROOF_OPENAI_MODEL || 'gpt-4.1-mini',
+        },
+      });
     if (!post && action === 'report') return send(200, await pilotReport(rec.data));
     if (!post && action === 'observation') {
       const item = rec.data.observationRecords?.[u.searchParams.get('id')];
@@ -134,6 +160,38 @@ export async function api(req, res) {
     }
     if (!post || !action) fail(405, 'Unsupported method.');
     const payload = await input(req);
+    if (action === 'gmail-connect') return send(200, await startGoogle(id, res));
+    if (action === 'gmail-disconnect') return send(200, await disconnectGoogle(id));
+    if (action === 'gmail-search')
+      return send(200, { messages: await searchGoogle(id, payload.query) });
+    if (action === 'assistant') {
+      if (!String(req.headers.accept || '').includes('application/x-ndjson'))
+        return send(
+          200,
+          await answerQuestion(rec.data, payload, undefined, { fetchMail: searchGoogle }),
+        );
+      res.writeHead(200, {
+        'content-type': 'application/x-ndjson; charset=utf-8',
+        'cache-control': 'no-store, no-transform',
+        'x-content-type-options': 'nosniff',
+      });
+      const emit = (event) => {
+        if (!res.destroyed) res.write(JSON.stringify(event) + '\n');
+      };
+      try {
+        const result = await answerQuestion(rec.data, payload, emit, { fetchMail: searchGoogle });
+        emit({ type: 'done', result });
+      } catch (error) {
+        emit({
+          type: 'error',
+          text:
+            error instanceof Problem
+              ? error.message
+              : 'The assistant could not finish this request.',
+        });
+      }
+      return res.end();
+    }
     if (action === 'review') {
       checkRevision(rec.data, payload);
       return send(200, runReview(rec.data));

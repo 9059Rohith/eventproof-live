@@ -11,9 +11,7 @@ export async function request(path, options = {}) {
   });
   const data = await res.json().catch(() => ({ error: 'Unexpected server response.' }));
   if (!res.ok) {
-    const err = new Error(data.error || 'Request failed.');
-    err.status = res.status;
-    throw err;
+    throw Object.assign(new Error(data.error || 'Request failed.'), { status: res.status });
   }
   return data;
 }

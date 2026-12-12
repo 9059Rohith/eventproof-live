@@ -46,6 +46,28 @@ A Sessionize endpoint ID plus provider session ID identifies a workshop. Its dra
 
 Practice is the default. Real-event reporting requires explicit enrollment and records eligible actions for the enrolled event. An intentional, consented directions or calendar action can qualify. Opening a guide or polling for an edition does not count as an attendee action. Public audit summaries are opt-in, limited to selected fields and revocable. [Pilot reporting and limits](PILOT_OPERATIONS.md)
 
+## Agent studio and conversational routing
+
+```mermaid
+flowchart TD
+  Desk[Organizer desk] --> Plan[Scenario or selected role]
+  Chat[Workspace assistant] --> Audit[Capability-checked evidence tools]
+  Chat --> Plan
+  Plan --> Graph[Dependency graph in organizer browser]
+  Graph --> Readers[Independent source, OCR and schedule branches]
+  Graph --> Proposal[Practice draft and explicit approval]
+  Readers --> Receipts[Role-specific records and observed results]
+  Proposal --> Public[Public practice guide and calendar]
+  Public --> Verify[Independent HTTP readback]
+  Verify --> Receipts
+  Receipts --> History[Browser-scoped run history and analytics]
+  Audit --> Answer[Grounded response with evidence]
+```
+
+The studio orchestrates operations against isolated practice cases. Dependencies determine what can run in parallel and which downstream steps block after failure. The operator can pause dispatch of new stages. Server-side publication and evidence invariants also apply to these requests. The browser retains a bounded history of the run and its role records. Customer metrics and practice instrumentation are separate. [Plan contracts](../shared/studioPlan.js) · [Execution coordinator](../src/studioRunner.js)
+
+The assistant checks the organizer capability, routes the question to tools and can stream progress and an evidence-based response. Hosted model use is opt-in. Google credentials and WhatsApp webhook secrets live on the server. The WhatsApp path reads a designated public edition. [Assistant](../server/assistant.js) · [Provider configuration](ASSISTANT_INTEGRATIONS.md)
+
 ## Implementation map
 
 | To inspect | Start here |

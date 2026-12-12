@@ -1,0 +1,115 @@
+[
+  {
+    "id": "houston-recovery-2017",
+    "event": "Recovery Architectural Services RFQ",
+    "authority": "Houston First Corporation",
+    "url": "https://www.houstonfirst.com/media/uploads/portal/room_change_notice_recovery_architectural_services_%28103117%29.pdf",
+    "locator": "Page 1, relocation and unchanged date/time paragraphs",
+    "labels": {
+      "room": "conflict",
+      "date": "consistent",
+      "start": "consistent"
+    },
+    "before": {
+      "room": "Partnership Tower Board Room",
+      "date": "November 7, 2017",
+      "start": "approximately 3:30 p.m."
+    },
+    "after": {
+      "room": "Room 340 AB (Level 3)",
+      "date": "November 7, 2017",
+      "start": "approximately 3:30 p.m."
+    }
+  },
+  {
+    "id": "houston-parking-2019",
+    "event": "Parking Operations and Management Services RFP",
+    "authority": "Houston First Corporation",
+    "url": "https://www.houstonfirst.com/media/uploads/portal/room_change_notice_-_parking_operations_%28022719%29.pdf",
+    "locator": "Page 1, relocation and unchanged date/time paragraphs",
+    "labels": {
+      "room": "conflict",
+      "date": "consistent",
+      "start": "consistent"
+    },
+    "before": {
+      "room": "Room 320 A",
+      "date": "February 27, 2019",
+      "start": "approximately 11:00 a.m."
+    },
+    "after": {
+      "room": "Room 310 A (Level 3)",
+      "date": "February 27, 2019",
+      "start": "approximately 11:00 a.m."
+    }
+  },
+  {
+    "id": "hgs-program-2026",
+    "event": "13th HGS International Conference",
+    "authority": "Hellenic Geographical Society",
+    "url": "https://hellenic-geographical-society.com/en/conference2026/program",
+    "locator": "Conference Programme, room change at HUA",
+    "labels": {
+      "room": "conflict"
+    },
+    "before": {
+      "room": "Room 3.1"
+    },
+    "after": {
+      "room": "Room B.1"
+    }
+  },
+  {
+    "id": "nih-research-2020",
+    "event": "Advisory Committee on Research on Women's Health",
+    "authority": "National Institutes of Health",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2020-03-23/html/2020-05965.htm",
+    "locator": "FR Doc. 2020-05965, identification of old and new location. The format also changed.",
+    "labels": {
+      "address": "conflict"
+    },
+    "before": {
+      "address": "8600 Rockville Pike"
+    },
+    "after": {
+      "address": "6707 Democracy Blvd."
+    }
+  },
+  {
+    "id": "doj-hearing-1984",
+    "event": "In re Levorphanol",
+    "authority": "Drug Enforcement Administration",
+    "url": "https://www.govinfo.gov/content/pkg/FR-1984-02-07/pdf/FR-1984-02-07.pdf#page=113",
+    "locator": "FR Doc. 84-3305, printed page 4565. The amendment reports a location change and unchanged date/time. The old room is absent from the amendment.",
+    "labels": {
+      "room": "conflict",
+      "date": "consistent",
+      "start": "consistent"
+    },
+    "before": {
+      "date": "February 9, 1984",
+      "start": "2:00 p.m."
+    },
+    "after": {
+      "room": "Room 1213",
+      "date": "February 9, 1984",
+      "start": "2:00 p.m."
+    }
+  },
+  {
+    "id": "state-solas-1985",
+    "event": "52nd Session of the Maritime Safety Committee preparations",
+    "authority": "US Department of State",
+    "url": "https://www.govinfo.gov/content/pkg/FR-1985-12-23/pdf/FR-1985-12-23.pdf#page=200",
+    "locator": "Public Notice CM-8/919, correction to the meeting on preparations for MSC. Month and day are given without the meeting year in the correcting sentence.",
+    "labels": {
+      "date": "conflict"
+    },
+    "before": {
+      "date": "January 16"
+    },
+    "after": {
+      "date": "January 15"
+    }
+  }
+]

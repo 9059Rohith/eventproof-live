@@ -1,5 +1,7 @@
 # EventProof Live release handoff
 
+The [studio release handoff](docs/STUDIO_RELEASE.md) contains the current live demo, agent workflow, provider status, recording and paired evaluation. The milestones below describe the earlier evidence-workflow release.
+
 **Track — Merry Shipmas Open Build.** The organizer can compare two sources for an event, inspect cited disagreements, approve an event or individual workshop guide and independently verify the public guide and calendar. [Live app](https://eventproof-desk-9059.vercel.app) · [GitHub repository](https://github.com/9059Rohith/eventproof-live)
 
 | Milestone | Implemented evidence |

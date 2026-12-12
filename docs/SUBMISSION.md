@@ -14,6 +14,9 @@ EventProof turns a URL, pasted announcement or English event poster into source-
 
 ## Live demo route for finalists
 
+For a live agent-first demo, select **Run 24-agent demo**. Inspect a completed node and its cited tool output, follow the practice publication and show the guest guide in a separate browser. Independent readers can take different amounts of time. Use the original organizer-led walkthrough below when you want to spend the slot on the evidence and approval itself. [Full studio recording](https://eventproof-desk-9059.vercel.app/demo/)
+
+
 | Time | Action | Observable result |
 | --- | --- | --- |
 | 0–15 s | Open the public evidence desk and select **venue** | The archived Bengaluru example shows OJone and Zo House alongside the original excerpts. |
@@ -28,7 +31,7 @@ The starting example is archived. When checked during release testing, both curr
 
 - [Live application](https://eventproof-desk-9059.vercel.app)
 - [Public GitHub repository](https://github.com/9059Rohith/eventproof-live)
-- [Existing narrated demo](https://eventproof-desk-9059.vercel.app/demo/)
+- [Three-minute narrated studio demo](https://eventproof-desk-9059.vercel.app/demo/)
 - [Three-minute recording script](THREE_MINUTE_SCRIPT.md)
 - [Role matrix](ROLE_MATRIX.md)
 - [Technical and performance evidence](../TESTING_REPORT.md)

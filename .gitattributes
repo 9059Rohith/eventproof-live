@@ -1,0 +1,2 @@
+# Keep timed-caption downloads byte-identical across Windows, CI and the public player.
+public/media/*.vtt -text whitespace=cr-at-eol,-blank-at-eof

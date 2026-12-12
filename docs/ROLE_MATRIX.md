@@ -1,6 +1,6 @@
 # Specialist roles and execution evidence
 
-[README](../README.md) / **Role matrix** · [Architecture](ARCHITECTURE.md) · [Individual test runner](../scripts/test-roles.js)
+[README](../README.md) / **Role matrix** · [Live directory](https://eventproof-desk-9059.vercel.app/#agent-directory) · [Studio journeys and execution evidence](STUDIO_WORKFLOWS.md) · [Architecture](ARCHITECTURE.md) · [Individual test runner](../scripts/test-roles.js)
 
 The numbers identify 24 responsibilities in one application. Run `npm run test:roles` to execute 24 named checks sequentially. Run `npm test` for the broader suite, including failure, replay, concurrent-write and offline data contracts. Each role uses the tools listed below. The organizer chooses authoritative sources and authorizes publication. The no-key workflow uses local English NLP, reviewed OCR, constrained parsers and explicit decision rules.
 

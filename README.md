@@ -2,15 +2,26 @@
 
 **Which venue should an attendee trust when two event listings disagree?** EventProof shows the organizer what each source said, publishes the approved destination to a guest guide and calendar, then fetches both back to check what attendees actually receive.
 
-**[Open the live desk](https://eventproof-desk-9059.vercel.app) · [See the published attendee guide](https://eventproof-desk-9059.vercel.app/guide/8b669445-200f-432a-99f4-ff026fa3e505) · [Watch the original 63-second walkthrough](https://eventproof-desk-9059.vercel.app/demo/)**
+**[Open the live desk](https://eventproof-desk-9059.vercel.app) · [See the published attendee guide](https://eventproof-desk-9059.vercel.app/guide/8b669445-200f-432a-99f4-ff026fa3e505) · [Watch the three-minute studio demo](https://eventproof-desk-9059.vercel.app/demo/)**
 
-![EventProof project poster showing two listings leading to one approved arrival guide](docs/media/eventproof-poster.png)
+![Redesigned workspace showing the live demo control and the archived Bengaluru venue comparison](docs/media/workbench-live.webp)
 
 ## The Bengaluru case
 
 The archived Merry Shipmas observations named **OJone** on the organizer page and **Zo House** on a second listing. By release testing, both live pages named OJone. The desk keeps the original wording and capture dates, so a reviewer can replay the historical disagreement and then see what a fresh check finds. [Organizer page](https://luma.com/t1bhjc0d) · [Compared listing](https://palaner.com/events/luma-a41a412588)
 
 ## Try it in 90 seconds
+
+Select **Run 24-agent demo** on the opening screen. This authorizes a separate OJone practice publication. The workflow studio shows the independent branches, their actual tool calls, their input evidence and their results. Select a node to inspect an output or follow the resulting public guide in a second browser. The source desk remains available for organizers who bring their own event.
+
+| Open the studio | What to try |
+| --- | --- |
+| [Agent directory](https://eventproof-desk-9059.vercel.app/#agent-directory) | Choose one of 24 roles, inspect its contract, run it and read its execution record. |
+| [Workflow studio](https://eventproof-desk-9059.vercel.app/#workflow-studio) | Select a scenario, edit its steps and dependencies, or inspect a previous practice run. |
+| [Assistant](https://eventproof-desk-9059.vercel.app/#assistant) | Ask which venue the sources name. Inspect the roles and evidence, or launch a practice audit from the conversation. |
+| [Run analytics](https://eventproof-desk-9059.vercel.app/#run-analytics) | Inspect completed, failed and active runs and measured durations for this workspace on this browser. |
+
+**To try the organizer approval yourself**, use the archived evidence desk.
 
 | In the live desk | What to look for |
 | --- | --- |
@@ -47,18 +58,22 @@ In the production schedule check, the importer read **603 sessions in 37 rooms**
 | **Decide and publish · 13–18** | Disputed fields, affected outputs, priority, proposed change and the organizer’s revision-bound approval. |
 | **Verify and follow up · 19–24** | Actual public guide and calendar reads, external listing status, publisher handoff, attendee recovery and opt-in pilot records. |
 
-A run ID connects the executed roles to their tools, timestamps, evidence and results. Local NLP and explicit rules keep the workflow usable without a paid model key. [Role-by-role contracts and scenario coverage](docs/ROLE_MATRIX.md)
+A run ID connects the executed roles to their tools, timestamps, evidence and results. Local NLP and explicit rules keep the workflow usable without a paid model key. [Role-by-role contracts and scenario coverage](docs/ROLE_MATRIX.md) · [Studio orchestration diagram](docs/ARCHITECTURE.md#agent-studio-and-conversational-routing)
+
+The live Assistant can use OpenAI to route a workspace question and stream the source-grounded answer. The workspace also supports a read-only Gmail connector and a signed WhatsApp Business webhook for published attendee instructions. The Integrations page reports the actual configuration. [Provider setup](docs/ASSISTANT_INTEGRATIONS.md) · [Artwork inventory](docs/STUDIO_ART.md)
 
 ## What was verified
 
 | Release check | Recorded result |
 | --- | --- |
-| Regression and specialist checks | **73/73 tests** passed. **24/24 specialist roles** passed their individual checks. |
+| Regression and specialist checks | The suite passed **90/90 tests**, up from 73 at baseline. All 24 specialists ran individually in Chromium and together on the public deployment. [Current release checks](docs/STUDIO_RELEASE.md) |
 | Guest experience | Public QR decoding, calendar download, updated editions, offline reopening and previously shared links passed. |
-| Accessibility | Automated scans found zero WCAG 2.0/2.1 A/AA violations across eight tested screens. |
-| Latency | **199.1 ms p95** across 20 HTTPS reads of one public guide. Extracting and comparing the archived text pair took **2.28 ms p95** over 500 warm local runs. |
+| Accessibility | Automated scans detected zero WCAG 2.0/2.1 A/AA violations across 13 tested screens. Organizer screens have items flagged for manual review. |
+| Latency | Across 20 warm HTTPS reads per release, the same guest guide measured **139.63 ms p95** before and **231.39 ms p95** after the redesign. [Method and sample limits](docs/EVALUATION.md#public-compatibility-and-latency) |
 
-Mobile checks used Chromium at phone width. A physical-phone scan and an unaided outside-organizer pilot remain open. [Test methods, measurements and limits](TESTING_REPORT.md)
+On 12 publisher-labeled fields from six held-out event notices, both versions flagged four of six changes, missed two, raised zero false alarms and abstained five times. [Paired results and raw inputs](docs/EVALUATION.md)
+
+Mobile checks used Chromium at phone width. A physical-phone scan and an unaided outside-organizer pilot remain open. [Studio feature-to-test matrix](docs/STUDIO_RELEASE.md#feature-to-test-matrix)
 
 ## Run locally
 
@@ -74,6 +89,7 @@ In a second terminal, run the regressions, the sequential specialist checks and 
 ```sh
 npm test
 npm run test:roles
+npm run typecheck
 npm run build
 ```
 
@@ -88,6 +104,8 @@ python tests/browser_smoke.py http://127.0.0.1:4173
 
 ## Merry Shipmas submission
 
+![EventProof project poster showing two listings leading to one approved arrival guide](docs/media/eventproof-poster.png)
+
 **Track — Open Build.** The opening case comes from this community’s own event. A judge can inspect the two venue claims, approve a correction, and open the public result within the live finalist slot.
 
 | For the reviewer | For the operator |
@@ -95,5 +113,7 @@ python tests/browser_smoke.py http://127.0.0.1:4173
 | [Submission copy and live finalist pitch](docs/SUBMISSION.md) | [Organizer quick start](docs/OPERATOR_GUIDE.md) |
 | [Three-minute recording script](docs/THREE_MINUTE_SCRIPT.md) | [Attendee sharing and recovery](docs/ATTENDEE_GUIDE.md) |
 | [Release handoff and outstanding checks](FINAL_DELIVERY_REPORT.md) | [Pilot measurements and publisher handoffs](docs/PILOT_OPERATIONS.md) |
+
+[Feature-to-test matrix and release status](docs/STUDIO_RELEASE.md) · [Paired evaluation with false alarms, misses and abstentions](docs/EVALUATION.md) · [Narrated studio recording](https://eventproof-desk-9059.vercel.app/demo/)
 
 The participant completes the event’s peer-feedback gate and submits the public links through the event portal.

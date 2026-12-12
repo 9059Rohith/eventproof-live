@@ -1,71 +1,34 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0c392d" />
-    <title>EventProof | Live demo</title>
-    <link rel="icon" href="/mark.svg" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #f7f7f2;
-        color: #17372b;
-        font: 16px/1.5 system-ui;
-      }
-      main {
-        max-width: 1100px;
-        margin: auto;
-        padding: clamp(16px, 4vw, 48px);
-      }
-      header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 23px;
-        font-weight: 700;
-      }
-      header img {
-        width: 32px;
-      }
-      h1 {
-        font-size: clamp(27px, 4vw, 48px);
-        line-height: 1.12;
-        letter-spacing: -0.05em;
-      }
-      video {
-        width: 100%;
-        height: auto;
-        border-radius: 12px;
-        background: #0c392d;
-      }
-      nav {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-        margin-top: 16px;
-      }
-      a {
-        color: #106643;
-        font-weight: 650;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header><img src="/mark.svg" alt="" />EventProof</header>
-      <h1>From conflicting venues to a verified arrival guide</h1>
-      <video controls playsinline preload="metadata" src="/media/eventproof-demo.mp4">
-        <track default kind="captions" srclang="en" label="English" src="/media/demo.vtt" />
-      </video>
-      <nav>
-        <a href="/">Open the live app</a
-        ><a href="https://github.com/9059Rohith/eventproof-live">View source on GitHub</a
-        ><a href="/media/eventproof-demo.mp4" download>Download the recording</a>
-      </nav>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151c24">
+<title>EventProof | Studio demonstration</title>
+<link rel="icon" href="/mark.svg">
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#111922;color:#edf2f3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 83% 4%,#253747 0,transparent 54%)}main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,52px)}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#f1f4f5;text-decoration:none}.brand img{width:28px}
+a{color:#c4f7ba;text-underline-offset:4px}a:focus-visible,video:focus-visible{outline:3px solid #effda6;outline-offset:4px}
+h1{font-weight:600;letter-spacing:-.055em;font-size:clamp(2rem,5vw,4rem);line-height:1.04;margin:clamp(35px,6vw,68px) 0 14px}
+p{color:#c7cfd5;margin:0 0 24px;max-width:66ch}video{display:block;width:100%;height:auto;aspect-ratio:8/5;border:1px solid #425361;border-radius:12px;background:#121c25}
+nav{justify-content:flex-start;margin:20px 0 26px;gap:12px 24px}details{border-top:1px solid #3b4853;padding:16px 0}summary{cursor:pointer;font-weight:650}ol{columns:2;padding-left:1.7rem;max-width:850px;color:#d5dde1}li{padding:4px 0}time{font-variant-numeric:tabular-nums;color:#c4f7ba;margin-right:6px}
+@media(max-width:620px){ol{columns:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="/"><img src="/mark.svg" alt="">EventProof</a><a href="/">Open the live desk</a></header>
+<h1>From venue conflict to verified guide</h1>
+<p>A three-minute walkthrough of the live evidence desk, specialist directory, workflow studio and attendee result. English narration and captions are included.</p>
+<video controls playsinline preload="metadata" poster="/media/studio-preview.webp" src="/media/eventproof-studio.mp4" aria-label="EventProof Studio demonstration">
+<track default kind="captions" srclang="en" label="English captions" src="/media/studio-demo.vtt">
+</video>
+<nav aria-label="Recording resources"><a href="/media/eventproof-studio.mp4" download>Download MP4</a><a href="/media/studio-demo.vtt" download>English captions</a><a href="https://github.com/9059Rohith/eventproof-live">View source</a></nav>
+<details open><summary>Chapters</summary><ol>
+<li><time>0:00</time> The venue question</li><li><time>0:14</time> Compare original evidence</li><li><time>0:31</time> Explore the specialists</li><li><time>0:47</time> Run the conflict analyst</li><li><time>1:06</time> Launch all 24 specialists</li><li><time>1:30</time> Inspect the execution trace</li><li><time>1:52</time> Ask the assistant</li><li><time>2:11</time> Read measured activity</li><li><time>2:26</time> Review integration status</li><li><time>2:38</time> Open the attendee guide</li></ol></details>
+<details><summary>Original Bengaluru walkthrough</summary><p>The earlier 63-second release demonstrated the event-wide correction and guest guide.</p><nav><a href="/media/eventproof-demo.mp4">Play the original MP4</a><a href="/media/demo.vtt">Original English captions</a></nav></details>
+</main>
+</body>
 </html>

@@ -11,9 +11,11 @@
     "build": "vite build",
     "test": "node --test tests/*.test.js",
     "test:roles": "node scripts/test-roles.js",
-    "bench": "node scripts/benchmark.js"
+    "bench": "node scripts/benchmark.js",
+    "typecheck": "tsc -p jsconfig.json"
   },
   "dependencies": {
+    "@fontsource/dm-serif-text": "^5.3.1",
     "@tesseract.js-data/eng": "^1.0.0",
     "@vercel/blob": "^2.9.0",
     "chrono-node": "^2.10.3",
@@ -29,9 +31,13 @@
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "axe-core": "^4.14.1",
     "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
     "vite": "^8.4.2"
   },
   "overrides": {

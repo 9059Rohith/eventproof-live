@@ -1,5 +1,7 @@
 # EventProof release verification
 
+The [studio release report](docs/STUDIO_RELEASE.md) covers the current workbench, assistant, directory, integrations and film. The results below describe the pre-redesign workflow release.
+
 Tested December 12, 2026 with Node.js 24, Python and Chromium. The 24 existing tests passed before the upgrade. The expanded suite passed **73 of 73 tests**. The separate sequential runner also passed **24 of 24 specialist roles**. The Vite production build passed. The npm registry audit reported zero known vulnerabilities for the installed tree. [Role matrix](docs/ROLE_MATRIX.md) · [Previous release measurements](https://github.com/9059Rohith/eventproof-live/blob/d30960a/TESTING_REPORT.md)
 
 ## Acceptance results

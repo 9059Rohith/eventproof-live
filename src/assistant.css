@@ -1,0 +1,339 @@
+.ep-assistant,
+.ep-connector {
+  background: #fffef9;
+  border: 1px solid var(--rule, #d7dcd0);
+  border-radius: 12px;
+  color: var(--ink, #15352e);
+  min-width: 0;
+}
+.ep-assistant {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ep-assistant-bar,
+.ep-assistant-bar > div,
+.ep-assistant-bar label,
+.ep-bubble-actions,
+.ep-bubble-meta,
+.ep-composer > div,
+.ep-composer .ep-opt,
+.ep-setup-link,
+.ep-practice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ep-assistant-bar {
+  padding: 12px clamp(12px, 2vw, 24px);
+  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ep-assistant-bar label {
+  min-width: 0;
+  max-width: 70%;
+  color: var(--jade);
+  margin: 0;
+}
+.ep-assistant select {
+  min-width: 0;
+  max-width: 250px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.ep-assistant-bar button,
+.ep-bubble button {
+  background: transparent;
+  border: 1px solid var(--rule);
+  font:
+    600 12px 'DM Sans Variable',
+    sans-serif;
+  padding: 6px 9px;
+}
+.ep-chat-intro {
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 48px) 20px 10px;
+  width: min(100%, 740px);
+  text-align: center;
+}
+.ep-chat-mark {
+  display: inline-grid;
+  place-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #193d32;
+  color: #fff7de;
+  box-shadow: 0 5px 17px #193d3221;
+}
+.ep-chat-intro h2 {
+  font: 400 clamp(29px, 4vw, 45px)/1.1 var(--display, Georgia);
+  letter-spacing: -0.04em;
+  margin: 12px 0 7px;
+  color: var(--ink);
+}
+.ep-chat-intro p,
+.ep-small,
+.ep-connector small,
+.ep-composer small {
+  font-size: 13px;
+  color: #50645d;
+  line-height: 1.55;
+}
+.ep-suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 21px;
+}
+.ep-suggestions button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: #f3f5ec;
+  border: 1px solid var(--rule);
+  min-height: 47px;
+  line-height: 1.35;
+  font-size: 13px;
+}
+.ep-suggestions svg,
+.ep-setup-link svg {
+  flex-shrink: 0;
+}
+.ep-dialogue {
+  display: grid;
+  gap: 14px;
+  padding: 16px clamp(12px, 3vw, 34px);
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.ep-bubble {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: min(850px, 100%);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fafbf6;
+  padding: 14px clamp(12px, 2vw, 22px);
+  justify-self: start;
+}
+.ep-bubble.user {
+  justify-self: end;
+  background: #e6efe5;
+  border-color: #c9daca;
+  max-width: 88%;
+}
+.ep-bubble-meta {
+  gap: 14px;
+  font-size: 11px;
+  color: #466254;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.ep-message-content {
+  font-size: 15px;
+  line-height: 1.57;
+  text-align: left;
+}
+.ep-paragraph + .ep-paragraph {
+  margin-top: 7px;
+}
+.ep-line {
+  padding-left: 0.5em;
+}
+.ep-bubble pre {
+  overflow: auto;
+  color: #f3f6eb;
+  background: #163c31;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.ep-citations,
+.ep-bubble-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.ep-citations:empty {
+  display: none;
+}
+.ep-citations span {
+  font:
+    10px 'IBM Plex Mono',
+    monospace;
+  color: #364b3c;
+  border: 1px solid #becac0;
+  border-radius: 12px;
+  padding: 4px 7px;
+  background: #f3f6ee;
+}
+.ep-bubble details {
+  border-top: 1px solid var(--rule);
+  margin-top: 12px;
+  padding-top: 9px;
+  font-size: 12px;
+}
+.ep-bubble details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.ep-bubble details ol {
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.ep-composer {
+  margin: 0 clamp(12px, 3vw, 34px) 20px;
+  padding: 12px 15px;
+  background: white;
+  border: 1px solid #a9beae;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px #163c310b;
+}
+.ep-composer > label {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  margin: 0;
+}
+.ep-composer textarea {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+  min-height: 44px;
+  border: 0;
+  outline-offset: 2px;
+  padding: 3px 0;
+  resize: vertical;
+  font:
+    15px 'DM Sans Variable',
+    sans-serif;
+  color: var(--ink);
+  background: white;
+}
+.ep-composer > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ep-composer .ep-opt {
+  font-size: 12px;
+  color: #314f42;
+  margin: 0;
+  font-weight: 500;
+}
+.ep-composer .ep-opt input {
+  width: auto;
+  margin: 0;
+}
+.ep-composer button {
+  font-size: 13px;
+}
+.ep-bubble.pending > span {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ep-practice {
+  background: #edf3e9;
+  border: 1px solid #bccfbd;
+  border-radius: 8px;
+  padding: 12px 16px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+.ep-practice p {
+  margin: 4px 0 0;
+}
+.ep-connectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 14px;
+}
+.ep-connector {
+  overflow: hidden;
+}
+.ep-connector header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background-color: #194237;
+  background-size: cover;
+  background-position: center;
+  padding: 22px;
+  color: white;
+}
+.ep-connector header h2 {
+  grid-column: 1/-1;
+  color: #fff;
+  font: 400 30px/1.12 var(--display, Georgia);
+  margin: 3px 0 0;
+}
+.ep-connector header span {
+  font:
+    10px 'IBM Plex Mono',
+    monospace;
+  border: 1px solid #ffffff75;
+  border-radius: 16px;
+  padding: 4px 7px;
+  background: #132a22c9;
+  color: white;
+}
+.ep-connector > div {
+  padding: 17px 20px;
+}
+.ep-connector p {
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+.ep-connector ul {
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+.ep-setup-link {
+  grid-column: 1/-1;
+  font-size: 13px;
+  color: var(--jade);
+  justify-self: start;
+}
+.ep-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+@media (max-width: 650px) {
+  .ep-assistant-bar label {
+    max-width: 100%;
+  }
+  .ep-assistant-bar select {
+    max-width: 200px;
+  }
+  .ep-chat-intro {
+    padding: 18px 12px 5px;
+  }
+  .ep-suggestions {
+    grid-template-columns: 1fr;
+  }
+  .ep-bubble.user {
+    max-width: 96%;
+  }
+  .ep-connectors {
+    grid-template-columns: 1fr;
+  }
+}
