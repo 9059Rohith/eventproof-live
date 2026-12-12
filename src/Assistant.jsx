@@ -183,7 +183,7 @@ function AssistantDesk({ d, select, act }) {
     const question = raw.trim();
     if (!question || running.current) return;
     if (
-      /^(?:announce|notify|broadcast|tell (?:all |the )?(?:participants|attendees)|send (?:an? )?(?:update|alert|email|message)|(?:the )?(?:venue|hall|room) (?:has |was |is )?(?:changed|moved))\b/i.test(
+      /^(?:announce|notify|broadcast|tell (?:all |the )?(?:participants|attendees)|send (?:an? )?(?:update|alert|email|message)|(?:the )?(?:event )?(?:destination|venue|hall|room) (?:(?:has|have) been |has |was |is )?(?:changed|moved))\b/i.test(
         question,
       )
     ) {

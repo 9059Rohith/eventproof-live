@@ -17,6 +17,14 @@ export default function NoticeDesk({ d, act, seed, select }) {
     [status, setStatus] = useState(null);
   const list = (d.notices || []).filter((n) => n.edition === d.published?.edition),
     selected = list.find((n) => n.id === noticeId);
+  const rosterKey = 'eventproof.participants.' + d.id;
+  const [people,setPeople]=useState(()=>{try{return JSON.parse(localStorage.getItem(rosterKey)) || [];}catch{return [];}});
+  const [email,setEmail]=useState(''),[phone,setPhone]=useState('');
+  function saveParticipant(e){
+    e.preventDefault();
+    const next=[...people.filter(p=>p.email!==email.trim().toLowerCase()),{email:email.trim().toLowerCase(),phone:phone.trim()}];
+    try{localStorage.setItem(rosterKey,JSON.stringify(next));setPeople(next);setEmail('');setPhone('');}catch{report('This browser could not save the contact.');}
+  }
   const auth = () => ({ Authorization: 'Bearer ' + getSession()?.token });
   useEffect(() => {
     request('cases/' + d.id + '/alert-channels', { headers: auth() })
@@ -101,6 +109,12 @@ export default function NoticeDesk({ d, act, seed, select }) {
       <h2>
         <MapPin size={20} /> Attendee announcements
       </h2>
+      <details><summary>Participant contacts ({people.length})</summary>
+      <p>Saved in this organizer browser. Select a contact when preparing an alert.</p>
+      <form onSubmit={saveParticipant}><label>Participant email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label>
+      <label>International phone (optional)<input type="tel" pattern="[+][1-9][0-9]{7,14}" value={phone} onChange={e=>setPhone(e.target.value)}/></label>
+      <button>Save participant</button></form>
+      <ul>{people.map(p=><li key={p.email}>{p.email} {p.phone}</li>)}</ul></details>
       {!d.published ? (
         <>
           <p>
@@ -266,6 +280,7 @@ export default function NoticeDesk({ d, act, seed, select }) {
                         : 'Sender setup required for this workspace'
                       : 'Checking sender configuration…'}
                   </p>
+                  {people.length>0 && <label>Add saved participant<select value="" onChange={e=>{if(e.target.value){recipients([to,e.target.value].filter(Boolean).join('\n'));permit(false);}}}><option value="">Choose a contact</option>{people.map(p=><option key={p.email} disabled={channel!=='email'&&!p.phone} value={channel==='email'?p.email:p.phone}>{p.email}</option>)}</select></label>}
                   <label>
                     Registered recipients for this channel
                     <textarea

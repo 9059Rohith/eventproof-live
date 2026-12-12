@@ -33,6 +33,9 @@ export function makeNotice(data, input) {
     ...current,
   ];
 }
+function sandbox(env) {
+  return env.TWILIO_WHATSAPP_SANDBOX === 'true' && env.TWILIO_WHATSAPP_FROM === '+14155238886';
+}
 export function channels(id, env = process.env) {
   const allowed = Boolean(id && env.EVENTPROOF_ALERT_WORKSPACE === id);
   const twilio =
@@ -41,7 +44,7 @@ export function channels(id, env = process.env) {
   return {
     email: allowed && Boolean((env.RESEND_API_KEY && env.EVENTPROOF_EMAIL_FROM) || (env.GMAIL_SMTP_USER && env.GMAIL_SMTP_APP_PASSWORD)),
     sms: twilio && Boolean(env.TWILIO_SMS_FROM),
-    whatsapp: twilio && Boolean(env.TWILIO_WHATSAPP_FROM && env.TWILIO_WHATSAPP_CONTENT_SID),
+    whatsapp: twilio && Boolean(env.TWILIO_WHATSAPP_FROM && (sandbox(env) || env.TWILIO_WHATSAPP_CONTENT_SID)),
   };
 }
 export function publicText(data, n, origin) {
@@ -63,7 +66,7 @@ async function deliver(channel, to, data, notice, env, network, key) {
       });
       const result = await smtp.sendMail({
         from: { name: 'EventProof', address: env.GMAIL_SMTP_USER },
-        to: { name: '', address: to }, subject: 'Event update · ' + notice.activity, text: message,
+        to: { name: '', address: to }, subject: 'Event update Â· ' + notice.activity, text: message,
         disableFileAccess: true, disableUrlAccess: true,
       });
       return result.accepted.length ? 'accepted' : 'rejected';
@@ -87,7 +90,7 @@ async function deliver(channel, to, data, notice, env, network, key) {
     const params =
       channel === 'sms'
         ? { From: env.TWILIO_SMS_FROM, To: to, Body: message }
-        : {
+        : sandbox(env) ? {From:'whatsapp:'+env.TWILIO_WHATSAPP_FROM,To:'whatsapp:'+to,Body:message} : {
             From: 'whatsapp:' + env.TWILIO_WHATSAPP_FROM,
             To: 'whatsapp:' + to,
             ContentSid: env.TWILIO_WHATSAPP_CONTENT_SID,
