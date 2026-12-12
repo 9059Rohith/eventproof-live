@@ -12,6 +12,7 @@ import {
   saveGuide,
   sessionQuery,
 } from './attendee.js';
+import IndoorGuide from './IndoorGuide';
 import './attendee.css';
 
 export default function Guide({ id }) {
@@ -145,6 +146,7 @@ export default function Guide({ id }) {
         {!data && !error && connected && <p role="status">Checking the published guide…</p>}
         {data && (
           <>
+            <IndoorGuide data={data} />
             <div className="location-lines">
               {facts.room && <h2>{facts.room}</h2>}
               {facts.entrance && (

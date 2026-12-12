@@ -12,6 +12,7 @@ const routes = {
   whatsapp: /whats\s?app/,
   workflow: /\b(?:demonstrat\w*|demo|workflow|orchestrat\w*)\b|all (?:24|agents)/,
   pilot: /\b(pilot|adoption|users|usage|attendance|metrics|traffic)\b/,
+  indoor: /\b(halls?|floors?|on[- ]site|already (?:at|inside)|which room|inside the venue)\b/,
   session: /\b(workshop|session|speaker|talk|track|sessionize)s?\b/,
   publication: /\b(publish\w*|approv\w*|calendar|public guide|readback|verify outputs)\b/,
   venue: /\b(venue|where|entrance|room|location|directions|address|destination|building)\b/,
@@ -103,6 +104,26 @@ async function ground(data, route, mailQuery, fetchMail, question) {
         '\n\nThese are retained records for this event. Attendance and arrival require separate evidence.',
       trace: [report.trace].flat().filter(Boolean),
       destination: 'Operations',
+    };
+  }
+  if (route === 'indoor') {
+    const p = data.published;
+    const notes = (data.notices || []).filter((n) => n.edition === p?.edition);
+    const lines = [
+      ...notes.map((n) => n.activity + ' · ' + (n.room || 'Hall unconfirmed') + ' · ' + n.message),
+      ...listPublishedSessions(data).map((s) => s.title + ' · ' + (s.room || 'Room unconfirmed')),
+    ];
+    if (p?.facts.room) lines.unshift('Event room · ' + p.facts.room);
+    return {
+      answer: lines.length
+        ? lines.join('\n')
+        : 'The organizer has not confirmed a hall for this activity. Ask the event organizer before choosing a room.',
+      trace: [
+        {
+          ...record('Read published on-site instructions', startedAt, { activities: lines.length }),
+          role: 23,
+        },
+      ],
     };
   }
   if (route === 'session') {

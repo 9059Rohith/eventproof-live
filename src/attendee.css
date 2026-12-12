@@ -60,3 +60,34 @@
   padding-inline-start: 20px;
   margin: 6px 0;
 }
+
+.indoor-guide {
+  margin: 1.1rem 0;
+  padding: 1rem 1.2rem;
+  background: #ecf3ec;
+  border: 1px solid #bbcdbf;
+  border-radius: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.indoor-guide h2 {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+.indoor-guide h3 {
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+.indoor-guide article {
+  border-left: 3px solid #327052;
+  padding: 0.5rem 0.8rem;
+  margin: 0.5rem 0;
+}
+.indoor-guide p {
+  margin: 0.45rem 0;
+}
+.indoor-guide ul {
+  padding-left: 1.2rem;
+}

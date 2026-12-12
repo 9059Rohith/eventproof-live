@@ -15,6 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { getSession, request } from './client';
+import NoticeDesk from './NoticeDesk';
 import './assistant.css';
 const auth = () => ({ Authorization: 'Bearer ' + getSession()?.token });
 const key = (id) => 'eventproof.assistant.v1.' + id;
@@ -125,10 +126,11 @@ function useProviders(id) {
   }, [id]);
   return { state, error, load };
 }
-export function Assistant({ d, select }) {
-  return <AssistantDesk key={d.id} d={d} select={select} />;
+export function Assistant({ d, select, act }) {
+  return <AssistantDesk key={d.id} d={d} select={select} act={act} />;
 }
-function AssistantDesk({ d, select }) {
+function AssistantDesk({ d, select, act }) {
+  const [announcement, openAnnouncement] = useState(null);
   const [threads, setThreads] = useState(() => restore(d.id)),
     [active, setActive] = useState(null);
   const current = threads.find((t) => t.id === active) || threads[0];
@@ -180,6 +182,18 @@ function AssistantDesk({ d, select }) {
   async function ask(raw, { regenerate = false } = {}) {
     const question = raw.trim();
     if (!question || running.current) return;
+    if (
+      /^(?:announce|notify|broadcast|tell (?:all |the )?(?:participants|attendees)|send (?:an? )?(?:update|alert|email|message)|(?:the )?(?:venue|hall|room) (?:has |was |is )?(?:changed|moved))\b/i.test(
+        question,
+      )
+    ) {
+      openAnnouncement({
+        key: crypto.randomUUID(),
+        text: question.replace(/^(?:announce|notify attendees|broadcast)\s*:\s*/i, ''),
+      });
+      setInput('');
+      return;
+    }
     running.current = true;
     setBusy(true);
     fail('');
@@ -279,6 +293,26 @@ function AssistantDesk({ d, select }) {
   const lastUser = current.messages.findLast((m) => m.speaker === 'user');
   return (
     <section className="ep-assistant">
+      <div className="ep-announcement-entry">
+        <button
+          type="button"
+          aria-expanded={Boolean(announcement)}
+          onClick={() =>
+            openAnnouncement(announcement ? null : { key: crypto.randomUUID(), text: input })
+          }
+        >
+          {announcement ? 'Close announcement editor' : 'Draft attendee announcement'}
+        </button>
+      </div>
+      {announcement && (
+        <NoticeDesk
+          key={announcement.key}
+          d={d}
+          act={act}
+          select={select}
+          seed={announcement.text}
+        />
+      )}
       <div className="ep-assistant-bar">
         <label>
           <MessageCircle size={16} />

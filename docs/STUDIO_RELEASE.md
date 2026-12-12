@@ -2,6 +2,10 @@
 
 **Released December 12, 2026 · Merry Shipmas Open Build.** Open the desk and select **Run 24-agent demo**. That action authorizes a separate OJone practice publication. Watch the stages run, inspect the source excerpts and open the resulting guide in a signed-out browser. [Live application](https://eventproof-desk-9059.vercel.app) · [Three-minute narrated walkthrough and captions](https://eventproof-desk-9059.vercel.app/demo/) · [Submission copy](SUBMISSION.md)
 
+## On-site directions and alerts update
+
+The guest guide now answers the next question after arrival: which activity meets in which confirmed hall. The Assistant publishes organizer-reviewed instructions and supports individual handoff or credentialed bulk delivery over email, SMS and WhatsApp. The current automated suite passes 94 tests. All 24 roles are named in the live directory’s architecture diagram. [Guide and dispatch checks](ATTENDEE_ALERTS.md) · [Full-size role diagram](../public/agent-architecture.svg)
+
 ## Starting point and delivery sequence
 
 Git remote: `9059Rohith/eventproof-live`. Baseline commit: `42ecc37f6483138d12ef9953c5e7cde30ee21d0f`. All 73 existing Node tests passed before implementation. The React/Vite desk already had a capability-protected Node API, SQLite locally and private Vercel Blob in production. Event and session approvals already issued stable guest guides and calendars. The 24 responsibilities were spread across source reading, interpretation, publication, verification, recovery and pilot reporting. Reviewers previously had to visit separate tools to see them execute.

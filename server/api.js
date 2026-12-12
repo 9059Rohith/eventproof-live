@@ -3,6 +3,7 @@ import { runReview } from './agents.js';
 import { publicSession, listPublishedSessions, sessionUID } from './sessions.js';
 import { pilotReport, publicAuditSummary, recordInteraction } from './operations.js';
 import { readCase, saveCase } from './store.js';
+import { channels, publishedNotices, sendNotice } from './notices.js';
 import { calendar } from './calendar.js';
 import { answerQuestion } from './assistant.js';
 import { gmailStatus, startGoogle, finishGoogle, disconnectGoogle, searchGoogle } from './gmail.js';
@@ -136,6 +137,9 @@ export async function api(req, res) {
         publishedAt: p.publishedAt,
         facts: p.facts,
         ...(scope ? { sessionId: scope, publicEventAvailable: Boolean(rec.data.published) } : {}),
+        ...(!scope && publishedNotices(rec.data).length
+          ? { notices: publishedNotices(rec.data) }
+          : {}),
         ...(sessions.length ? { publicSessions: sessions } : {}),
       });
     }
@@ -152,6 +156,7 @@ export async function api(req, res) {
           model: process.env.EVENTPROOF_OPENAI_MODEL || 'gpt-4.1-mini',
         },
       });
+    if (!post && action === 'alert-channels') return send(200, channels(id));
     if (!post && action === 'report') return send(200, await pilotReport(rec.data));
     if (!post && action === 'observation') {
       const item = rec.data.observationRecords?.[u.searchParams.get('id')];
@@ -160,6 +165,7 @@ export async function api(req, res) {
     }
     if (!post || !action) fail(405, 'Unsupported method.');
     const payload = await input(req);
+    if (action === 'alert-send') return send(200, await sendNotice(rec.data, payload));
     if (action === 'gmail-connect') return send(200, await startGoogle(id, res));
     if (action === 'gmail-disconnect') return send(200, await disconnectGoogle(id));
     if (action === 'gmail-search')

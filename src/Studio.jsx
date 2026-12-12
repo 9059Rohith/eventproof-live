@@ -331,6 +331,15 @@ function Directory({ runs, onRun, pending }) {
   );
   return (
     <section className="studio">
+      <details className="role-map">
+        <summary>Architecture map · all 24 agents</summary>
+        <a href="/agent-architecture.svg" target="_blank" rel="noreferrer">
+          <img
+            src="/agent-architecture.svg"
+            alt="24 named specialists grouped by collection, interpretation, publication and verification. Open the full map to read each role."
+          />
+        </a>
+      </details>
       <div className="studio-directory-tools">
         <div className="studio-search">
           <Search size={18} />

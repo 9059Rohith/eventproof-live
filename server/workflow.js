@@ -155,6 +155,11 @@ export async function mutate(original, op, input) {
   )
     return original;
   checkRevision(data, input);
+  if (op === 'notice-publish') {
+    const { makeNotice } = await import('./notices.js');
+    data.notices = makeNotice(data, input);
+    return log(data, 'Organizer published on-site instructions');
+  }
   // Bind legacy aliases to the original event before a source can be replaced.
   data.aliases = (data.aliases || []).map((pair) =>
     pair.length === 2 ? [...pair, aliasScope(data.official)] : pair,

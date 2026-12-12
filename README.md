@@ -32,6 +32,10 @@ Select **Run 24-agent demo** on the opening screen. This authorizes a separate O
 
 For your own event, start with **Check my event**. An organizer can reopen the same browser later to compare new evidence with the previous audit. [Operator guide with screens](docs/OPERATOR_GUIDE.md) · [90-second finalist pitch](docs/SUBMISSION.md)
 
+## Once you reach the venue
+
+Open the guest guide and look for **Already at the venue?** It lists organizer instructions and published session rooms. The Assistant can answer a hall question or turn an organizer’s message into an announcement for review. The organizer can publish the instructions on the guide and prepare participant alerts by email, SMS or WhatsApp. [On-site directions, delivery options and sender setup](docs/ATTENDEE_ALERTS.md)
+
 ## System architecture
 
 [![Flow diagram from three input channels through evidence checks, organizer decisions, approval and publication to separate readbacks and external follow-up](docs/media/architecture-flow.svg)](docs/media/architecture-flow.svg)
@@ -200,6 +204,10 @@ flowchart LR
 
 React and Vite serve the organizer desk and attendee guide. The Node.js API compares evidence and checks approval against the workspace revision. Private Vercel Blob stores production records. The event-wide guide and each published workshop have stable public identities. [Full architecture and publication sequence](docs/ARCHITECTURE.md) · [Source-to-module map](docs/ARCHITECTURE.md#implementation-map)
 
+![All 24 agents with role numbers and names across the four workflow stages](public/agent-architecture.svg)
+
+[Open the full-size architecture map](public/agent-architecture.svg) · [Inspect a specialist in the live directory](https://eventproof-desk-9059.vercel.app/#agent-directory)
+
 ## Evidence the organizer can bring
 
 | Source | What survives the audit |
@@ -228,7 +236,7 @@ The live Assistant can use OpenAI to route a workspace question and stream the s
 
 | Release check | Recorded result |
 | --- | --- |
-| Regression and specialist checks | The suite passed **90/90 tests**, up from 73 at baseline. All 24 specialists ran individually in Chromium and together on the public deployment. [Current release checks](docs/STUDIO_RELEASE.md) |
+| Regression and specialist checks | The suite passed **94/94 tests**, up from 73 at baseline. All 24 specialists ran individually in Chromium and together on the public deployment. [Current release checks](docs/STUDIO_RELEASE.md) |
 | Guest experience | Public QR decoding, calendar download, updated editions, offline reopening and previously shared links passed. |
 | Accessibility | Automated scans detected zero WCAG 2.0/2.1 A/AA violations across 13 tested screens. Organizer screens have items flagged for manual review. |
 | Latency | Across 20 warm HTTPS reads per release, the same guest guide measured **139.63 ms p95** before and **231.39 ms p95** after the redesign. [Method and sample limits](docs/EVALUATION.md#public-compatibility-and-latency) |

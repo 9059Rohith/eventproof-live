@@ -328,7 +328,7 @@ function App() {
               {studioPages.includes(tab) ? (
                 <Studio d={d} tab={tab} demoRequest={demoRequest} />
               ) : tab === 'Assistant' ? (
-                <Assistant d={d} select={select} />
+                <Assistant d={d} select={select} act={act} />
               ) : tab === 'Integrations' ? (
                 <Integrations d={d} />
               ) : tab === 'Check my event' ? (

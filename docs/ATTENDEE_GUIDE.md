@@ -1,5 +1,8 @@
 # Sharing and verifying an arrival guide
 
+[On-site hall finder and organizer announcements](ATTENDEE_ALERTS.md)
+
+
 After approval, use **Open arrival guide**, **Copy attendee link**, or **Show QR**. A session-scoped URL includes the public session ID. The QR is generated on the device from the same public URL. A recipient can open the link on a phone without signing in.
 
 The guide leads with the confirmed venue, followed by the room, entrance, building and address when supplied. **Directions** opens a map search using approved coordinates, an approved address, or the approved venue name. A venue-name search can return multiple places. Attendees can select a published session when more than one session guide exists. **I followed the old listing** repeats the approved destination and gives access to directions.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 742" role="img" aria-labelledby="title desc"><title id="title">EventProof Live · 24-agent architecture</title><desc id="desc">Four groups of six specialists connect source evidence to verified attendee instructions. Each role is listed by ID and name.</desc><rect width="960" height="742" rx="18" fill="#102e28"/><g font-family="system-ui, sans-serif"><text x="34" y="46" fill="white" font-size="28" font-weight="700">EventProof Live · agent architecture</text><text x="34" y="78" fill="#cfdfd5" font-size="16">Source evidence → reviewed claims → organizer approval → independent readback</text>
+<rect x="30" y="104" width="443" height="285" rx="14" fill="#f4f4ea"/><text x="48" y="138" fill="#123e32" font-size="22" font-weight="700">Collect evidence</text><text x="48" y="164" fill="#3c5b4c" font-size="14">Publisher pages, schedule, poster and announcement</text>
+<text x="50" y="198" fill="#416253" font-size="15">01</text><text x="89" y="198" fill="#142e27" font-size="18">Intake coordinator</text>
+<text x="50" y="231" fill="#416253" font-size="15">02</text><text x="89" y="231" fill="#142e27" font-size="18">Official-source reader</text>
+<text x="50" y="264" fill="#416253" font-size="15">03</text><text x="89" y="264" fill="#142e27" font-size="18">Independent-listing reader</text>
+<text x="50" y="297" fill="#416253" font-size="15">04</text><text x="89" y="297" fill="#142e27" font-size="18">Session schedule reader</text>
+<text x="50" y="330" fill="#416253" font-size="15">05</text><text x="89" y="330" fill="#142e27" font-size="18">Poster reader</text>
+<text x="50" y="363" fill="#416253" font-size="15">06</text><text x="89" y="363" fill="#142e27" font-size="18">Announcement reader</text>
+<rect x="487" y="104" width="443" height="285" rx="14" fill="#f4f4ea"/><text x="505" y="138" fill="#123e32" font-size="22" font-weight="700">Interpret claims</text><text x="505" y="164" fill="#3c5b4c" font-size="14">Evidence identity, location, time and freshness</text>
+<text x="507" y="198" fill="#416253" font-size="15">07</text><text x="546" y="198" fill="#142e27" font-size="18">Event identity resolver</text>
+<text x="507" y="231" fill="#416253" font-size="15">08</text><text x="546" y="231" fill="#142e27" font-size="18">Session resolver</text>
+<text x="507" y="264" fill="#416253" font-size="15">09</text><text x="546" y="264" fill="#142e27" font-size="18">Venue resolver</text>
+<text x="507" y="297" fill="#416253" font-size="15">10</text><text x="546" y="297" fill="#142e27" font-size="18">Time resolver</text>
+<text x="507" y="330" fill="#416253" font-size="15">11</text><text x="546" y="330" fill="#142e27" font-size="18">Evidence reviewer</text>
+<text x="507" y="363" fill="#416253" font-size="15">12</text><text x="546" y="363" fill="#142e27" font-size="18">Freshness reviewer</text>
+<rect x="30" y="407" width="443" height="285" rx="14" fill="#f4f4ea"/><text x="48" y="441" fill="#123e32" font-size="22" font-weight="700">Decide and publish</text><text x="48" y="467" fill="#3c5b4c" font-size="14">Disputes, approval and the published edition</text>
+<text x="50" y="501" fill="#416253" font-size="15">13</text><text x="89" y="501" fill="#142e27" font-size="18">Conflict analyst</text>
+<text x="50" y="534" fill="#416253" font-size="15">14</text><text x="89" y="534" fill="#142e27" font-size="18">Impact analyst</text>
+<text x="50" y="567" fill="#416253" font-size="15">15</text><text x="89" y="567" fill="#142e27" font-size="18">Audit planner</text>
+<text x="50" y="600" fill="#416253" font-size="15">16</text><text x="89" y="600" fill="#142e27" font-size="18">Correction drafter</text>
+<text x="50" y="633" fill="#416253" font-size="15">17</text><text x="89" y="633" fill="#142e27" font-size="18">Approval coordinator</text>
+<text x="50" y="666" fill="#416253" font-size="15">18</text><text x="89" y="666" fill="#142e27" font-size="18">Publisher</text>
+<rect x="487" y="407" width="443" height="285" rx="14" fill="#f4f4ea"/><text x="505" y="441" fill="#123e32" font-size="22" font-weight="700">Verify and follow up</text><text x="505" y="467" fill="#3c5b4c" font-size="14">Public outputs, publisher review and guest recovery</text>
+<text x="507" y="501" fill="#416253" font-size="15">19</text><text x="546" y="501" fill="#142e27" font-size="18">Guide verifier</text>
+<text x="507" y="534" fill="#416253" font-size="15">20</text><text x="546" y="534" fill="#142e27" font-size="18">Calendar verifier</text>
+<text x="507" y="567" fill="#416253" font-size="15">21</text><text x="546" y="567" fill="#142e27" font-size="18">External-source verifier</text>
+<text x="507" y="600" fill="#416253" font-size="15">22</text><text x="546" y="600" fill="#142e27" font-size="18">Publisher handoff assistant</text>
+<text x="507" y="633" fill="#416253" font-size="15">23</text><text x="546" y="633" fill="#142e27" font-size="18">Attendee recovery assistant</text>
+<text x="507" y="666" fill="#416253" font-size="15">24</text><text x="546" y="666" fill="#142e27" font-size="18">Pilot reporting assistant</text>
+<text x="32" y="719" fill="#cfdfd5" font-size="15">The workflow dispatches tools by dependency. Each completed role returns an evidence record.</text></g></svg>

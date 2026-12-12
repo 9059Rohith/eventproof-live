@@ -48,6 +48,8 @@ Practice is the default. Real-event reporting requires explicit enrollment and r
 
 ## Agent studio and conversational routing
 
+![All 24 agents with role numbers and names across the four workflow stages](../public/agent-architecture.svg)
+
 ```mermaid
 flowchart TD
   Desk[Organizer desk] --> Plan[Scenario or selected role]
