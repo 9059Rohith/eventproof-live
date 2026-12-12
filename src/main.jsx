@@ -18,15 +18,18 @@ import {
   PanelTop,
   CalendarDays,
   Link2,
+  Workflow,
 } from 'lucide-react';
 import { openDesk, change, readOutputs } from './client';
 import { Sources } from './Sources';
+import AgentReview from './AgentReview';
 import Guide from './Guide';
 import './style.css';
 
 const tabs = [
   ['Evidence desk', Layers],
   ['Sources', Files],
+  ['Agent review', Workflow],
   ['Change history', History],
 ];
 function Badge({ status }) {
@@ -70,6 +73,7 @@ function App() {
     [err, report] = useState(''),
     [field, choose] = useState('venue'),
     [proof, saveProof] = useState(null),
+    [review, setReview] = useState(null),
     [elapsed, time] = useState(null),
     [nav, menu] = useState(false);
   const load = async () => {
@@ -90,6 +94,10 @@ function App() {
     const t = performance.now();
     try {
       const next = await change(d, op, values);
+      if (op === 'review') {
+        setReview(next);
+        return next;
+      }
       set(next);
       saveProof(null);
       time(Math.round(performance.now() - t));
@@ -112,6 +120,26 @@ function App() {
     menu(false);
     tell('');
     report('');
+  }
+  async function followRecommendation() {
+    if (!review || review.revision !== d.revision) return;
+    const action = review.decision.action;
+    if (action === 'sources') return select('Sources');
+    if (action === 'prepare' && !(await act('propose'))) return;
+    if (action === 'verify') {
+      wait(true);
+      try {
+        saveProof(await readOutputs(d.id, d.published));
+      } finally {
+        wait(false);
+      }
+    }
+    select('Evidence desk');
+    requestAnimationFrame(() =>
+      document
+        .getElementById(action === 'verify' ? 'readback' : 'correction')
+        ?.scrollIntoView({ block: 'center' }),
+    );
   }
   async function audit() {
     const next = await act('refresh', {}, 'Source check finished');
@@ -164,7 +192,9 @@ function App() {
                 ? 'Compare event claims, approve corrections, and verify the published result.'
                 : tab === 'Sources'
                   ? 'Inspect or replace the evidence used in this workspace.'
-                  : 'A revision-by-revision record of organizer decisions.'}
+                  : tab === 'Agent review'
+                    ? 'Review the saved evidence and inspect the recommended next action.'
+                    : 'A revision-by-revision record of organizer decisions.'}
             </p>
           </div>
           <button className="primary run" disabled={!d || busy} onClick={audit}>
@@ -208,6 +238,14 @@ function App() {
             </div>
             {tab === 'Sources' ? (
               <Sources data={d} act={act} busy={busy} />
+            ) : tab === 'Agent review' ? (
+              <AgentReview
+                review={review}
+                revision={d.revision}
+                busy={busy}
+                run={() => act('review')}
+                follow={followRecommendation}
+              />
             ) : tab === 'Change history' ? (
               <section className="panel">
                 <span className="eyebrow">Activity</span>
@@ -282,7 +320,7 @@ function App() {
                 </section>
                 <section className="panel">
                   <div className="sectionhead">
-                    <div>
+                    <div id="correction">
                       <span className="eyebrow">Coordinator</span>
                       <h2>Correction review</h2>
                     </div>
@@ -352,7 +390,7 @@ function App() {
                         Verify outputs
                       </button>
                     </div>
-                    <div className="checks">
+                    <div className="checks" id="readback">
                       {[
                         [PanelTop, 'Attendee guide', proof?.guide],
                         [CalendarDays, 'Calendar file', proof?.calendar],

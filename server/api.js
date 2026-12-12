@@ -1,4 +1,5 @@
-import { createCase, authorized, desk, mutate, Problem, fail } from './workflow.js';
+import { createCase, authorized, desk, mutate, Problem, fail, checkRevision } from './workflow.js';
+import { runReview } from './agents.js';
 import { readCase, saveCase } from './store.js';
 import { calendar } from './calendar.js';
 const validId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
@@ -96,7 +97,12 @@ export async function api(req, res) {
       fail(403, 'Organizer access required. Use the browser that created this workspace.');
     if (!post && !action) return send(200, desk(rec.data));
     if (!post || !action) fail(405, 'Unsupported method.');
-    const updated = await mutate(rec.data, action, await input(req));
+    const payload = await input(req);
+    if (action === 'review') {
+      checkRevision(rec.data, payload);
+      return send(200, runReview(rec.data));
+    }
+    const updated = await mutate(rec.data, action, payload);
     if (updated !== rec.data) await saveCase(updated, rec.tag);
     send(200, desk(updated));
   } catch (e) {

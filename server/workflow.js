@@ -1,6 +1,7 @@
 import { randomUUID, randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { seedSources, observation, importUrl, safeUrl } from './sources.js';
 import { compare } from './evidence.js';
+import { publicFields, publicationBlocker } from './agents.js';
 
 export class Problem extends Error {
   constructor(status, message) {
@@ -37,13 +38,6 @@ export function authorized(data, token) {
     timingSafeEqual(Buffer.from(data.owner, 'hex'), Buffer.from(digest(token), 'hex'))
   );
 }
-export function publicFields(source) {
-  return Object.fromEntries(
-    Object.entries(source.claims)
-      .filter(([, v]) => v.key && !v.ambiguous)
-      .map(([k, v]) => [k, v.value]),
-  );
-}
 export function desk(data) {
   const { owner, ...safe } = data;
   const findings = compare(data.official, data.listing, data.aliases);
@@ -57,7 +51,7 @@ function log(data, message) {
   ].slice(-60);
   return data;
 }
-function checkRevision(data, input) {
+export function checkRevision(data, input) {
   if (input.revision !== data.revision)
     fail(409, 'This workspace changed. Reload it and review the current evidence.');
 }
@@ -109,18 +103,18 @@ export async function mutate(original, op, input) {
       y = data.listing.claims.venue?.value;
     if (!x || !y || x === y || data.aliases.length >= 30)
       fail(422, 'Two distinct named venues are required, with up to 30 saved aliases.');
-    if (data.official.claims.event?.key !== data.listing.claims.event?.key)
-      fail(422, 'Confirm event identity before adding a venue alias.');
+    const venueFinding = compare(data.official, data.listing, data.aliases).find(
+      (f) => f.field === 'venue',
+    );
+    if (venueFinding?.status !== 'conflict')
+      fail(422, 'Confirm event identity and a distinct, unambiguous venue on both sources.');
     data.aliases.push([x, y]);
     return log(data, 'Organizer confirmed venue alias');
   }
   if (op === 'propose') {
+    const blocker = publicationBlocker(data);
+    if (blocker) fail(422, blocker);
     const facts = publicFields(data.official);
-    if (!facts.event || !facts.venue || !facts.date || data.official.error)
-      fail(
-        422,
-        'Provide a readable official event name, venue and full date before preparing a guide.',
-      );
     const issues = compare(data.official, data.listing, data.aliases).filter(
       (f) => f.status === 'conflict',
     );

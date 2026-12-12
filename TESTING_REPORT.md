@@ -19,7 +19,7 @@ Tested on December 12, 2026 with Node 24.11.1, desktop Chromium and a 390 × 844
 | Mobile and continuity | Reload the private workspace. Use mobile navigation and check viewport width | Passed. No horizontal overflow on the tested viewport |
 | Build and dependencies | Vite production build and npm audit | Built successfully. The npm registry audit reported zero known vulnerabilities at verification time |
 
-The final Node suite has 17 tests. The API script exercises the complete HTTP workflow independently, including genuine parallel requests against the private Blob store. The browser suite covers the production UI and collects uncaught page exceptions. A separate provider suite exercises live URLs. These suites were run repeatedly during bug fixing.
+The original release suite had 17 tests. The agent-review release expands it to 24. The API script exercises the complete HTTP workflow independently, including genuine parallel requests against the private Blob store. The browser suite covers the production UI and collects uncaught page exceptions. A separate provider suite exercises live URLs. These suites were run repeatedly during bug fixing.
 
 ## Latency
 
@@ -46,3 +46,20 @@ The video was encoded from a live Chromium session. FFmpeg decoded the complete 
 
 
 On the final production release, a further ten guide requests had a 124.65 ms median and a 250.0 ms maximum. The anonymous release check confirmed the hosted MP4 matched the local file byte for byte, byte-range seeking returned HTTP 206, Chromium playback advanced, and the English captions loaded.
+
+## Agent-review release verification
+
+The expanded Node suite passed all 24 tests on two consecutive runs. Browser and API tests passed locally and on two production runs using fresh organizer workspaces. The production build completed and the dependency audit reported zero known vulnerabilities at the time of testing.
+
+| Check | Observed result |
+| --- | --- |
+| Authenticated agent endpoint | Returned the revision, two source reports, field decisions and a recommended action. Anonymous access returned 403. A stale revision returned 409. |
+| Agent actions | Browser followed the recommendation to prepare a draft, inspected the draft, rejected a stale recommendation, and verified both published outputs. A missing date on mobile led back to the source editor. |
+| Claim regressions | Separate breakfast, doors and kickoff times on one line retained the correct clocks and original excerpt. Two distinct ISO dates on one line required clarification. Unresolved event identity and duplicate aliases were rejected. |
+| Existing features | Repeated OCR, source editing, live imports, aliases, stale approval, parallel writes, idempotent approval, independent attendee access, directions, calendar download, edition history and mobile navigation. |
+| Provider availability | Both production import runs returned OJone and 10:00 +05:30 for the December 12 event. |
+| Production guide latency | Two ten-read runs had medians of 147.2 and 141.15 ms. Across all 20 requests the median was 144.1 ms, p95 was 202.6 ms and maximum was 217.2 ms. |
+| Local compute | Across 500 warm operations, extracting and comparing the archived sources took 0.2873 ms median and 0.9011 ms at p95. Comparing stored claims took 0.0017 ms at p95. |
+| Browser startup payload | Vite reported 79.14 kB gzip for the main JavaScript and 2.75 kB gzip for CSS. OCR assets load separately. |
+
+Running two local dev servers uncovered a collision on the hot-reload WebSocket port. Binding hot reload to each application's HTTP server fixed it. The subsequent local browser run completed with zero uncaught page errors. Release checks cover Chromium desktop and phone-width emulation. Native mobile browsers and sustained load were outside this test run.

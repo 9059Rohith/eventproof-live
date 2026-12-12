@@ -24,10 +24,11 @@ const labels = {
 const referenceDay = new Date('2026-01-01T12:00:00Z');
 
 function dateKey(value) {
-  const iso = value.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+  const iso = value.match(/\b\d{4}-\d{2}-\d{2}\b/g);
   if (iso) {
-    const d = new Date(iso[1] + 'T00:00:00Z');
-    return Number.isFinite(+d) && d.toISOString().startsWith(iso[1]) ? iso[1] : '';
+    if (new Set(iso).size !== 1) return '';
+    const d = new Date(iso[0] + 'T00:00:00Z');
+    return Number.isFinite(+d) && d.toISOString().startsWith(iso[0]) ? iso[0] : '';
   }
   const c = chrono.parse(value, referenceDay)[0]?.start;
   if (!c || !c.isCertain('year') || !c.isCertain('month') || !c.isCertain('day')) return '';
@@ -62,12 +63,20 @@ export function extract(text) {
     const values = [];
     for (const line of lines) {
       let value = line.match(label)?.[1]?.trim();
-      if (!value && ['breakfast', 'doors', 'start'].includes(field)) {
-        const role = new RegExp('\\b(?:' + labels[field] + ')\\b', 'i');
-        if (role.test(line))
-          value = line.match(
-            /\b\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:IST|UTC|GMT|[+-]\d\d:\d\d))?/i,
-          )?.[0];
+      if (['breakfast', 'doors', 'start'].includes(field) && (!value || !clockKey(value))) {
+        // Anchor the time to its own activity when a sentence lists several activities.
+        const clock =
+          /(\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:IST|UTC|GMT|[+-]\d\d:\d\d))?)/i;
+        const roleClock = new RegExp(
+          '\\b(?:' + labels[field] + ')\\b\\s*(?::|=|at|from|is)?\\s*' + clock.source,
+          'i',
+        );
+        const candidate = line.match(roleClock)?.[1]?.trim();
+        if (!value || /[,;]|\band\b/i.test(value)) value = candidate || value;
+        if (!value && new RegExp('\\b(?:' + labels[field] + ')\\b', 'i').test(line)) {
+          const times = line.match(new RegExp(clock.source, 'ig')) || [];
+          if (times.length === 1) value = times[0].trim();
+        }
       }
       if (value)
         values.push({

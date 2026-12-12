@@ -25,6 +25,7 @@ def run():
     pub = "public/" + case["id"]
     headers = {"Authorization": "Bearer " + body["token"], "Origin": base}
     check("GET", path, 403)
+    check("POST", path + "/review", 403, json={"revision": case["revision"]})
     assert "owner" not in check("GET", path, 200, headers=headers).json()
     check("GET", pub + "/guide", 404)
 
@@ -37,6 +38,12 @@ def run():
             json={"revision": case["revision"], **data},
         ).json()
 
+    report = op("review")
+    assert (
+        report["decision"]["action"] == "prepare"
+        and report["revision"] == case["revision"]
+    )
+    op("review", 409, revision=case["revision"] - 1)
     case = op("propose")
     old = case["proposal"]["id"]
     case = op(

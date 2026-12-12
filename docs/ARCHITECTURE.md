@@ -1,7 +1,33 @@
-# System architecture
+# EventProof architecture
 
-The browser creates a private organizer workspace on demand. A random organizer token lives in the browser, and only its digest reaches persistence. Guests receive an opaque case identifier and a restricted publication projection. Sources and audits are private.
+## One workspace, two audiences
 
-Scout ingests supported HTTPS event listings or labeled text, optionally transcribed from an image. An embedded English NLP model and deterministic field parsers find excerpts. The verifier compares event identity, organization-confirmed aliases and equivalent activity labels. Coordinator binds a publication proposal to a revision. Approval writes the guide and calendar inputs atomically. An independent read of each published output and refreshed source evidence drives the verification report. External sites are read-only.
+An organizer can open the public landing page and immediately create an isolated workspace. The client generates no account or shared password. The server issues a 32-byte random editing capability and stores its SHA-256 digest. The browser retains the capability locally. Organizer API routes check it before exposing evidence or applying a change. The attendee guide and calendar expose the approved edition through separate read-only projections. Clearing browser storage removes local editor access.
 
-One JSON document per workspace uses SQLite transactions locally and conditional private Blob writes in production. A bounded document size and history window cap storage per case. API clients must retain their current revision and handle HTTP 409 by reading again. Source import never forwards credentials or follows links outside an explicit host allowlist.
+## Evidence and provenance
+
+The source reader ingests public event metadata from supported Luma and Palaner pages, reviewed poster OCR, and pasted announcements. URL imports use an explicit HTTPS host allowlist, validate each redirect and cap response bytes and elapsed time. Poster recognition runs in the browser. The organizer can correct its transcription before saving. The evidence record retains the original excerpt, observation date, source kind and available URL.
+
+The extractor distinguishes seven claim types. It normalizes date and clock values for comparison, retains the words used by each source for inspection, and marks conflicting or incomplete observations for review. The verifier checks event identity before comparing venue or room. A scoped venue alias requires an unresolved venue conflict between comparable events. Current external pages can differ from a historical snapshot.
+
+## Read-only agent review
+
+An authenticated `POST /api/cases/{id}/review` takes the organizer's current revision. A stale revision receives HTTP 409. On success the following components run synchronously within the API function. There are no inter-agent network calls.
+
+| Component | Reads | Returns |
+| --- | --- | --- |
+| Source scout | Reference and compared observation, extracted claims, last read error | Source role and kind, time of observation, usable-claim count and status |
+| Claim verifier | Normalized claims, identity and confirmed aliases | Field, decision and reason for each comparable or uncertain claim |
+| Review coordinator | Official facts, draft revision, last publication and verifier findings | One next action and a plain-language explanation |
+
+The coordinator directs the organizer to sources if required official evidence is missing or unavailable. A current proposal can be inspected. A stale proposal must be rebuilt. Published facts that still match the reference can be checked again. In other cases the coordinator offers to prepare a correction. The same readiness rule guards the actual draft endpoint. Running the review adds no database write, creates no draft and publishes nothing. [Decision implementation](../server/agents.js) · [Contract tests](../tests/agents.test.js)
+
+## Publish and verify
+
+A prepared correction is bound to the workspace revision. Approval compares the submitted revision and proposal ID, then writes the next publication atomically. Locally, SQLite checks the revision during update. In production, private Blob writes check the ETag of the stored representation. A concurrent writer receives HTTP 409. An approval replay with the same publication ID returns the existing edition.
+
+The viewer fetches the published JSON guide and iCalendar separately and in parallel. It checks the guide edition and facts, and checks the calendar UID, sequence, start, summary and location. A failure in one output leaves the other check visible. The external listing has its own observed status. EventProof can generate directions and a new attendee calendar, while external corrections remain the publisher’s responsibility.
+
+## Deployment and operating limits
+
+Static assets are served by Vercel. The API function and private Blob store are configured in Mumbai. All organizer and public API responses specify no-store so a stale client cache cannot masquerade as a fresh verification. The source and history are bounded per workspace. The mutation rate limiter runs per function instance. There is no cross-device editor recovery or distributed request quota in this release. [Configuration](../vercel.json) · [HTTP and race tests](../tests/api_smoke.py)
