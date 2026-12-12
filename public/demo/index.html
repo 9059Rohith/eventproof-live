@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c392d" />
+    <title>EventProof | Live demo</title>
+    <link rel="icon" href="/mark.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f7f2;
+        color: #17372b;
+        font: 16px/1.5 system-ui;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: clamp(16px, 4vw, 48px);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 23px;
+        font-weight: 700;
+      }
+      header img {
+        width: 32px;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.05em;
+      }
+      video {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        background: #0c392d;
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      a {
+        color: #106643;
+        font-weight: 650;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><img src="/mark.svg" alt="" />EventProof</header>
+      <h1>From conflicting venues to a verified arrival guide</h1>
+      <video controls playsinline preload="metadata" src="/media/eventproof-demo.mp4">
+        <track default kind="captions" srclang="en" label="English" src="/media/demo.vtt" />
+      </video>
+      <nav>
+        <a href="/">Open the live app</a
+        ><a href="https://github.com/9059Rohith/eventproof-live">View source on GitHub</a
+        ><a href="/media/eventproof-demo.mp4" download>Download the recording</a>
+      </nav>
+    </main>
+  </body>
+</html>

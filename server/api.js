@@ -1,0 +1,115 @@
+import { createCase, authorized, desk, mutate, Problem, fail } from './workflow.js';
+import { readCase, saveCase } from './store.js';
+import { calendar } from './calendar.js';
+const validId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+const buckets = new Map();
+function rate(req) {
+  const now = Date.now(),
+    key = String(
+      req.headers['x-vercel-forwarded-for'] || req.socket?.remoteAddress || 'local',
+    ).slice(0, 80);
+  if (buckets.size >= 4096)
+    for (const [k, v] of buckets) {
+      if (v.until <= now) buckets.delete(k);
+    }
+  let b = buckets.get(key);
+  if (!b || b.until < now) {
+    if (buckets.size >= 4096) fail(429, 'Please try again shortly.');
+    b = { until: now + 60000, count: 0 };
+    buckets.set(key, b);
+  }
+  if (++b.count > 80) fail(429, 'Please try again in a minute.');
+}
+async function input(req) {
+  if (!String(req.headers['content-type']).startsWith('application/json')) fail(415, 'Send JSON.');
+  let raw = req.body;
+  if (raw === undefined) {
+    let bytes = 0;
+    const chunks = [];
+    for await (const chunk of req) {
+      bytes += Buffer.byteLength(chunk);
+      if (bytes > 20000) fail(413, 'Request too large.');
+      chunks.push(chunk);
+    }
+    raw = Buffer.concat(chunks).toString();
+  }
+  if (Buffer.byteLength(typeof raw === 'string' ? raw : JSON.stringify(raw)) > 20000)
+    fail(413, 'Request too large.');
+  if (typeof raw === 'string') {
+    try {
+      raw = JSON.parse(raw || '{}');
+    } catch {
+      fail(400, 'Invalid JSON.');
+    }
+  }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail(400, 'Expected a JSON object.');
+  return raw;
+}
+export async function api(req, res) {
+  const start = performance.now();
+  const send = (status, data, type = 'application/json; charset=utf-8') => {
+    res.setHeader('cache-control', 'no-store');
+    res.setHeader('x-content-type-options', 'nosniff');
+    res.setHeader('server-timing', 'app;dur=' + (performance.now() - start).toFixed(1));
+    res.statusCode = status;
+    res.setHeader('content-type', type);
+    res.end(typeof data === 'string' ? data : JSON.stringify(data));
+  };
+  try {
+    const u = new URL(req.url, 'http://localhost'),
+      path = u.searchParams.get('route') || u.pathname.replace(/^\/api\/?/, '');
+    if (req.method === 'GET' && path === 'health')
+      return send(200, { status: 'ok', service: 'EventProof', version: '1.0.0' });
+    const post = req.method === 'POST';
+    if (!post && req.method !== 'GET') fail(405, 'Unsupported method.');
+    if (post) {
+      rate(req);
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
+        fail(403, 'Origin mismatch.');
+    }
+    if (post && path === 'cases') {
+      await input(req);
+      const { data, token } = createCase();
+      await saveCase(data);
+      return send(201, { token, workspace: desk(data) });
+    }
+    const [prefix, id, action, ...rest] = path.split('/');
+    if (!validId.test(id || '') || rest.length) fail(404, 'Workspace not found.');
+    const rec = await readCase(id);
+    if (!rec) fail(404, 'Workspace not found.');
+    if (prefix === 'public' && !post && ['guide', 'calendar.ics'].includes(action)) {
+      const p = rec.data.published;
+      if (!p) fail(404, 'The organizer has not published this guide.');
+      if (action === 'calendar.ics') {
+        res.setHeader('content-disposition', 'attachment; filename="eventproof.ics"');
+        return send(200, calendar(id, p), 'text/calendar; charset=utf-8');
+      }
+      return send(200, { id, edition: p.edition, publishedAt: p.publishedAt, facts: p.facts });
+    }
+    if (prefix !== 'cases') fail(404, 'Unknown endpoint.');
+    if (
+      !authorized(
+        rec.data,
+        String(req.headers.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1],
+      )
+    )
+      fail(403, 'Organizer access required. Use the browser that created this workspace.');
+    if (!post && !action) return send(200, desk(rec.data));
+    if (!post || !action) fail(405, 'Unsupported method.');
+    const updated = await mutate(rec.data, action, await input(req));
+    if (updated !== rec.data) await saveCase(updated, rec.tag);
+    send(200, desk(updated));
+  } catch (e) {
+    if (!(e instanceof Problem))
+      console.error(
+        'EventProof request failed:',
+        e.name,
+        String(e.message)
+          .replace(/https?:\/\/\S+/g, '[endpoint]')
+          .slice(0, 140),
+      );
+    send(e.status || 500, {
+      error: e instanceof Problem ? e.message : 'Workspace service unavailable. Retry shortly.',
+    });
+  }
+}

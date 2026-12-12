@@ -1,0 +1,3 @@
+# Live demo plan
+
+Record the deployed application at a desktop viewport for Merry Shipmas judges and community organizers. Target 60–85 seconds. Show an archived Bengaluru venue mismatch, select a field, prepare the correction, approve it, read both independent outputs and walk through the attendee's arrival guide. Finish on the public source repository with the live URL visible. Narrate the decision and its consequence in each scene. Capture the browser directly. Use large readable type, natural cursor movement and clean narration. Review the encoded streams and public playback before release.

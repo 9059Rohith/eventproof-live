@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
+.state/
+artifacts/
+__pycache__/
+*.log
+
+
+.vercel
+.env*
+!.env.example
