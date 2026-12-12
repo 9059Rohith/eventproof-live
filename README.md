@@ -2,7 +2,9 @@
 
 An organizer approves one correction. Attendees get a shareable arrival guide and a calendar that agree. EventProof shows exactly which source line supported each decision.
 
-**[Open the live app](https://eventproof-desk-9059.vercel.app) · [Watch the narrated demo](https://eventproof-desk-9059.vercel.app/demo/) · [Read the test report](TESTING_REPORT.md)**
+**[Open the live app](https://eventproof-desk-9059.vercel.app) Â· [Watch the narrated demo](https://eventproof-desk-9059.vercel.app/demo/) Â· [Read the test report](TESTING_REPORT.md)**
+
+![Desktop evidence desk showing both archived venue claims](docs/media/evidence-desk.png)
 
 ## Try it in one minute
 
@@ -56,5 +58,5 @@ The organizer designates the reference source. Uncertain or incomplete evidence 
 
 A next release could support authenticated publisher updates and organizer account recovery. The prototype fits the **Open Build** track.
 
-[Execution plan](PROJECT_EXECUTION_PLAN.md) · [Ten phase prompts](execution_prompts/) · [Requirements](REQUIREMENTS.md) · [Risk register](RISK_REGISTER.md) · [Roadmap](IMPLEMENTATION_ROADMAP.md) · [Delivery checklist](TASK_CHECKLIST.md) · [Demo plan](DEMO_VIDEO_PLAN.md) · [Release report](FINAL_DELIVERY_REPORT.md)
+[Execution plan](PROJECT_EXECUTION_PLAN.md) Â· [Ten phase prompts](execution_prompts/) Â· [Requirements](REQUIREMENTS.md) Â· [Risk register](RISK_REGISTER.md) Â· [Roadmap](IMPLEMENTATION_ROADMAP.md) Â· [Delivery checklist](TASK_CHECKLIST.md) Â· [Demo plan](DEMO_VIDEO_PLAN.md) Â· [Release report](FINAL_DELIVERY_REPORT.md)
 

@@ -1,6 +1,6 @@
 # Delivery sequence
 
-01 Requirements and baseline — depends on New project; existing AutoDemand remains independent..
+01 Requirements and baseline — depends on an independent project workspace.
 
 02 Workflow architecture — depends on 01.
 

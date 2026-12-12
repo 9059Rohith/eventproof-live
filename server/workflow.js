@@ -116,7 +116,7 @@ export async function mutate(original, op, input) {
   }
   if (op === 'propose') {
     const facts = publicFields(data.official);
-    if (!facts.event || !facts.venue || !data.official.claims.date?.key || data.official.error)
+    if (!facts.event || !facts.venue || !facts.date || data.official.error)
       fail(
         422,
         'Provide a readable official event name, venue and full date before preparing a guide.',

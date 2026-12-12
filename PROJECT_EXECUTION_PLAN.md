@@ -10,7 +10,7 @@ Implementation and tasks — Compare the public Luma and Palaner sources. Treat 
 
 Files and output — REQUIREMENTS.md, RISK_REGISTER.md
 
-Dependencies — New project; existing AutoDemand remains independent.. Priority P0. Estimate 15 min.
+Dependencies — an independent project workspace. Priority P0. Estimate 15 min.
 
 Tests, acceptance and verification — Both seed sources are attributed. A user can inspect evidence before approval.
 

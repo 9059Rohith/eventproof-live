@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.553
+Two people can register for the same event and still travel to different venues.
+
+00:00:04.553 --> 00:00:08.138
+EventProof helps the organizer catch that before anyone leaves.
+
+00:00:08.594 --> 00:00:11.486
+This archived Bengaluru example shows why.
+
+00:00:11.486 --> 00:00:13.897
+The organizer reference says OJone.
+
+00:00:13.897 --> 00:00:16.169
+An earlier listing says Zo House.
+
+00:00:16.169 --> 00:00:19.682
+Both claims keep their original source and excerpt.
+
+00:00:20.157 --> 00:00:24.445
+The coordinator drafts a correction using the organizer reference.
+
+00:00:24.445 --> 00:00:27.563
+Here are the event, venue, date, and start time.
+
+00:00:27.563 --> 00:00:31.461
+If the evidence changes before approval, this draft expires.
+
+00:00:31.922 --> 00:00:35.542
+Approval publishes a versioned arrival guide and a calendar.
+
+00:00:35.542 --> 00:00:38.378
+The verifier fetches both public outputs again.
+
+00:00:38.378 --> 00:00:42.299
+The outside listing stays flagged until its publisher changes it.
+
+00:00:42.750 --> 00:00:45.783
+An attendee opens this public guide without signing in.
+
+00:00:45.783 --> 00:00:50.305
+They can download the calendar or get directions if they followed the old listing.
+
+00:00:50.782 --> 00:00:56.141
+Extraction runs on a local English language model with explicit rules for dates and times.
+
+00:00:56.141 --> 00:01:02.274
+The application, tests, measured latency, and execution plan are available from this public repository.

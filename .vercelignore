@@ -1,0 +1,9 @@
+artifacts/
+.state/
+.env*
+__pycache__/
+tests/
+docs/
+execution_prompts/
+*.md
+scripts/record_demo.py

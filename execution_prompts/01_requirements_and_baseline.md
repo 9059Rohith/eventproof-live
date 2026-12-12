@@ -4,7 +4,7 @@
 Product lead
 
 ## Context
-EventProof is a public event-discrepancy desk with read-only evidence, a revisioned organizer workflow and independently shareable arrival and calendar outputs. Dependencies: New project; existing AutoDemand remains independent..
+EventProof is a public event-discrepancy desk with read-only evidence, a revisioned organizer workflow and independently shareable arrival and calendar outputs. Dependencies: an independent project workspace.
 
 ## Objective
 Translate the venue discrepancy into a checkable organizer decision. Record actor roles, inputs, scope and judging evidence.

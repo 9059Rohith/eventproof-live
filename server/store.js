@@ -20,6 +20,7 @@ export async function readCase(id) {
     const r = await get('cases/' + id + '.json', {
       access: 'private',
       useCache: false,
+      // Compression weakens the HTTP ETag. Request the stored representation for ifMatch.
       headers: { 'accept-encoding': 'identity' },
     });
     if (!r || r.statusCode !== 200) return null;

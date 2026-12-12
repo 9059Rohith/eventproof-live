@@ -7,8 +7,3 @@ dist/
 artifacts/
 __pycache__/
 *.log
-
-
-.vercel
-.env*
-!.env.example

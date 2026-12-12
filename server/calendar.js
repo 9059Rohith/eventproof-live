@@ -25,7 +25,6 @@ function fold(line) {
   return out;
 }
 export function calendar(id, pub) {
-  const date = pub.date.replaceAll('-', '');
   const dt = new Date(pub.date + 'T00:00:00Z');
   dt.setUTCDate(dt.getUTCDate() + 1);
   const start = calendarStart(pub.date, pub.facts.start);

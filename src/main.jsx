@@ -390,6 +390,8 @@ function App() {
               {d.official.kind === 'snapshot'
                 ? 'Historical case · refresh to check current listings'
                 : 'Evidence workspace'}{' '}
+              <a href="/demo/">Watch demo</a>
+              <a href="https://github.com/9059Rohith/eventproof-live">GitHub</a>
               {elapsed !== null && <span>Last action {elapsed} ms</span>}
             </footer>
           </>
