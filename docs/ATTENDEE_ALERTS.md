@@ -17,6 +17,7 @@ Use sensitive environment settings on the hosting provider. Bind sending to the 
 | Channel | Required server settings | Provider setup |
 | --- | --- | --- |
 | Email | `RESEND_API_KEY`, `EVENTPROOF_EMAIL_FROM` | Verify the sender domain and enable sending. [Resend email endpoint](https://resend.com/docs/api-reference/emails/send-email) |
+| Gmail email | `GMAIL_SMTP_USER`, `GMAIL_SMTP_APP_PASSWORD` | Use the organizer Gmail address and an app password from an eligible Google account with 2-Step Verification. Resend takes precedence when configured. [Google setup](https://support.google.com/accounts/answer/185833) |
 | SMS | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_SMS_FROM` | Provision a sender authorized to reach the participant’s region. Use international-format recipient numbers. [Twilio Messages API](https://www.twilio.com/docs/messaging/api/message-resource) |
 | WhatsApp | Twilio account SID and auth token, `TWILIO_WHATSAPP_FROM`, `TWILIO_WHATSAPP_CONTENT_SID` | Register the WhatsApp sender. Supply an approved template that accepts six variables in order: event, venue, activity, room, instruction, public guide URL. The sender variable holds its international number. [WhatsApp template setup](https://www.twilio.com/docs/whatsapp/tutorial/send-whatsapp-notification-messages-templates) |
 

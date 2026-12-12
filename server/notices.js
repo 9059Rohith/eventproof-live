@@ -39,7 +39,7 @@ export function channels(id, env = process.env) {
     allowed &&
     Boolean(/^AC[a-fA-F0-9]{32}$/.test(env.TWILIO_ACCOUNT_SID || '') && env.TWILIO_AUTH_TOKEN);
   return {
-    email: allowed && Boolean(env.RESEND_API_KEY && env.EVENTPROOF_EMAIL_FROM),
+    email: allowed && Boolean((env.RESEND_API_KEY && env.EVENTPROOF_EMAIL_FROM) || (env.GMAIL_SMTP_USER && env.GMAIL_SMTP_APP_PASSWORD)),
     sms: twilio && Boolean(env.TWILIO_SMS_FROM),
     whatsapp: twilio && Boolean(env.TWILIO_WHATSAPP_FROM && env.TWILIO_WHATSAPP_CONTENT_SID),
   };
@@ -54,6 +54,20 @@ async function deliver(channel, to, data, notice, env, network, key) {
   const message = publicText(data, notice, origin);
   let url, options;
   if (channel === 'email') {
+    if (!(env.RESEND_API_KEY && env.EVENTPROOF_EMAIL_FROM)) {
+      const { createTransport } = await import('nodemailer');
+      const smtp = createTransport({
+        host: 'smtp.gmail.com', port: 465, secure: true,
+        connectionTimeout: 6500, greetingTimeout: 6500, socketTimeout: 8000,
+        auth: { user: env.GMAIL_SMTP_USER, pass: env.GMAIL_SMTP_APP_PASSWORD.replace(/\s/g, '') },
+      });
+      const result = await smtp.sendMail({
+        from: { name: 'EventProof', address: env.GMAIL_SMTP_USER },
+        to: { name: '', address: to }, subject: 'Event update · ' + notice.activity, text: message,
+        disableFileAccess: true, disableUrlAccess: true,
+      });
+      return result.accepted.length ? 'accepted' : 'rejected';
+    }
     url = 'https://api.resend.com/emails';
     options = {
       headers: {

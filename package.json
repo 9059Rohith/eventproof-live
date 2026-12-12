@@ -20,6 +20,7 @@
     "@vercel/blob": "^2.9.0",
     "chrono-node": "^2.10.3",
     "lucide-react": "^1.91.0",
+    "nodemailer": "^10.6.6",
     "parse5": "^8.1.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
