@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1332" viewBox="0 0 1120 1332" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">EventProof Live — evidence, approval, publication and verification flows</title><desc id="desc">Three input paths converge on private observations. Findings branch to a clean audit, clarification and re-evaluation, or a correction draft. Approval can publish an edition or return a stale draft for another review. Guide and calendar are checked separately. An external publisher handoff remains open until rechecked.</desc><defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#315362"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#087d66"/></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a3591c"/></marker>
+<marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#69508f"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="1332" rx="0" fill="#f8faf7" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="1120" height="103" rx="0" fill="#103c3b" stroke="none" stroke-width="1.6"/>
+<text x="36" y="30" fill="#a7e4cb" font-size="15" font-weight="700" text-anchor="start">EVENTPROOF LIVE   /   SYSTEM ARCHITECTURE</text>
+<text x="34" y="76" fill="#ffffff" font-size="40" font-weight="700" text-anchor="start">How a source conflict reaches the attendee</text>
+<rect x="20" y="120" width="1080" height="134" rx="12" fill="#f0f4f4" stroke="#c9d6d7" stroke-width="1.6"/>
+<text x="37" y="145" fill="#315362" font-size="13" font-weight="700" text-anchor="start">INPUTS   /   ORGANIZER-SELECTED MATERIAL</text>
+<rect x="20" y="278" width="1080" height="655" rx="12" fill="#f2f7f4" stroke="#c6d8cf" stroke-width="1.6"/>
+<text x="37" y="301" fill="#315362" font-size="13" font-weight="700" text-anchor="start">ORGANIZER WORKSPACE   /   PRIVATE EVIDENCE AND APPROVAL</text>
+<rect x="20" y="954" width="1080" height="349" rx="12" fill="#f5f2f9" stroke="#d6cfe2" stroke-width="1.6"/>
+<text x="37" y="979" fill="#5a447b" font-size="13" font-weight="700" text-anchor="start">PUBLISHED OUTPUTS, INDEPENDENT READBACK AND FOLLOW-UP</text>
+<path d="M202 242 V266 H550 V319" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M562 242 V319" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M917 242 V266 H574 V319" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M367 360 H318" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M560 396 V427" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M560 504 V524" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M439 567 H307" fill="none" stroke="#087d66" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+<path d="M681 567 H812" fill="none" stroke="#a3591c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-amber)"/>
+<path d="M962 529 V465 H759" fill="none" stroke="#a3591c" stroke-width="2.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#arrow-amber)"/>
+<path d="M560 610 V639" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M560 716 V737" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M438 781 H309" fill="none" stroke="#a3591c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-amber)"/>
+<path d="M173 742 V678 H367" fill="none" stroke="#a3591c" stroke-width="2.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#arrow-amber)"/>
+<path d="M560 825 V848" fill="none" stroke="#087d66" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+<path d="M560 925 V996 H198 V1015" fill="none" stroke="#087d66" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+<path d="M560 925 V1015" fill="none" stroke="#087d66" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+<path d="M560 996 H920 V1015" fill="none" stroke="#69508f" stroke-width="2.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M198 1092 V1134" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M560 1092 V1134" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M920 1092 V1134" fill="none" stroke="#69508f" stroke-width="2.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M198 1211 V1241 H374" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M560 1211 V1223" fill="none" stroke="#315362" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow-ink)"/>
+<path d="M920 1211 V1241 H746" fill="none" stroke="#69508f" stroke-width="2.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="44" y="165" width="316" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="202" y="183" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">01 · 02 · 03   /   SOURCE PAGES</text>
+<text x="202" y="208" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Official and partner listings</text>
+<text x="202" y="229" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Bounded Luma and Palaner reads</text>
+<rect x="402" y="165" width="316" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="560" y="183" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">04   /   SESSION SCHEDULE</text>
+<text x="560" y="208" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Published Sessionize feed</text>
+<text x="560" y="229" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Stable room and session IDs</text>
+<rect x="760" y="165" width="316" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="918" y="183" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">05 · 06   /   SUPPLIED MATERIAL</text>
+<text x="918" y="208" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Poster or announcement</text>
+<text x="918" y="229" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Reviewed English OCR or pasted text</text>
+<rect x="367" y="319" width="386" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="560" y="337" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">INGESTION   /   SOURCE-SPECIFIC RECORDS</text>
+<text x="560" y="362" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Capture source observations</text>
+<text x="560" y="383" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Exact excerpts, origin, time and scope</text>
+<rect x="41" y="322" width="277" height="77" rx="12" fill="#e4f6ee" stroke="#5d9d8a" stroke-width="1.6"/>
+<text x="179.5" y="340" fill="#087d66" font-size="12.5" font-weight="700" text-anchor="middle">PRIVATE STORE</text>
+<text x="179.5" y="365" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Save evidence and history</text>
+<text x="179.5" y="386" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Vercel Blob · SQLite locally</text>
+<rect x="361" y="427" width="398" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="560" y="445" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">07–15   /   IDENTITY, EVIDENCE AND IMPACT</text>
+<text x="560" y="470" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Compare equivalent claims</text>
+<text x="560" y="491" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Resolve venue, session and activity times</text>
+<path d="M 560 524 L 681 567 L 560 610 L 439 567 Z" fill="#fff2de" stroke="#ac7039" stroke-width="2"/>
+<text x="560" y="565" fill="#633c1d" font-size="17" font-weight="700" text-anchor="middle">Audit result</text>
+<text x="560" y="585" fill="#633c1d" font-size="15" font-weight="400" text-anchor="middle">Next step?</text>
+<rect x="46" y="530" width="261" height="77" rx="12" fill="#e4f6ee" stroke="#5d9d8a" stroke-width="1.6"/>
+<text x="176.5" y="548" fill="#087d66" font-size="12.5" font-weight="700" text-anchor="middle">AGREEMENT</text>
+<text x="176.5" y="573" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Keep the clean audit</text>
+<text x="176.5" y="594" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Recheck when sources change</text>
+<rect x="812" y="529" width="264" height="77" rx="12" fill="#fff2de" stroke="#c59b6e" stroke-width="1.6"/>
+<text x="944" y="547" fill="#a3591c" font-size="12.5" font-weight="700" text-anchor="middle">MISSING OR AMBIGUOUS</text>
+<text x="944" y="572" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Ask the organizer</text>
+<text x="944" y="593" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Update evidence and rerun</text>
+<text x="573" y="629" fill="#315362" font-size="13" font-weight="700">Correction needed</text>
+<rect x="367" y="639" width="386" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="560" y="657" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">16   /   DRAFT</text>
+<text x="560" y="682" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Preview the scoped correction</text>
+<text x="560" y="703" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Bind proposal to revision and source IDs</text>
+<path d="M 560 737 L 682 781 L 560 825 L 438 781 Z" fill="#fff2de" stroke="#ac7039" stroke-width="2"/>
+<text x="560" y="779" fill="#633c1d" font-size="17" font-weight="700" text-anchor="middle">17 · Approval</text>
+<text x="560" y="799" fill="#633c1d" font-size="15" font-weight="400" text-anchor="middle">still valid?</text>
+<rect x="38" y="742" width="271" height="77" rx="12" fill="#fff2de" stroke="#c59b6e" stroke-width="1.6"/>
+<text x="173.5" y="760" fill="#a3591c" font-size="12.5" font-weight="700" text-anchor="middle">STALE REVISION   /   HTTP 409</text>
+<text x="173.5" y="785" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Return for review</text>
+<text x="173.5" y="806" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Prepare a fresh proposal</text>
+<text x="573" y="840" fill="#087d66" font-size="13" font-weight="700">Approved</text>
+<rect x="367" y="848" width="386" height="77" rx="12" fill="#e4f6ee" stroke="#5d9d8a" stroke-width="1.6"/>
+<text x="560" y="866" fill="#087d66" font-size="12.5" font-weight="700" text-anchor="middle">18   /   APPROVED CONDITIONAL WRITE</text>
+<text x="560" y="891" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Publish a versioned edition</text>
+<text x="560" y="912" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Stable event or workshop identity</text>
+<rect x="40" y="1015" width="316" height="77" rx="12" fill="#e4f6ee" stroke="#5d9d8a" stroke-width="1.6"/>
+<text x="198" y="1033" fill="#087d66" font-size="12.5" font-weight="700" text-anchor="middle">PUBLIC GUIDE URL   /   QR</text>
+<text x="198" y="1058" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Guest reads approved facts</text>
+<text x="198" y="1079" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">23 · Directions, room and offline recovery</text>
+<rect x="402" y="1015" width="316" height="77" rx="12" fill="#e4f6ee" stroke="#5d9d8a" stroke-width="1.6"/>
+<text x="560" y="1033" fill="#087d66" font-size="12.5" font-weight="700" text-anchor="middle">PUBLIC CALENDAR URL</text>
+<text x="560" y="1058" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Guest downloads the ICS</text>
+<text x="560" y="1079" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Stable UID and edition sequence</text>
+<rect x="762" y="1015" width="316" height="77" rx="12" fill="#f1ecfa" stroke="#a592bb" stroke-width="1.6"/>
+<text x="920" y="1033" fill="#69508f" font-size="12.5" font-weight="700" text-anchor="middle">22   /   ON REQUEST</text>
+<text x="920" y="1058" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Draft publisher handoff</text>
+<text x="920" y="1079" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Organizer can contact the listing owner</text>
+<rect x="40" y="1134" width="316" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="198" y="1152" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">19   /   INDEPENDENT GET</text>
+<text x="198" y="1177" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Verify the public guide</text>
+<text x="198" y="1198" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Compare scope, facts and edition</text>
+<rect x="402" y="1134" width="316" height="77" rx="12" fill="#ffffff" stroke="#8ca7ad" stroke-width="1.6"/>
+<text x="560" y="1152" fill="#315362" font-size="12.5" font-weight="700" text-anchor="middle">20   /   INDEPENDENT GET</text>
+<text x="560" y="1177" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Parse the served ICS</text>
+<text x="560" y="1198" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Check UID, sequence, start and location</text>
+<rect x="762" y="1134" width="316" height="77" rx="12" fill="#f1ecfa" stroke="#a592bb" stroke-width="1.6"/>
+<text x="920" y="1152" fill="#69508f" font-size="12.5" font-weight="700" text-anchor="middle">21   /   EXTERNAL RECHECK</text>
+<text x="920" y="1177" fill="#122f36" font-size="21" font-weight="700" text-anchor="middle">Read the publisher again</text>
+<text x="920" y="1198" fill="#102f36" font-size="15.6" font-weight="400" text-anchor="middle">Match, still stale or unavailable</text>
+<rect x="374" y="1223" width="372" height="50" rx="12" fill="#173e41" stroke="none" stroke-width="1.6"/>
+<text x="560" y="1245" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">Per-output verification receipts</text>
+<text x="560" y="1263" fill="#d4ede2" font-size="14" font-weight="400" text-anchor="middle">Expected and observed values + check time</text>
+<text x="69" y="1319" fill="#315362" font-size="15" font-weight="400" text-anchor="start">Solid arrows carry data or decisions. Dashed arrows show conditional follow-up or a return for rework.</text>
+</svg>

@@ -34,9 +34,169 @@ For your own event, start with **Check my event**. An organizer can reopen the s
 
 ## System architecture
 
-[![EventProof Live architecture with 24 illustrated specialists across evidence collection, interpretation, organizer approval, publication, and independent verification](docs/media/specialist-architecture.svg)](docs/media/specialist-architecture.svg)
+[![Flow diagram from three input channels through evidence checks, organizer decisions, approval and publication to separate readbacks and external follow-up](docs/media/architecture-flow.svg)](docs/media/architecture-flow.svg)
 
-Each numbered character represents one role in the application. In a typical venue correction, the approval coordinator (17) checks the draft revision, the publisher (18) saves the new edition, and the guide and calendar verifiers (19–20) read the public outputs back. [Explore all 24 roles and their tests](docs/ROLE_MATRIX.md).
+Follow the solid arrows to trace a correction from its sources to an attendee’s phone. The amber branches show where a missing fact or stale approval returns to the organizer. The external publisher has its own path: the organizer can hand off a correction, then check what the publisher actually serves.
+
+### What runs in parallel
+
+This is the default **Run 24-agent demo** dependency graph. The organizer authorizes the practice publication at launch. Six stages can start immediately. Only the archived venue audit feeds the venue draft; the KubeCon schedule, poster and briefing exercise separate inputs. A node can return multiple specialist receipts.
+
+```mermaid
+flowchart TD
+    start(["Organizer starts an isolated practice run"])
+    start --> audit["Compare archived venue claims<br/>01–03, 07, 09–15"]
+    start --> poster["Read poster with OCR · 05"]
+    start --> announcement["Inspect organizer briefing · 06"]
+    start --> schedule["Import published schedule · 04"]
+    start --> external["Recheck live listings · 21"]
+    start --> report["Read practice ledger · 24"]
+    schedule --> resolve["Resolve one session · 08"]
+    audit --> draft["Prepare venue correction · 16"]
+    draft --> publish["Approve and publish practice edition · 17–18"]
+    publish --> verify["Verify guide and calendar · 19–20"]
+    publish --> handoff["Prepare publisher handoff · 22"]
+    publish --> recover["Open attendee destination · 23"]
+    classDef entry fill:#103c3b,color:#fff,stroke:#103c3b
+    classDef approval fill:#fff2de,color:#51361d,stroke:#ab7549
+    class start entry
+    class draft,publish approval
+```
+
+Every executed stage records its tool calls, evidence IDs and result in the browser’s run history. [Executable dependency graph](shared/studioPlan.js) · [All 24 named roles](docs/ROLE_MATRIX.md) · [Illustrated role directory](docs/media/specialist-architecture.svg)
+
+<details>
+<summary><strong>Runtime and storage flow</strong> — browser, private API, public endpoints and external publishers</summary>
+
+```mermaid
+flowchart LR
+    org["Organizer browser<br/>React desk + local OCR"] -->|"Private editing capability"| api["Node.js API"]
+    api -->|"Fetch allowed URLs"| pub["Luma · Palaner · Sessionize"]
+    pub -->|"JSON-LD / schedule / fetch error"| api
+    api -->|"Revision-checked write"| db[("Private Vercel Blob<br/>SQLite locally")]
+    db -->|"Observations, proposals and editions"| api
+    guest["Signed-out attendee"] -->|"QR or shared URL"| read["Public guide / session / ICS routes"]
+    db -->|"Approved fields only"| read
+    read -->|"Stable URL and edition"| guest
+    api -->|"Independent GET requests"| read
+    read -->|"Guide facts and calendar bytes"| api
+    api -->|"Expected vs observed receipts"| db
+    guest -->|"After successful online visit"| cache[("Device guide cache")]
+    cache -->|"Offline: last confirmed edition"| guest
+```
+
+[API and storage boundaries](docs/ARCHITECTURE.md) · [Attendee offline behavior](docs/ATTENDEE_GUIDE.md)
+</details>
+
+<details>
+<summary><strong>Session publishing and failure recovery</strong> — ambiguity, concurrent writes, replay and failed source reads</summary>
+
+```mermaid
+flowchart TD
+    source["Read source or schedule"] --> readable{"Read successful?"}
+    readable -->|"No"| last["Keep last good observation and record failure"]
+    last -->|"Retry source"| source
+    readable -->|"Yes"| scope{"Event or session clearly identified?"}
+    scope -->|"Ambiguous"| ask["Organizer selects identity, session or room"]
+    ask -->|"Re-evaluate evidence"| scope
+    scope -->|"Event-wide"| event["Draft against event observations"]
+    scope -->|"One workshop"| session["Draft against provider session ID and observed schedule"]
+    event --> auth{"Authorized organizer approves?"}
+    session --> auth
+    auth -->|"Pending"| privateDraft["Draft stays private"]
+    auth -->|"Approve"| replay{"Same accepted proposal?"}
+    replay -->|"Yes"| previous["Return existing edition"]
+    replay -->|"No"| revision{"Current revision, scope and evidence?"}
+    revision -->|"Stale: 409"| refresh["Reload evidence and prepare a fresh draft"]
+    refresh --> scope
+    revision -->|"Current"| write["Conditional write to that scope"]
+    write -->|"Concurrent write wins: 409"| refresh
+    write -->|"Success"| edition["Advance only this edition; keep its URL and UID"]
+    edition --> guide["Read back guide"]
+    edition --> ics["Read back ICS"]
+    guide --> g["Guide: verified / mismatch / unavailable"]
+    ics --> c["Calendar: verified / mismatch / unavailable"]
+```
+
+[Approval and publication sequence](docs/ARCHITECTURE.md) · [Workshop publication rules](docs/SESSION_SCHEDULE.md)
+</details>
+
+<details>
+<summary><strong>Studio execution controls</strong> — custom dependencies, pause, stop, blocked work and retry</summary>
+
+```mermaid
+flowchart TD
+    select["Directory role, scenario or custom steps"] --> plan["Add required prerequisites"]
+    plan --> valid{"Dependency graph acyclic?"}
+    valid -->|"No"| edit["Reject cycle and edit dependencies"]
+    edit --> plan
+    valid -->|"Yes"| ready["Dispatch stages whose prerequisites completed"]
+    ready --> running["Run independent stages concurrently"]
+    running -->|"Success"| receipt["Store result, timing and role receipts"]
+    receipt -->|"More stages ready"| ready
+    receipt -->|"All settled"| history["Run history and analytics"]
+    running -->|"Failed stage"| block["Block dependent stages; record failure"]
+    block --> history
+    history -->|"Retry failed or interrupted work"| retry["New practice case, rerun prerequisites"]
+    retry --> plan
+    ready -->|"Pause"| pause["Finish in-flight work; hold new dispatch"]
+    pause -->|"Resume"| ready
+    ready -->|"Stop"| stop["Cancel queued stages"]
+    stop --> history
+    running -->|"Page reload"| interrupted["Mark interrupted; API request may finish"]
+    interrupted --> history
+```
+
+[Runner and retained history](docs/STUDIO_WORKFLOWS.md)
+</details>
+
+<details>
+<summary><strong>Assistant and optional connector flows</strong> — local answers, hosted composition, Gmail and WhatsApp</summary>
+
+```mermaid
+flowchart TD
+    q["Organizer question"] --> auth["Check organizer capability"]
+    auth --> route{"What is requested?"}
+    route -->|"Facts, receipts or pilot counts"| tools["Read scoped evidence and tool results"]
+    tools --> local["Grounded local answer"]
+    tools -->|"Opt-in and budget available"| model["OpenAI selects grounded passages"]
+    model -->|"Success"| stream["Stream selected evidence"]
+    model -->|"Provider failure or budget exhausted"| local
+    route -->|"Practice run"| launch["Organizer launches isolated studio workflow"]
+    route -->|"Gmail search"| mail["Authorized read-only Gmail query"]
+    mail --> snippets["Return snippets privately; omit from chat history and hosted requests"]
+    wa["Incoming WhatsApp message"] --> sig{"Valid signature and configured number?"}
+    sig -->|"No"| reject["Reject or ignore delivery"]
+    sig -->|"Yes"| dedup["Check message receipt and bound workspace"]
+    dedup -->|"New eligible text"| facts["Read public approved edition"]
+    facts --> reply["Reply with approved fact and stable guide URL"]
+    dedup -->|"Already handled"| skip["Skip duplicate reply"]
+```
+
+[Connector configuration, permissions and fallback behavior](docs/ASSISTANT_INTEGRATIONS.md)
+</details>
+
+<details>
+<summary><strong>Attendee, pilot reporting and public sharing</strong> — what qualifies as use and what can leave the workspace</summary>
+
+```mermaid
+flowchart LR
+    open["Open guide or scan QR"] --> view["View approved event or select session"]
+    view -->|"Online refresh"| diff["Show changes in a newer edition"]
+    view -->|"I followed the old listing"| recovery["23 · Show confirmed arrival instructions"]
+    view --> action["Open directions or download calendar"]
+    action --> qualifies{"Enrolled event, consent and eligible intentional action?"}
+    qualifies -->|"Yes"| ledger[("Deduplicated event action ledger")]
+    qualifies -->|"No"| no["No qualifying action recorded"]
+    open -.->|"Passive opens and polls"| no
+    ledger --> report["24 · Private pilot report"]
+    audits["Eligible audits, verification receipts and documented feedback"] --> report
+    org["Organizer chooses to share audit"] --> summary["Allowlisted public summary"]
+    summary -->|"Organizer revokes"| closed["Public summary returns 404"]
+```
+
+[Pilot inclusion rules and audit summaries](docs/PILOT_OPERATIONS.md)
+</details>
 
 React and Vite serve the organizer desk and attendee guide. The Node.js API compares evidence and checks approval against the workspace revision. Private Vercel Blob stores production records. The event-wide guide and each published workshop have stable public identities. [Full architecture and publication sequence](docs/ARCHITECTURE.md) · [Source-to-module map](docs/ARCHITECTURE.md#implementation-map)
 
