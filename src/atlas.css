@@ -750,3 +750,9 @@ body {
     translate: 13px -4px;
   }
 }
+
+.case-brief { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px 28px; padding:clamp(16px,3vw,28px); margin:16px 0; background:#f2f6ee; color:#183629; border:1px solid #c9d9c6; border-radius:16px; }
+.case-brief h2 { font:normal clamp(1.4rem,3vw,2rem)/1.15 'DM Serif Text',Georgia,serif; margin:6px 0; }
+.case-brief p { max-width:62ch; margin:0; line-height:1.55; }
+.case-brief nav { display:grid; gap:8px; }
+.case-brief a { display:inline-flex; align-items:center; gap:8px; color:#17513b; text-underline-offset:3px; }

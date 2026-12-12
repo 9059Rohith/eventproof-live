@@ -272,6 +272,19 @@ function App() {
             <p className="demo-note">The demo publishes a separate OJone practice guide.</p>
           )}
         </Masthead>
+        {tab === 'Evidence desk' && (
+          <section className="case-brief" aria-labelledby="case-brief-title">
+            <div>
+              <span className="eyebrow">Bengaluru &middot; Arrival guide</span>
+              <h2 id="case-brief-title">Which venue should attendees trust?</h2>
+              <p>Two archived listings named different venues. Follow the organizer&apos;s decision to OJone, then check exactly what an attendee receives.</p>
+            </div>
+            <nav aria-label="Explore the Bengaluru case">
+              <a href="/guide/8b669445-200f-432a-99f4-ff026fa3e505">Open the published guide <ArrowUpRight size={16} /></a>
+              <a href="/demo/">Watch the decision and delivery <Play size={15} /></a>
+            </nav>
+          </section>
+        )}
         {err && (
           <div role="alert" className="warn">
             {err} {!d && <button onClick={load}>Retry</button>}

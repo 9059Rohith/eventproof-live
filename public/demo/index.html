@@ -15,7 +15,7 @@ h1{font-weight:600;letter-spacing:-.055em;font-size:clamp(2rem,5vw,4rem);line-he
 p{color:#c7cfd5;margin:0 0 24px;max-width:66ch}video{display:block;width:100%;height:auto;aspect-ratio:8/5;border:1px solid #425361;border-radius:12px;background:#121c25}
 nav{justify-content:flex-start;margin:20px 0 26px;gap:12px 24px}details{border-top:1px solid #3b4853;padding:16px 0}summary{cursor:pointer;font-weight:650}ol{columns:2;padding-left:1.7rem;max-width:850px;color:#d5dde1}li{padding:4px 0}time{font-variant-numeric:tabular-nums;color:#c4f7ba;margin-right:6px}
 @media(max-width:620px){ol{columns:auto}}
-</style>
+button.chapter{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:4px;text-decoration:underline;text-underline-offset:4px}button.chapter:focus-visible{outline:2px solid #effda6}</style>
 </head>
 <body>
 <main>
@@ -28,9 +28,13 @@ nav{justify-content:flex-start;margin:20px 0 26px;gap:12px 24px}details{border-t
 <track default kind="captions" srclang="en" label="English captions" src="/media/studio-demo.vtt">
 </video>
 <nav aria-label="Recording resources"><a href="/media/eventproof-studio.mp4" download>Download MP4</a><a href="/media/studio-demo.vtt" download>English captions</a><a href="https://github.com/9059Rohith/eventproof-live">View source</a></nav>
-<details open><summary>Chapters</summary><ol>
+<details open><summary>Jump to a chapter</summary><ol>
 <li><time>0:00</time> The venue question</li><li><time>0:10</time> Compare the archived sources</li><li><time>0:22</time> Meet all 24 specialists</li><li><time>0:32</time> Run the conflict analyst</li><li><time>0:44</time> Launch the practice workflow</li><li><time>1:06</time> Verify the 24-role trace</li><li><time>1:28</time> Ask the assistant</li><li><time>1:42</time> Publish an arrival instruction</li><li><time>1:56</time> Open the on-site board</li><li><time>2:10</time> Inspect the Gmail sent message</li><li><time>2:24</time> Check WhatsApp delivery and read receipts</li><li><time>2:42</time> Follow the guest guide</li></ol></details>
 <details><summary>Original Bengaluru walkthrough</summary><p>The earlier 63-second release demonstrated the event-wide correction and guest guide.</p><nav><a href="/media/eventproof-demo.mp4">Play the original MP4</a><a href="/media/demo.vtt">Original English captions</a></nav></details>
+<section aria-labelledby="verify"><h2 id="verify">Check the result yourself</h2>
+<p>Open the published Bengaluru guide to see the approved venue. For a reproducible check of how the comparison works, the evaluation report includes the public notices, expected answers, missed conflicts and abstentions.</p>
+<nav aria-label="Inspect the evidence"><a href="/guide/8b669445-200f-432a-99f4-ff026fa3e505">Published attendee guide</a><a href="/#workflow-studio">Inspect a workflow</a><a href="https://github.com/9059Rohith/eventproof-live/blob/main/docs/EVALUATION.md">Read the paired evaluation</a></nav></section>
 </main>
+<script src="/demo/chapters.js" defer></script>
 </body>
 </html>
