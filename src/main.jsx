@@ -299,6 +299,7 @@ function App() {
                       : 'Active case'}
                   </span>
                   <h2>{title}</h2>
+                  <small id="source-check-help">Recheck sources to save a fresh comparison. Publishing requires separate approval.</small>
                 </div>
                 <div className="casemeta">
                   <span>
@@ -311,9 +312,9 @@ function App() {
                     Sources<b>02</b>
                   </span>
                 </div>
-                <button className="case-audit" disabled={busy} onClick={audit}>
+                <button className="case-audit" aria-describedby="source-check-help" disabled={busy} onClick={audit}>
                   <RefreshCw size={15} className={busy ? 'spin' : ''} />
-                  {busy ? 'Working…' : 'Run audit'}
+                  {busy ? 'Working…' : 'Recheck sources'}
                 </button>
               </div>
             )}
@@ -574,7 +575,7 @@ function App() {
                           ))}
                         </details>
                         <p className="hint">
-                          Readback checks the published edition. Run audit to fetch current external
+                          Readback checks the published edition. Recheck sources to fetch current external
                           evidence. Third-party edits require their publisher.
                         </p>
                       </section>

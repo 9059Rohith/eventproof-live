@@ -127,7 +127,7 @@ def run(base):
         assert receipt["guide"]["status"] == "Verified" and receipt["calendar"]["status"] == "Verified"
         assert receipt["edition"] == 1 and "owner" not in receipt
         btn("Verify outputs").click()
-        btn("Run audit").click()
+        btn("Recheck sources").click()
         expect(page.get_by_text("Source check finished")).to_be_visible()
         btn("Change history").click()
         expect(page.get_by_text("Arrival guide and calendar published")).to_be_visible()

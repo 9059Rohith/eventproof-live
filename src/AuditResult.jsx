@@ -64,7 +64,7 @@ export function AuditResult({ run, revision, act, busy, caseId }) {
       </p>
       {revision !== run.revision && (
         <p className="hint">
-          Workspace is now at revision {revision}. Run audit for a new comparison.
+          Workspace is now at revision {revision}. Recheck sources for a new comparison.
         </p>
       )}
       {Object.entries(run.observations).map(([side, s]) => (

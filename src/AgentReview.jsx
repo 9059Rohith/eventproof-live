@@ -14,7 +14,7 @@ export default function AgentReview({ review, revision, busy, run, follow }) {
         </button>
       </div>
       <p className="muted">
-        Inspect the saved evidence and decide the next organizer action. Use Run audit to refresh
+        Inspect the saved evidence and decide the next organizer action. Use Recheck sources to refresh
         external listings.
       </p>
       {review && (

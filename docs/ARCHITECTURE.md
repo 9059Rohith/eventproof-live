@@ -24,7 +24,7 @@ A two-source intake reads both selected inputs before saving a workspace revisio
 
 The comparison checks event identity before reconciling venue, campus, building, entrance, room, address or coordinates. Time checks distinguish the date, start, doors and breakfast. An ambiguous match raises a question for the organizer. Each saved audit has a run ID, referenced observations, per-role results and changes since the previous run. Legacy observations receive stable derived IDs. [Evidence extraction](../server/evidence.js) · [Audit records and retention](../server/audits.js)
 
-**Agent review** inspects the current revision without writing a draft or fetching a publisher. Its scout summarizes source coverage, its verifier compares claims, and its coordinator recommends the next action. **Run audit** refreshes the selected evidence and saves a run. **Approve and publish** is a separate organizer action. [Review implementation](../server/agents.js) · [Role matrix](ROLE_MATRIX.md)
+**Agent review** inspects the current revision without writing a draft or fetching a publisher. Its scout summarizes source coverage, its verifier compares claims, and its coordinator recommends the next action. **Recheck sources** refreshes the selected evidence and saves a run. **Approve and publish** is a separate organizer action. [Review implementation](../server/agents.js) · [Role matrix](ROLE_MATRIX.md)
 
 ## Approval and independent verification
 

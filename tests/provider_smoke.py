@@ -23,7 +23,7 @@ with sync_playwright() as p:
             page.get_by_label("Announcement text").input_value().replace("\n", " | "),
         )
     click("Evidence desk")
-    click("Run audit")
+    click("Recheck sources")
     expect(page.get_by_text("Source check finished")).to_be_visible(timeout=30000)
     print(
         "After refresh:", page.locator(".findingfoot").inner_text().replace("\n", " ")
