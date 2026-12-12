@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.js",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-evaluation.mjs",
     "test": "node --test tests/*.test.js",
     "test:roles": "node scripts/test-roles.js",
     "bench": "node scripts/benchmark.js",

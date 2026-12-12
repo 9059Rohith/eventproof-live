@@ -281,6 +281,7 @@ function App() {
             </div>
             <nav aria-label="Explore the Bengaluru case">
               <a href="/guide/8b669445-200f-432a-99f4-ff026fa3e505">Open the published guide <ArrowUpRight size={16} /></a>
+              <a href="/evaluation/">Inspect six public correction notices <ArrowUpRight size={16} /></a>
               <a href="/demo/">Watch the decision and delivery <Play size={15} /></a>
             </nav>
           </section>

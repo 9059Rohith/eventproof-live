@@ -10,7 +10,13 @@ The evaluation operator transcribed the notices into a reproducible pair of evid
 
 The labels are third-party publisher statements mapped to EventProof's fields, with no second independent review of the transcription and no blinded user study of the interface. Selection used notices explicitly disclosing amendments. The sample is too small and too concentrated on changes to estimate population accuracy, generalize to unstructured announcements, or support a customer claim.
 
-## Results
+## Clock precision update
+
+The [interactive report](https://eventproof-desk-9059.vercel.app/evaluation/) runs the release engine at build time on the named-field transcripts. Dotted AM/PM and explicitly approximate times are now recognized. A source that gives an approximate time and another that gives an exact time still require organizer review.
+
+On the same twelve named fields, correct agreements rose from 3 to 6 and abstentions fell from 5 to 2 versus commit `e0a8d29`. Both versions detected 4 of 6 conflicts, missed 2 and produced zero false alarms. On unlabeled fragments both detected 0 conflicts, missed 6 and abstained 9 times. This is a regression replay on known notices used during development, not a fresh independent validation. Run `node tests/evaluation-replay.mjs e0a8d29` to reproduce.
+
+## Original studio evaluation results
 
 Each condition contains the same six changed fields and six unchanged fields. A false alarm calls an unchanged field conflicting. A miss includes any changed field for which the system did not issue a conflict, including an abstention. The separate abstention column counts all uncertain, unavailable or unextracted fields. These overlapping counts should not be summed.
 

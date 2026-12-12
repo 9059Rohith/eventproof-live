@@ -2,7 +2,8 @@ artifacts/
 .state/
 .env*
 __pycache__/
-tests/
+tests/*
+!tests/evaluation-materials.json
 docs/
 execution_prompts/
 *.md

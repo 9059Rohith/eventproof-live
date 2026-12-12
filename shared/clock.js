@@ -2,6 +2,7 @@
 export function parseClock(value) {
   const match = String(value)
     .trim()
+    .replace(/\b([ap])\.m\.(?=\s|$)/i, '$1m')
     .match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(IST|UTC|GMT|Z|[+-]\d{2}:\d{2})?$/i);
   if (!match || (!match[2] && !match[3])) return null;
   let hour = Number(match[1]);

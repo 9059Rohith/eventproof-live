@@ -56,8 +56,11 @@ function dateKey(value) {
 }
 
 function clockKey(value) {
-  const clock = parseClock(value);
-  return clock ? (clock.zoned ? 'utc:' : 'local:') + clock.minutes : '';
+  const approximate = /^(?:about|around|approximately|approx\.?)\s+/i;
+  const clock = parseClock(value.trim().replace(approximate, ''));
+  if (!clock) return '';
+  const precision = approximate.test(value.trim()) ? 'approx-' : '';
+  return precision + (clock.zoned ? 'utc:' : 'local:') + clock.minutes;
 }
 
 export function keyFor(field, value) {
@@ -179,7 +182,15 @@ export function compare(ref, other, aliases = [], confirmed = false) {
         const mixedZone =
           ['doors', 'breakfast', 'start'].includes(field) &&
           left.key.split(':')[0] !== right.key.split(':')[0];
-        if (mixedZone) reason = 'Only one source identifies the time zone';
+        if (
+          (left.key.startsWith('approx-') || right.key.startsWith('approx-')) &&
+          ['doors', 'breakfast', 'start'].includes(field)
+        ) {
+          if (left.key === right.key) {
+            status = 'consistent';
+            reason = 'Both sources give the same approximate time';
+          } else reason = 'An approximate time needs organizer confirmation';
+        } else if (mixedZone) reason = 'Only one source identifies the time zone';
         else {
           status = left.key === right.key || isAlias ? 'consistent' : 'conflict';
           reason = isAlias

@@ -6,6 +6,8 @@
 
 ![Redesigned workspace showing the live demo control and the archived Bengaluru venue comparison](docs/media/workbench-live.webp)
 
+[Explore six public amendments field by field](https://eventproof-desk-9059.vercel.app/evaluation/). Each result is generated from the release comparison engine and displayed beside the source and publisher label.
+
 ## The Bengaluru case
 
 The archived Merry Shipmas observations named **OJone** on the organizer page and **Zo House** on a second listing. By release testing, both live pages named OJone. The desk keeps the original wording and capture dates, so a reviewer can replay the historical disagreement and then see what a fresh check finds. [Organizer page](https://luma.com/t1bhjc0d) · [Compared listing](https://palaner.com/events/luma-a41a412588)
