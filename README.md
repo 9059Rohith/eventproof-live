@@ -1,93 +1,99 @@
 # EventProof Live
 
-![EventProof poster showing two conflicting event listings and one approved arrival guide](docs/media/eventproof-poster.png)
+**Which venue should an attendee trust when two event listings disagree?** EventProof shows the organizer what each source said, publishes the approved destination to a guest guide and calendar, then fetches both back to check what attendees actually receive.
 
-**[Open the live app](https://eventproof-desk-9059.vercel.app) · [GitHub](https://github.com/9059Rohith/eventproof-live) · [Watch the original 63-second demo](https://eventproof-desk-9059.vercel.app/demo/) · [Release checks](TESTING_REPORT.md)**
+**[Open the live desk](https://eventproof-desk-9059.vercel.app) · [See the published attendee guide](https://eventproof-desk-9059.vercel.app/guide/8b669445-200f-432a-99f4-ff026fa3e505) · [Watch the original 63-second walkthrough](https://eventproof-desk-9059.vercel.app/demo/)**
 
-## 1. Which venue should an attendee travel to?
+![EventProof project poster showing two listings leading to one approved arrival guide](docs/media/eventproof-poster.png)
 
-Two archived Merry Shipmas Bengaluru observations named different venues, OJone and Zo House. By release testing, both public pages named OJone. An attendee holding the older listing still needs directions. The organizer needs to see when each claim was observed, decide what to publish and check what attendees actually receive. EventProof keeps historical evidence and lets the organizer compare it with a fresh read. [Organizer page](https://luma.com/t1bhjc0d) · [Compared listing](https://palaner.com/events/luma-a41a412588)
+## The Bengaluru case
 
-## 2. Try the organizer and attendee workflows
+The archived Merry Shipmas observations named **OJone** on the organizer page and **Zo House** on a second listing. By release testing, both live pages named OJone. The desk keeps the original wording and capture dates, so a reviewer can replay the historical disagreement and then see what a fresh check finds. [Organizer page](https://luma.com/t1bhjc0d) · [Compared listing](https://palaner.com/events/luma-a41a412588)
 
-Open the app without signing in. The desk starts with the dated, archived Bengaluru case. Select **venue** and inspect both excerpts. Choose **Prepare correction**, inspect the affected fields, then **Approve and publish**. Read back the guide and calendar. Open the attendee link in a separate browser or display its QR. The guide leads with the approved destination, with directions, calendar and help for someone who followed an old listing. An attendee who loaded the guide online can reopen it offline and see its last confirmation.
+## Try it in 90 seconds
 
-To check your own event, select **Check my event**, provide your organizer reference and the listing or announcement attendees use, then run the comparison. Review uncertainty and the highest-priority issue before drafting. Reopen the same browser later and run another audit to see what changed. [Operator quick start](docs/OPERATOR_GUIDE.md) · [Attendee guide](docs/ATTENDEE_GUIDE.md)
-
-![Organizer desk showing the original Bengaluru venue claims](docs/media/evidence-desk.png)
-
-## 3. Supported evidence and correction scope
-
-| Input | What EventProof can establish |
+| In the live desk | What to look for |
 | --- | --- |
-| Public Luma and Palaner event pages | A bounded read of publisher event metadata with its original field path, value and observation time. A failed refresh preserves the last successful read. |
-| Pasted organizer announcements | Field claims with original excerpts. An incomplete event name, ambiguous entrance or missing time zone triggers review. |
-| English poster images | Browser OCR, reviewable low-confidence lines, the original transcript and an image digest. Organizer edits remain distinguishable from the transcription. |
-| Sessionize public All JSON schedule | Session and room IDs, titles and available times. The organizer confirms the event association, resolves ambiguous sessions and supplies an offset when needed. |
+| Select **venue** in the archived case. | Read OJone and Zo House side by side, with an excerpt and observation date for each. |
+| Choose **Prepare correction** and inspect the draft. | Check the destination and the two outputs that approval will update. |
+| Choose **Approve and publish**. | Inspect the independently fetched guide and calendar values for this edition. |
+| Choose **Show QR** or copy the attendee link. | Open it in a separate browser. A guest can get directions to OJone and download the calendar without signing in. |
 
-The session editor can publish one workshop under its own stable public link and calendar UID. Its edition can change independently of neighboring workshops. The real schedule acceptance case used 603 sessions and 37 rooms. The isolation regression compares an unrelated guide and calendar before and after a room change. [Session integration and replay](docs/SESSION_SCHEDULE.md)
+For your own event, start with **Check my event**. An organizer can reopen the same browser later to compare new evidence with the previous audit. [Operator guide with screens](docs/OPERATOR_GUIDE.md) · [90-second finalist pitch](docs/SUBMISSION.md)
 
-## 4. How the 24 specialist roles work
+## System architecture
 
-The roles form a tool-driven workflow. They inspect sources, resolve event and session identity, distinguish doors from session start, rank discrepancies, prepare corrections and check actual outputs. Each audit receives a run ID. Its trace identifies the roles that actually ran, their tool, evidence references, timestamps and results. Poster and schedule roles run when the appropriate material is supplied. The organizer chooses the reference and approves publication. The workflow uses local NLP, structured parsing and explicit rules, so it operates without an API key.
+![System diagram showing the supported inputs, private observations and audit, human approval, public guide and calendar, and independent verification](docs/media/system-architecture.svg)
 
-A read-only review can inspect saved observations immediately. A user-triggered audit can refresh remote sources. The organizer can inspect older observations, draft a publisher handoff, and distinguish reported contact from a later observed correction. [All 24 roles and scenario coverage](docs/ROLE_MATRIX.md) · [Pilot and publisher operations](docs/PILOT_OPERATIONS.md)
+React and Vite serve the organizer desk and attendee guide. The Node.js API compares evidence and checks approval against the workspace revision. Private Vercel Blob stores production records. The event-wide guide and each published workshop have stable public identities. [Full architecture and publication sequence](docs/ARCHITECTURE.md) · [Source-to-module map](docs/ARCHITECTURE.md#implementation-map)
 
-## 5. Architecture, privacy and reliability
+## Evidence the organizer can bring
 
-```mermaid
-flowchart LR
-  Sources[Publisher pages, schedules, text and reviewed OCR] --> Store[Private observations]
-  Store --> Audit[Identity, comparison and audit trace]
-  Audit --> Draft[Revision-bound correction]
-  Draft --> Approval[Organizer approval]
-  Approval --> Guide[Public guide]
-  Approval --> ICS[Public calendar]
-  Guide --> Readback[Independent output reads]
-  ICS --> Readback
-  Readback --> Receipt[Expected and observed values]
-```
+| Source | What survives the audit |
+| --- | --- |
+| **Luma or Palaner listing** | Publisher field path, quoted value, observation time and redirect destination. A failed reread retains the last successful observation. |
+| **Pasted announcement** | Original wording for claims such as a changed entrance. An excerpt missing the event name can trigger a focused identity question. |
+| **English poster** | Reviewed OCR transcript, low-confidence lines and an image digest. Tesseract runs in the browser. |
+| **Sessionize All JSON** | Stable session and room IDs, titles and timestamps. The organizer confirms which event the schedule belongs to before publishing a workshop. |
 
-React and Vite serve the desk. Node.js uses WinkNLP and chrono-node for extraction, with browser-side Tesseract for optional OCR. SQLite backs local workspaces and private Vercel Blob backs the deployment. A random editor capability protects organizer routes. Conditional writes reject concurrent conflicting edits. Repeated approval preserves the edition. The public guide exposes approved facts. A separate opt-in audit summary can be revoked. Production inputs use bounded reads and allowlisted providers. [Architecture](docs/ARCHITECTURE.md) · [Public and private API implementation](server/api.js)
+In the production schedule check, the importer read **603 sessions in 37 rooms**. The reviewer selected one registration session, approved its provider room and opened its own public guide. [Workshop scope diagram and acceptance evidence](docs/SESSION_SCHEDULE.md)
 
-## 6. Performance and test evidence
+## How the 24 roles make a decision
 
-The release benchmark measured **0.54 ms median and 2.28 ms p95** for extracting and comparing the two archived source texts over 500 warm local runs. Comparing stored claims took **0.008 ms p95**. These measurements cover local compute. Live publisher reads, public delivery and first-use OCR have separate latency. Browser acceptance also checks the actual public outputs, QR contents, offline recovery and accessibility. See the release report for results and the remaining physical-device and organizer checks. [Testing report](TESTING_REPORT.md)
+| Stage | What the organizer or attendee can inspect |
+| --- | --- |
+| **Collect evidence · 01–06** | Source type, original excerpt, observation time and provider identity. Schedule and poster roles run when those inputs are supplied. |
+| **Interpret claims · 07–12** | Event and session identity, destination, activity-specific times, evidence support and freshness. |
+| **Decide and publish · 13–18** | Disputed fields, affected outputs, priority, proposed change and the organizer’s revision-bound approval. |
+| **Verify and follow up · 19–24** | Actual public guide and calendar reads, external listing status, publisher handoff, attendee recovery and opt-in pilot records. |
 
-## 7. Run it and repeat the checks
+A run ID connects the executed roles to their tools, timestamps, evidence and results. Local NLP and explicit rules keep the workflow usable without a paid model key. [Role-by-role contracts and scenario coverage](docs/ROLE_MATRIX.md)
 
-Use Node.js 24. The local server defaults to port 4173. The Python browser checks require Chromium. The fixture-based API and browser regressions use a local instance.
+## What was verified
+
+| Release check | Recorded result |
+| --- | --- |
+| Regression and specialist checks | **73/73 tests** passed. **24/24 specialist roles** passed their individual checks. |
+| Guest experience | Public QR decoding, calendar download, updated editions, offline reopening and previously shared links passed. |
+| Accessibility | Automated scans found zero WCAG 2.0/2.1 A/AA violations across eight tested screens. |
+| Latency | **199.1 ms p95** across 20 HTTPS reads of one public guide. Extracting and comparing the archived text pair took **2.28 ms p95** over 500 warm local runs. |
+
+Mobile checks used Chromium at phone width. A physical-phone scan and an unaided outside-organizer pilot remain open. [Test methods, measurements and limits](TESTING_REPORT.md)
+
+## Run locally
+
+Use Node.js 24. Start the desk at `http://127.0.0.1:4173` with local SQLite storage.
 
 ```sh
 npm ci
-npm test
-npm run test:roles
-npm run build
-npm run bench
 npm run dev
 ```
 
-Then, in a second terminal, run the browser and HTTP checks. The real-source acceptance depends on upstream availability and reports what the providers return at test time.
+In a second terminal, run the regressions, the sequential specialist checks and the production build.
+
+```sh
+npm test
+npm run test:roles
+npm run build
+```
+
+For browser acceptance, install the Python requirements and Chromium. The fixture-based suites run against the local server. [Browser commands](TESTING_REPORT.md#reproduce-the-checks) · [Environment settings](.env.example)
 
 ```sh
 python -m pip install -r tests/requirements.txt
 python -m playwright install chromium
 python tests/api_smoke.py http://127.0.0.1:4173
 python tests/browser_smoke.py http://127.0.0.1:4173
-python tests/real_event_acceptance.py http://127.0.0.1:4173
 ```
 
-Set `EVENTPROOF_DATA` to change local storage. Production deployments require a private Vercel Blob token on the server. [Environment example](.env.example) · [Acceptance scripts](tests/)
+## Merry Shipmas submission
 
-## 8. Merry Shipmas submission
+**Track — Open Build.** The opening case comes from this community’s own event. A judge can inspect the two venue claims, approve a correction, and open the public result within the live finalist slot.
 
-**Choose Open Build.** The project addresses a documented discrepancy from this event and gives a reviewer a complete action to try in 90 seconds. The reviewer can inspect the evidence, approve one correction and open the resulting public guide from a second browser. Technical claims can be checked against dated observations, independent output reads and reproducible tests. Practice demonstrations are excluded from customer counts.
-
-| Material | Link |
+| For the reviewer | For the operator |
 | --- | --- |
-| Product and implementation | [Public app](https://eventproof-desk-9059.vercel.app) · [GitHub repository](https://github.com/9059Rohith/eventproof-live) |
-| Portal copy and finalist cut | [Submission text and 90-second live pitch](docs/SUBMISSION.md) |
-| Recording material | [Three-minute recording script for this release](docs/THREE_MINUTE_SCRIPT.md) · [Original short recording](https://eventproof-desk-9059.vercel.app/demo/) |
-| Verification | [Release report](FINAL_DELIVERY_REPORT.md) · [Tests, measurements and open checks](TESTING_REPORT.md) |
+| [Submission copy and live finalist pitch](docs/SUBMISSION.md) | [Organizer quick start](docs/OPERATOR_GUIDE.md) |
+| [Three-minute recording script](docs/THREE_MINUTE_SCRIPT.md) | [Attendee sharing and recovery](docs/ATTENDEE_GUIDE.md) |
+| [Release handoff and outstanding checks](FINAL_DELIVERY_REPORT.md) | [Pilot measurements and publisher handoffs](docs/PILOT_OPERATIONS.md) |
 
-The participant completes the event’s peer-feedback gate and submits the public links through the event portal. Independent organizer use and a physical-phone scan are tracked separately from automated acceptance.
+The participant completes the event’s peer-feedback gate and submits the public links through the event portal.

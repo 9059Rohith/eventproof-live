@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="355" viewBox="0 0 864 355" role="img" aria-labelledby="title desc">
+<title id="title">One workshop publication</title><desc id="desc">The provider endpoint and selected session identify the approved workshop. Other sessions and the event keep their own editions.</desc>
+<defs><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12604b" stroke-width="1.6"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#285471" stroke-width="1.6"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif"><rect x="1" y="1" width="862" height="353" rx="16" fill="#f6f8f3" stroke="#b3c9bf"/>
+<text x="24" y="40" fill="#12352f" font-size="30" font-weight="700" text-anchor="start">Workshop publication scope</text>
+<text x="24" y="68" fill="#445e56" font-size="18" font-weight="400" text-anchor="start">A session gets its own link, edition and calendar identity.</text>
+<rect x="24" y="102" width="253" height="138" rx="12" fill="#e1eee6" stroke="#b3c9bf"/>
+<text x="40" y="135" fill="#12352f" font-size="21" font-weight="700" text-anchor="start">Sessionize schedule</text>
+<text x="40" y="169" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">Provider endpoint ID</text>
+<text x="40" y="197" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">+ selected session ID</text>
+<rect x="316" y="102" width="251" height="138" rx="12" fill="#fff4d8" stroke="#b3c9bf"/>
+<text x="331" y="135" fill="#12352f" font-size="21" font-weight="700" text-anchor="start">Scoped approval</text>
+<text x="331" y="169" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">Confirm room and start.</text>
+<text x="331" y="197" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">Review one workshop.</text>
+<rect x="608" y="102" width="232" height="138" rx="12" fill="#e8f0f5" stroke="#b3c9bf"/>
+<text x="624" y="135" fill="#12352f" font-size="21" font-weight="700" text-anchor="start">Session edition</text>
+<text x="624" y="169" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">Public guide and QR</text>
+<text x="624" y="197" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">Session-specific ICS UID</text>
+<path d="M277 172 H315" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M567 172 H607" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<rect x="24" y="265" width="816" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/>
+<text x="41" y="291" fill="#12352f" font-size="18" font-weight="650" text-anchor="start">Event-wide guide and other sessions</text>
+<text x="41" y="316" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">Each continues to serve its own last approved edition.</text>
+</g></svg>

@@ -1,10 +1,36 @@
 # Organizer quick start
 
-1. **Choose your evidence.** On the desk select **Check my event**. Provide the organizer reference and the second source people are using. Select URL or pasted text for each. For a poster, open **Sources**, select its side and choose **Read poster**. Check the flagged lines before saving.
-2. **Understand the result.** Open the highest-priority field. Read both values and their original excerpts. The run shows when each source was observed. If two names could describe different editions, inspect the records before confirming a shared identity. An unverified read shows the last successful observation.
-3. **Draft and approve.** Choose **Prepare correction**, inspect the before-and-after values and publication targets, then approve. If a source changes while the draft is open, prepare a fresh proposal. The guide and calendar share one publication edition.
-4. **Change a workshop.** In **Sessions**, import the organizer-authorized Sessionize All JSON endpoint. Confirm the event association, select the session ID and its room, and confirm the time offset if the provider omits it. Review and approve that session only. [Session instructions](SESSION_SCHEDULE.md)
-5. **Verify and share.** Inspect the separate guide and calendar results. Copy the public attendee link or show its QR. Open **Operations** for a durable expected-versus-observed record. If a third-party listing remains stale, prepare a publisher handoff. Record contact only after it actually occurred.
-6. **Return and measure.** Reopen the same browser and run the audit again. Change history gives prior run IDs and changes since the previous observation. Share only the limited audit summary if appropriate. For a real event you organize, explicitly enroll it in **Operations**. Practice workspaces remain outside pilot reporting.
+[README](../README.md) / **Operator guide** · [Live desk](https://eventproof-desk-9059.vercel.app) · [Public example guide](https://eventproof-desk-9059.vercel.app/guide/8b669445-200f-432a-99f4-ff026fa3e505)
 
-Current input support covers public Luma and Palaner event listings, Sessionize All schedules, organizer-entered announcements, and reviewed English poster images. Private uploads and source excerpts stay in the organizer workspace. External pages can change or refuse a read. An attendee needs connectivity for the initial visit. [Operating limits](ATTENDEE_GUIDE.md)
+## Check the two sources
+
+Open **Check my event**. Choose the organizer reference first, then the listing or announcement attendees are using. Enter a supported URL or paste the original wording for each. For an English poster, use **Sources → Read poster** and review flagged lines before saving the transcription.
+
+![Organizer evidence desk comparing the two archived Bengaluru venue claims](media/evidence-desk.png)
+
+The screenshot shows the archived Bengaluru case. On your own audit, open the highest-priority field and read both excerpts and dates.
+
+| Finding | What to do |
+| --- | --- |
+| **Consistent** | Inspect the observed values. A later audit will show changes from this run. |
+| **Conflict** | Check the original wording and which event or session it describes. Prepare a correction using the confirmed organizer facts. |
+| **Uncertain** | Resolve the specific question. For example, confirm the edition before comparing two similarly named events. |
+| **Unavailable** | Check the time of the last successful read. Retry the publisher or supply fresh evidence. |
+
+## Approve the right scope
+
+**For the whole event**, choose **Prepare correction**, check the before-and-after values and their publication targets, then choose **Approve and publish**. If an intervening edit makes the proposal stale, review the current evidence and prepare a new draft.
+
+**For one workshop**, open **Sessions**, import the authorized Sessionize All endpoint, confirm the event, and select the provider session ID. Confirm the room and any required UTC offset for that date, then approve that session’s edition. [Session instructions and diagram](SESSION_SCHEDULE.md)
+
+## Verify what attendees see
+
+Inspect the independent guide and calendar results. Each shows expected and observed values. Use **Copy attendee link** or **Show QR** to open the public guide in a separate browser. The mobile capture below shows the published practice edition of the Bengaluru guide.
+
+<img src="media/attendee-guide.png" width="340" alt="Published phone-width guide for Merry Shipmas showing OJone, directions, calendar download and the edition confirmation time">
+
+If an outside listing still disagrees, use **Operations** to prepare a publisher handoff. Record contact only after it occurs, then reread the listing to check the result. [Publisher handoff and verification](PILOT_OPERATIONS.md) · [Guest recovery and offline behavior](ATTENDEE_GUIDE.md)
+
+## Return for the next check
+
+Reopen the same organizer browser and run the audit again. **Change history** shows earlier run IDs and changed observations. Share the read-only summary if appropriate. For an actual event you organize, enroll it explicitly in **Operations** before using the pilot report. Practice runs remain outside customer metrics.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="866" height="560" viewBox="0 0 866 560" role="img" aria-labelledby="title desc">
+<title id="title">EventProof system architecture</title><desc id="desc">Supported sources enter a private audit workspace. Organizer approval publishes an event or workshop edition, which attendees read through the guide and calendar. Separate HTTP reads verify both outputs.</desc>
+<defs><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12604b" stroke-width="1.6"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#285471" stroke-width="1.6"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif"><rect x="1" y="1" width="864" height="558" rx="16" fill="#f6f8f3" stroke="#b3c9bf"/>
+<text x="26" y="42" fill="#12352f" font-size="30" font-weight="700" text-anchor="start">System architecture</text>
+<text x="26" y="69" fill="#445e56" font-size="18" font-weight="400" text-anchor="start">Where evidence is kept, who can approve it and what attendees can open.</text>
+<rect x="20" y="94" width="239" height="365" rx="12" fill="#eef3ed" stroke="#d2ddd4"/>
+<rect x="282" y="94" width="296" height="365" rx="12" fill="#e1eee6" stroke="#bdcfc2"/>
+<rect x="601" y="94" width="245" height="365" rx="12" fill="#e8f0f5" stroke="#c1d0d9"/>
+<text x="35" y="124" fill="#12604b" font-size="20" font-weight="700" text-anchor="start">Evidence inputs</text>
+<text x="299" y="124" fill="#12604b" font-size="20" font-weight="700" text-anchor="start">Private workspace</text>
+<text x="616" y="124" fill="#285471" font-size="20" font-weight="700" text-anchor="start">Public outputs</text>
+<rect x="31" y="148" width="216" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="44" y="176" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Event listings</text><text x="44" y="199" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Luma and Palaner</text>
+<rect x="31" y="236" width="216" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="44" y="264" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Organizer material</text><text x="44" y="287" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Text or reviewed poster OCR</text>
+<rect x="31" y="324" width="216" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="44" y="352" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Session schedule</text><text x="44" y="375" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Sessionize All JSON</text>
+<rect x="294" y="148" width="272" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="307" y="176" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Observations</text><text x="307" y="199" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Source, time and quoted evidence</text>
+<rect x="294" y="236" width="272" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="307" y="264" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Audit and draft</text><text x="307" y="287" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Compare fields and select scope</text>
+<rect x="294" y="324" width="272" height="68" rx="12" fill="#fff4d8" stroke="#b3c9bf"/><text x="307" y="352" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Organizer approval</text><text x="307" y="375" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Check proposal ID and revision</text>
+<rect x="613" y="148" width="221" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="626" y="176" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Attendee guide</text><text x="626" y="199" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Stable URL and QR</text>
+<rect x="613" y="236" width="221" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="626" y="264" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Calendar file</text><text x="626" y="287" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Stable UID and sequence</text>
+<rect x="613" y="324" width="221" height="68" rx="12" fill="#ffffff" stroke="#b3c9bf"/><text x="626" y="352" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Approved edition</text><text x="626" y="375" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">Event-wide or one workshop</text>
+<path d="M247 182 H293" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M247 270 H268 V189 H293" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M247 358 H274 V197 H293" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M430 216 V235" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M430 304 V323" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M566 358 H612" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M797 324 V305" stroke="#285471" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrb)"/>
+<path d="M628 324 H606 V182 H612" stroke="#285471" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrb)"/>
+<text x="299" y="424" fill="#12604b" font-size="17" font-weight="650" text-anchor="start">Node.js API</text>
+<text x="299" y="445" fill="#445e56" font-size="14" font-weight="400" text-anchor="start">Private Blob in production · SQLite locally</text>
+<text x="616" y="424" fill="#285471" font-size="17" font-weight="650" text-anchor="start">Guest access</text>
+<text x="616" y="445" fill="#445e56" font-size="14" font-weight="400" text-anchor="start">Guide and calendar download</text>
+<rect x="20" y="477" width="826" height="66" rx="12" fill="#123d34" stroke="#123d34"/>
+<text x="38" y="503" fill="#fff" font-size="19" font-weight="700" text-anchor="start">Independent verification</text>
+<text x="38" y="528" fill="#e0eee5" font-size="17" font-weight="400" text-anchor="start">Fetch guide JSON and calendar separately. Save expected and observed values for each.</text>
+</g></svg>

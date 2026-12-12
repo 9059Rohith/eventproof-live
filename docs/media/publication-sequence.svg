@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="542" viewBox="0 0 856 542" role="img" aria-labelledby="title desc">
+<title id="title">Approval and verification sequence</title><desc id="desc">The organizer prepares and approves a revision-bound draft. The API saves its edition, fetches both public outputs and records what each returned.</desc>
+<defs><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12604b" stroke-width="1.6"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#285471" stroke-width="1.6"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif"><rect x="1" y="1" width="854" height="540" rx="16" fill="#f6f8f3" stroke="#b3c9bf"/>
+<text x="24" y="40" fill="#12352f" font-size="30" font-weight="700" text-anchor="start">Publishing one edition</text>
+<text x="24" y="68" fill="#445e56" font-size="18" font-weight="400" text-anchor="start">The organizer approves a specific draft. A later read checks the public result.</text>
+<rect x="13" y="91" width="170" height="45" rx="12" fill="#e1eee6" stroke="#b3c9bf"/>
+<text x="98" y="120" fill="#12352f" font-size="18" font-weight="650" text-anchor="middle">Organizer</text>
+<line x1="98" y1="137" x2="98" y2="437" stroke="#b3c9bf" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="250" y="91" width="170" height="45" rx="12" fill="#e1eee6" stroke="#b3c9bf"/>
+<text x="335" y="120" fill="#12352f" font-size="18" font-weight="650" text-anchor="middle">Workflow API</text>
+<line x1="335" y1="137" x2="335" y2="437" stroke="#b3c9bf" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="455" y="91" width="170" height="45" rx="12" fill="#e1eee6" stroke="#b3c9bf"/>
+<text x="540" y="120" fill="#12352f" font-size="18" font-weight="650" text-anchor="middle">Private store</text>
+<line x1="540" y1="137" x2="540" y2="437" stroke="#b3c9bf" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="673" y="91" width="170" height="45" rx="12" fill="#e8f0f5" stroke="#b3c9bf"/>
+<text x="758" y="120" fill="#12352f" font-size="18" font-weight="650" text-anchor="middle">Public endpoints</text>
+<line x1="758" y1="137" x2="758" y2="437" stroke="#b3c9bf" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="216.5" y="168" fill="#12604b" font-size="16" font-weight="600" text-anchor="middle">Prepare correction</text>
+<path d="M98 177 H335" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<text x="437.5" y="212" fill="#12604b" font-size="16" font-weight="600" text-anchor="middle">Save revision-bound draft</text>
+<path d="M335 221 H540" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<text x="216.5" y="256" fill="#12604b" font-size="16" font-weight="600" text-anchor="middle">Approve reviewed draft</text>
+<path d="M98 265 H335" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<text x="437.5" y="300" fill="#12604b" font-size="16" font-weight="600" text-anchor="middle">Write approved edition</text>
+<path d="M335 309 H540" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<text x="546.5" y="344" fill="#285471" font-size="16" font-weight="600" text-anchor="middle">Fetch guide JSON and calendar file</text>
+<path d="M335 353 H758" stroke="#285471" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrb)"/>
+<text x="546.5" y="386" fill="#285471" font-size="16" font-weight="600" text-anchor="middle">Return observed facts and ICS fields</text>
+<path d="M758 395 H335" stroke="#285471" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrb)"/>
+<text x="437.5" y="428" fill="#12604b" font-size="16" font-weight="600" text-anchor="middle">Save verification receipt</text>
+<path d="M335 437 H540" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<rect x="22" y="460" width="812" height="64" rx="12" fill="#fff5dc" stroke="#dccda6"/>
+<text x="38" y="485" fill="#85591b" font-size="18" font-weight="650" text-anchor="start">If two edits race</text>
+<text x="38" y="510" fill="#12352f" font-size="16" font-weight="400" text-anchor="start">A stale draft receives HTTP 409. Retrying the most recently approved proposal keeps its edition.</text>
+</g></svg>

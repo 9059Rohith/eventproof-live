@@ -1,43 +1,60 @@
 # EventProof architecture
 
-## One workspace, two audiences
+[README](../README.md) / **Architecture** · [Role contracts](ROLE_MATRIX.md) · [Release evidence](../TESTING_REPORT.md)
 
-An organizer can open the public landing page and immediately create an isolated workspace. The client generates no account or shared password. The server issues a 32-byte random editing capability and stores its SHA-256 digest. The browser retains the capability locally. Organizer API routes check it before exposing evidence or applying a change. The attendee guide and calendar expose the approved edition through separate read-only projections. Clearing browser storage removes local editor access.
+An organizer’s workspace holds the evidence and the decision. Attendees receive a scoped projection of the approved edition. This separation lets a guest open a QR link while the organizer keeps source excerpts, drafts and editing credentials private.
 
-## Evidence and provenance
+## Components and trust boundaries
 
-The source reader ingests public event metadata from supported Luma and Palaner pages, reviewed poster OCR, and pasted announcements. URL imports use an explicit HTTPS host allowlist, validate each redirect and cap response bytes and elapsed time. Poster recognition runs in the browser. The organizer can correct its transcription before saving. The evidence record retains the original excerpt, observation date, source kind and available URL.
+![Runtime diagram showing browser clients, Vercel static assets, Node API, production Blob and local SQLite](media/runtime-storage.svg)
 
-The extractor distinguishes event identity, venue, campus, building, entrance, room, address, coordinates, date, start, doors and breakfast. It normalizes date and clock values for comparison, retains the words used by each source for inspection, and marks conflicting or incomplete observations for review. The verifier checks event identity before comparing venue or room. A scoped venue alias requires an unresolved venue conflict between comparable events. Current external pages can differ from a historical snapshot.
+The public site serves the Vite build. Organizer and attendee clients use different API routes within the same function. For the journey from publisher input to attendee output, see the [evidence flow diagram](../README.md#system-architecture).
 
-## Event audit and saved observations
-
-A paired intake reads the designated inputs and records one revision after both succeed. Each audit stores a unique run ID, immutable observation references and the results of the roles that actually ran. Audits retain the observed values, deltas from the previous run, failure times, questions, and output impact. The private evidence archive holds observations referenced by retained audits or a current proposal or publication. Legacy observations without IDs receive stable derived identifiers. A provider redirect retains its submitted URL and final observed URL. [Audit implementation](../server/audits.js) · [Role contracts](ROLE_MATRIX.md)
-
-## Read-only agent review
-
-An authenticated `POST /api/cases/{id}/review` takes the organizer's current revision. A stale revision receives HTTP 409. On success the following components run synchronously within the API function. There are no inter-agent network calls.
-
-| Component | Reads | Returns |
+| Boundary | Runs here | Data and access |
 | --- | --- | --- |
-| Source scout | Reference and compared observation, extracted claims, last read error | Source role and kind, time of observation, usable-claim count and status |
-| Claim verifier | Normalized claims, identity and confirmed aliases | Field, decision and reason for each comparable or uncertain claim |
-| Review coordinator | Official facts, draft revision, last publication and verifier findings | One next action and a plain-language explanation |
+| Organizer browser | React desk, source editor, Tesseract OCR, proposal review | Holds a random editing capability locally. The organizer reviews the transcript before saving it. Clearing browser storage removes local editing access. |
+| Node.js API on Vercel | Bounded imports, extraction, audits, approvals and verification | Checks the capability on organizer routes. Restricts publisher URLs and bounds response size and elapsed time. |
+| Private storage | Vercel Blob in production or SQLite locally | Stores the capability digest, evidence, audit history, drafts, editions and verification receipts. A separate ledger holds qualifying usage events. |
+| Attendee browser | Public guide, directions, calendar, session selection and offline recovery | Reads approved facts and edition metadata. A prior successful online visit supplies the cached guide for offline use. |
+| Independent publishers | Luma, Palaner and Sessionize | Supply observed facts. Their owners control their listings. The organizer can prepare a handoff and later reread a publisher. |
 
-The coordinator directs the organizer to sources if required official evidence is missing or unavailable. A current proposal can be inspected. A stale proposal must be rebuilt. Published facts that still match the reference can be checked again. In other cases the coordinator offers to prepare a correction. The same readiness rule guards the actual draft endpoint. Running the review adds no database write, creates no draft and publishes nothing. [Decision implementation](../server/agents.js) · [Contract tests](../tests/agents.test.js)
+## Evidence and execution
 
-## Publish and verify
+A two-source intake reads both selected inputs before saving a workspace revision. URL evidence retains the submitted and final URLs, provider field paths, exact values and observation time. Announcements preserve quoted lines. Reviewed OCR retains its original transcript and digest. A failed refresh preserves the last successful observation and records the failure.
 
-A prepared correction is bound to the workspace revision. Approval compares the submitted revision and proposal ID, then writes the next publication atomically. Locally, SQLite checks the revision during update. In production, private Blob writes check the ETag of the stored representation. A concurrent writer receives HTTP 409. An approval replay with the same publication ID returns the existing edition.
+The comparison checks event identity before reconciling venue, campus, building, entrance, room, address or coordinates. Time checks distinguish the date, start, doors and breakfast. An ambiguous match raises a question for the organizer. Each saved audit has a run ID, referenced observations, per-role results and changes since the previous run. Legacy observations receive stable derived IDs. [Evidence extraction](../server/evidence.js) · [Audit records and retention](../server/audits.js)
 
-The viewer fetches the published JSON guide and iCalendar separately and in parallel. It checks the guide edition and facts, and checks the calendar UID, sequence, start, summary and location. A failure in one output leaves the other check visible. The external listing has its own observed status. EventProof can generate directions and a new attendee calendar, while external corrections remain the publisher’s responsibility.
+**Agent review** inspects the current revision without writing a draft or fetching a publisher. Its scout summarizes source coverage, its verifier compares claims, and its coordinator recommends the next action. **Run audit** refreshes the selected evidence and saves a run. **Approve and publish** is a separate organizer action. [Review implementation](../server/agents.js) · [Role matrix](ROLE_MATRIX.md)
 
-## Session, attendee and pilot boundaries
+## Approval and independent verification
 
-A Sessionize import stores the schedule and provider IDs privately. Organizer-confirmed sessions receive separate revision-bound drafts and stable public identities. A fresh browser can open a published session directly. A service worker caches only the public shell. Attendee recovery uses the saved approved guide and shows the last confirmed time when offline. A new edition identifies changed fields. [Session scope](SESSION_SCHEDULE.md) · [Attendee readback](ATTENDEE_GUIDE.md)
+![Sequence from preparing a revision-bound draft through conditional publication and independent public guide and calendar reads](media/publication-sequence.svg)
 
-A separate operations ledger records deliberate, consented attendee interactions for an explicitly enrolled real event. Reports isolate practice, organizer visits and automated checks. Independent public readback stores field-level receipts. Summary sharing publishes a limited projection and can be revoked. Publisher handoff preparation, reported contact and verification have separate records. [Operations and deduplication methodology](PILOT_OPERATIONS.md)
+The proposal records the source observation IDs, affected scope and the workspace revision. Approval checks those bindings. SQLite validates the revision on write and Blob checks the stored ETag. A competing edit produces HTTP 409. Replaying the most recently accepted approval returns its existing edition. [Event workflow](../server/workflow.js) · [Storage implementation](../server/store.js)
 
-## Deployment and operating limits
+| Read after approval | Compared with the approved edition |
+| --- | --- |
+| Public guide JSON | Workspace identity when present, edition, session scope and each published fact |
+| Public iCalendar file | UID, edition sequence, start, event title and location |
+| External listing | A newly observed source, redirect, continued conflict or read failure. Supplied text and posters require new evidence. |
 
-Static assets are served by Vercel. The API function and private Blob store are configured in Mumbai. All organizer and public API responses specify no-store so a stale client cache cannot masquerade as a fresh verification. The source and history are bounded per workspace. The mutation rate limiter runs per function instance. There is no cross-device editor recovery or distributed request quota in this release. [Configuration](../vercel.json) · [HTTP and race tests](../tests/api_smoke.py)
+Operations fetches the guide and calendar in parallel. Each result can independently report a match, mismatch or unavailability. A receipt ties the observed values to the edition and proposal ID. A calendar check establishes what the published file contains at read time. [Verification implementation](../shared/readback.js) · [Operations receipts](../server/operations.js)
+
+## Session scope and reporting
+
+A Sessionize endpoint ID plus provider session ID identifies a workshop. Its draft binds the room and time to the observed schedule and the organizer’s selections. Publishing one workshop advances that scope’s edition. The event-wide guide and other sessions retain their own approved values. [Session scope diagram](SESSION_SCHEDULE.md)
+
+Practice is the default. Real-event reporting requires explicit enrollment and records eligible actions for the enrolled event. An intentional, consented directions or calendar action can qualify. Opening a guide or polling for an edition does not count as an attendee action. Public audit summaries are opt-in, limited to selected fields and revocable. [Pilot reporting and limits](PILOT_OPERATIONS.md)
+
+## Implementation map
+
+| To inspect | Start here |
+| --- | --- |
+| HTTP routes, authorization and public projections | [API router](../server/api.js) · [Deployment settings](../vercel.json) |
+| Supported event pages and session schedules | [Event source reader](../server/sources.js) · [Sessionize reader](../server/sessionize.js) |
+| Event and scoped session approvals | [Event workflow](../server/workflow.js) · [Session workflow](../server/sessions.js) |
+| Calendar output and value-by-value readback | [Calendar writer](../server/calendar.js) · [Shared verifier](../shared/readback.js) |
+| Guest URL, directions and offline shell | [Attendee logic](../src/attendee.js) · [Service worker](../public/guide-offline.js) |
+| Regression and public acceptance results | [Testing report](../TESTING_REPORT.md) · [Test suites](../tests/) |
+
+Vercel serves the static build and runs the API function in Mumbai (`bom1`). API responses use `no-store`. The attendee browser separately retains its last confirmed public guide for offline recovery. Workspace history is bounded, the mutation limiter runs per function instance, and editor access stays in the browser holding the capability.

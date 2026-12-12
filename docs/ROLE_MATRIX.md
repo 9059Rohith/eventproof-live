@@ -1,6 +1,10 @@
 # Specialist roles and execution evidence
 
+[README](../README.md) / **Role matrix** · [Architecture](ARCHITECTURE.md) · [Individual test runner](../scripts/test-roles.js)
+
 The numbers identify 24 responsibilities in one application. Run `npm run test:roles` to execute 24 named checks sequentially. Run `npm test` for the broader suite, including failure, replay, concurrent-write and offline data contracts. Each role uses the tools listed below. The organizer chooses authoritative sources and authorizes publication. The no-key workflow uses local English NLP, reviewed OCR, constrained parsers and explicit decision rules.
+
+## Collect evidence · roles 01–06
 
 | # | Role | Input and permitted operation | Observable output or failure |
 | --- | --- | --- | --- |
@@ -10,18 +14,33 @@ The numbers identify 24 responsibilities in one application. Run `npm run test:r
 | 04 | Session schedule reader | Read one allowlisted Sessionize All JSON endpoint | Stable provider session and room IDs, observation time, JSON pointers and differences since the previous read. |
 | 05 | Poster reader | Run English Tesseract locally on a selected image, measure confidence and digest the file | Editable OCR text, marked low-confidence lines and private original transcript. An unreadable image requests a better crop or text. |
 | 06 | Announcement reader | Inspect the actual supplied lines | Retained wording and named activity, venue or entrance claims. An unspecified changed entrance produces a clarification. |
+
+## Interpret claims · roles 07–12
+
+| # | Role | Input and permitted operation | Observable output or failure |
+| --- | --- | --- | --- |
 | 07 | Event identity resolver | Compare event titles and edition qualifiers. Inspect organizer-confirmed identity bound to both observations | Matched identity or a question about event and edition. A general series name is insufficient to merge conflicting city qualifiers. |
 | 08 | Session resolver | Look up a provider session ID or match a unique title. Check the scope of any selected announcement | One scoped session or a request to select its ID. Conflicting scope or duplicate titles block the draft. |
 | 09 | Venue resolver | Compare venue, campus, building, entrance, room, address and optional validated coordinates | Per-field status. An organizer can confirm equivalent venue names for comparable event identities. |
 | 10 | Time resolver | Parse full dates, activity roles, offsets and local clocks | Date, doors, start and breakfast comparisons. Mixing zoned and unzoned times remains uncertain. |
 | 11 | Evidence reviewer | Check claim excerpts against the stored observation | Missing support is flagged. A private historical observation can be opened from its audit. |
 | 12 | Freshness reviewer | Inspect observation type, capture time and latest failure | Distinguishes archived, live, uploaded and entered evidence. Sessionize rereads also report the provider’s cache window. |
+
+## Decide and publish · roles 13–18
+
+| # | Role | Input and permitted operation | Observable output or failure |
+| --- | --- | --- | --- |
 | 13 | Conflict analyst | Compare fields only in an applicable event scope | Consistent, conflict, uncertain or unavailable. The desk exposes the two values and supporting source lines. |
 | 14 | Impact analyst | Map disputed event fields to attendee instructions, or resolve the selected workshop and its outputs | Affected fields and scope. Unknown headcounts remain unknown. |
 | 15 | Audit planner | Rank unresolved comparisons by certainty, consequence and proximity to the event | A leading issue and reason, together with the event-day offset when known. |
 | 16 | Correction drafter | Select supported organizer facts or the explicitly confirmed scoped schedule value | A preview with field differences, source observations, publication targets and a proposal ID. |
 | 17 | Approval coordinator | Check organizer capability, draft ID, revision, observation IDs and session scope | A stale approval receives HTTP 409. The organizer can prepare a fresh draft. |
 | 18 | Publisher | Perform one conditional write of the approved edition | Stable guide URL and calendar UID. Successful approval replay preserves the edition. Another session retains its own publication. |
+
+## Verify and follow up · roles 19–24
+
+| # | Role | Input and permitted operation | Observable output or failure |
+| --- | --- | --- | --- |
 | 19 | Guide verifier | Independently GET the public guide and compare approved edition, scope and facts | Expected/observed field report, verified, mismatched or unavailable. |
 | 20 | Calendar verifier | Independently fetch and parse the public ICS | Exact checks of UID, sequence, start, summary and location. A failed calendar check leaves the guide check visible. |
 | 21 | External-source verifier | Reread a supported publisher or schedule. Inspect newly submitted evidence when a source is offline | A fresh observation, cache-window qualification, independent match, continued discrepancy, or inability to verify. |

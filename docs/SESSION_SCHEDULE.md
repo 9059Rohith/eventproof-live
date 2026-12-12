@@ -1,5 +1,9 @@
 # Session schedule operations
 
+[README](../README.md) / **Session operations** · [Architecture](ARCHITECTURE.md) · [Organizer guide](OPERATOR_GUIDE.md)
+
+![A scoped approval binds one provider session to its own public guide and calendar while other editions stay intact](media/session-scope.svg)
+
 ## Connect a published schedule
 
 In **Sources**, identify the event and its confirmed venue in the organizer reference. Under **Sessions**, paste an organizer-selected Sessionize JSON endpoint of the form `https://sessionize.com/api/v2/{endpointId}/view/All` and confirm which event it describes. A returned schedule may omit unannounced times and rooms. The importer preserves such rows, and the publication step requires a valid room and start.

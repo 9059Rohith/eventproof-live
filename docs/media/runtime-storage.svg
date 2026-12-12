@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="415" viewBox="0 0 864 415" role="img" aria-labelledby="title desc">
+<title id="title">Runtime and storage</title><desc id="desc">Browsers load Vite assets from Vercel and call the Node API. The store uses private Vercel Blob in production and SQLite locally.</desc>
+<defs><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12604b" stroke-width="1.6"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#285471" stroke-width="1.6"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif"><rect x="1" y="1" width="862" height="413" rx="16" fill="#f6f8f3" stroke="#b3c9bf"/>
+<text x="24" y="39" fill="#12352f" font-size="30" font-weight="700" text-anchor="start">Runtime and storage</text>
+<text x="24" y="66" fill="#445e56" font-size="17" font-weight="400" text-anchor="start">Browser clients call one Node.js API. The configured store supplies workspace persistence.</text>
+<rect x="20" y="90" width="205" height="214" rx="12" fill="#eef3ed" stroke="#b3c9bf"/>
+<text x="35" y="120" fill="#12604b" font-size="21" font-weight="700" text-anchor="start">Browsers</text>
+<text x="35" y="162" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Organizer desk</text>
+<text x="35" y="187" fill="#445e56" font-size="16" font-weight="400" text-anchor="start">Editor capability</text>
+<text x="35" y="236" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Guest guide</text>
+<text x="35" y="261" fill="#445e56" font-size="16" font-weight="400" text-anchor="start">Public workspace ID</text>
+<rect x="319" y="90" width="236" height="214" rx="12" fill="#e1eee6" stroke="#b3c9bf"/>
+<text x="334" y="120" fill="#12604b" font-size="21" font-weight="700" text-anchor="start">Vercel</text>
+<text x="334" y="162" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Static React app</text>
+<text x="334" y="187" fill="#445e56" font-size="16" font-weight="400" text-anchor="start">Vite build and assets</text>
+<text x="334" y="236" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">Node.js API</text>
+<text x="334" y="261" fill="#445e56" font-size="16" font-weight="400" text-anchor="start">Auth, audits and editions</text>
+<rect x="647" y="90" width="197" height="100" rx="12" fill="#e8f0f5" stroke="#b3c9bf"/>
+<text x="662" y="123" fill="#285471" font-size="19" font-weight="650" text-anchor="start">Private Blob</text>
+<text x="662" y="150" fill="#445e56" font-size="16" font-weight="400" text-anchor="start">Production records</text>
+<text x="662" y="174" fill="#445e56" font-size="15" font-weight="400" text-anchor="start">ETag check on write</text>
+<rect x="647" y="228" width="197" height="76" rx="12" fill="#ffffff" stroke="#b3c9bf"/>
+<text x="662" y="258" fill="#12352f" font-size="19" font-weight="650" text-anchor="start">SQLite</text>
+<text x="662" y="284" fill="#445e56" font-size="16" font-weight="400" text-anchor="start">Local development</text>
+<path d="M319 161 H227" stroke="#285471" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrb)"/>
+<text x="272" y="150" fill="#285471" font-size="15" font-weight="600" text-anchor="middle">assets</text>
+<path d="M225 237 H318" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<text x="272" y="226" fill="#12604b" font-size="15" font-weight="600" text-anchor="middle">API calls</text>
+<path d="M555 237 H574 V143 H646" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<path d="M555 246 H604 V267 H646" stroke="#12604b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrg)"/>
+<rect x="20" y="326" width="824" height="69" rx="12" fill="#ffffff" stroke="#b3c9bf"/>
+<text x="36" y="353" fill="#12352f" font-size="18" font-weight="650" text-anchor="start">What crosses the public boundary?</text>
+<text x="36" y="379" fill="#445e56" font-size="16" font-weight="400" text-anchor="start">Guests can read an approved edition. Organizer operations require the workspace editing capability.</text>
+</g></svg>
