@@ -1,8 +1,10 @@
 # Merry Shipmas submission copy
 
-**Project:** EventProof  
-**Recommended main track:** Open Build  
-**One-line pitch:** EventProof helps organizers resolve conflicting event information, publish one approved arrival guide and calendar, and verify what attendees actually receive.
+**EventProof**
+
+Recommended main track — **Open Build**
+
+EventProof helps organizers resolve conflicting event information, publish one approved arrival guide and calendar, and verify what attendees actually receive.
 
 ## Problem and solution
 
