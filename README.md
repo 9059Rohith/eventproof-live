@@ -34,7 +34,9 @@ For your own event, start with **Check my event**. An organizer can reopen the s
 
 ## System architecture
 
-![System diagram showing the supported inputs, private observations and audit, human approval, public guide and calendar, and independent verification](docs/media/system-architecture.svg)
+[![EventProof Live architecture with 24 illustrated specialists across evidence collection, interpretation, organizer approval, publication, and independent verification](docs/media/specialist-architecture.svg)](docs/media/specialist-architecture.svg)
+
+Each numbered character represents one role in the application. In a typical venue correction, the approval coordinator (17) checks the draft revision, the publisher (18) saves the new edition, and the guide and calendar verifiers (19–20) read the public outputs back. [Explore all 24 roles and their tests](docs/ROLE_MATRIX.md).
 
 React and Vite serve the organizer desk and attendee guide. The Node.js API compares evidence and checks approval against the workspace revision. Private Vercel Blob stores production records. The event-wide guide and each published workshop have stable public identities. [Full architecture and publication sequence](docs/ARCHITECTURE.md) · [Source-to-module map](docs/ARCHITECTURE.md#implementation-map)
 

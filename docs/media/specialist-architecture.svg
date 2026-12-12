@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1576" viewBox="0 0 1180 1576" role="img" aria-labelledby="title desc"><title id="title">EventProof Live architecture — 24 specialist roles</title><desc id="desc">Four stages process source evidence, interpret claims, publish organizer-approved corrections and verify attendee outputs. Each numbered specialist has a character, name and responsibility. Execution depends on the selected action.</desc>
+<rect x="0" y="0" width="1180" height="1576" rx="0" fill="#F8F7F1" />
+<rect x="0" y="0" width="1180" height="164" rx="0" fill="#103832" />
+<text x="40" y="39" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#A4E9BE">EVENTPROOF LIVE   /   SYSTEM ARCHITECTURE</text>
+<text x="38" y="99" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700" fill="#FFFFF8">24 specialist roles, from source to attendee</text>
+<text x="40" y="138" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#DEF2E6">Each action runs the roles it needs. Follow the evidence from an organizer’s desk to a guest’s phone.</text>
+<g id="stage-1">
+<rect x="28" y="187" width="1124" height="264" rx="16" fill="#F4FBF4" stroke="#08624D" stroke-opacity=".34"/>
+<rect x="44" y="201" width="51" height="36" rx="9" fill="#08624D" />
+<text x="56" y="226" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="white">01</text>
+<text x="107" y="227" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#142F30">Collect evidence</text>
+<text x="48" y="259" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08624D">Official pages · partner listings · Sessionize · English posters · pasted announcements</text>
+<g id="role-01"><title>Intake coordinator</title>
+<rect x="46" y="275" width="357" height="73" rx="10" fill="#fff" stroke="#08624D" stroke-opacity=".17"/>
+<g transform="translate(54 283)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D5F1D8" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h5V2h9v2h5v3" fill="#08624D"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#08624D"/><path d="M8 22h12l4 4v6H4v-6z" fill="#08624D"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#08624D" /><path transform="translate(33.5 33) scale(.92)" d="M2 10l3-7h10l3 7v5H2z M2 10h5l1 2h4l1-2h5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="293" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#08624D">ROLE 01</text>
+<text x="116" y="316" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Intake coordinator</text>
+<text x="116" y="336" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Validate a pair of sources</text>
+</g>
+<g id="role-02"><title>Official-source reader</title>
+<rect x="411" y="275" width="357" height="73" rx="10" fill="#fff" stroke="#08624D" stroke-opacity=".17"/>
+<g transform="translate(419 283)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D5F1D8" /><g transform="translate(1 3) scale(1.42)"><path d="M3 7h21V5h-3V2H9v2H6v1H3z" fill="#08624D"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#08624D"/><path d="M8 22h12l4 4v6H4v-6z" fill="#08624D"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#08624D" /><path transform="translate(33.5 33) scale(.92)" d="M4 17V2m0 1h12l-3 3 3 3H4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="293" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#08624D">ROLE 02</text>
+<text x="481" y="316" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Official-source reader</text>
+<text x="481" y="336" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Extract cited organizer facts</text>
+</g>
+<g id="role-03"><title>Independent-listing reader</title>
+<rect x="776" y="275" width="357" height="73" rx="10" fill="#fff" stroke="#08624D" stroke-opacity=".17"/>
+<g transform="translate(784 283)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D5F1D8" /><g transform="translate(1 3) scale(1.42)"><path d="M6 6V3h4v2h8V3h4v3" fill="#08624D"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#08624D"/><path d="M8 22h12l4 4v6H4v-6z" fill="#08624D"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#08624D" /><path transform="translate(33.5 33) scale(.92)" d="M6 12l6-6M8 5l-2-1-4 4 1 4 3 1m4-1 2 1 4-4-1-4-3-1" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="293" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#08624D">ROLE 03</text>
+<text x="846" y="316" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Independent-listing reader</text>
+<text x="846" y="336" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Read the partner’s own listing</text>
+</g>
+<g id="role-04"><title>Session schedule reader</title>
+<rect x="46" y="357" width="357" height="73" rx="10" fill="#fff" stroke="#08624D" stroke-opacity=".17"/>
+<g transform="translate(54 365)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D5F1D8" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h8V1h3v3h5v3" fill="#08624D"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#08624D"/><path d="M8 22h12l4 4v6H4v-6z" fill="#08624D"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#08624D" /><path transform="translate(33.5 33) scale(.92)" d="M2 3h15v13H2z M2 7h15m-10 0v9m5-9v9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="375" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#08624D">ROLE 04</text>
+<text x="116" y="398" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Session schedule reader</text>
+<text x="116" y="418" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Import Sessionize rooms and IDs</text>
+</g>
+<g id="role-05"><title>Poster reader</title>
+<rect x="411" y="357" width="357" height="73" rx="10" fill="#fff" stroke="#08624D" stroke-opacity=".17"/>
+<g transform="translate(419 365)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D5F1D8" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h5V2h9v2h5v3" fill="#08624D"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#08624D"/><path d="M8 22h12l4 4v6H4v-6z" fill="#08624D"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#08624D" /><path transform="translate(33.5 33) scale(.92)" d="M2 7V2h5m5 0h5v5m0 5v5h-5m-5 0H2v-5m3-3h9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="375" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#08624D">ROLE 05</text>
+<text x="481" y="398" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Poster reader</text>
+<text x="481" y="418" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Review English poster OCR</text>
+</g>
+<g id="role-06"><title>Announcement reader</title>
+<rect x="776" y="357" width="357" height="73" rx="10" fill="#fff" stroke="#08624D" stroke-opacity=".17"/>
+<g transform="translate(784 365)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D5F1D8" /><g transform="translate(1 3) scale(1.42)"><path d="M3 7h21V5h-3V2H9v2H6v1H3z" fill="#08624D"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#08624D"/><path d="M8 22h12l4 4v6H4v-6z" fill="#08624D"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#08624D" /><path transform="translate(33.5 33) scale(.92)" d="M2 3h15v10H8l-5 4v-4H2z M5 7h9m-9 3h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="375" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#08624D">ROLE 06</text>
+<text x="846" y="398" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Announcement reader</text>
+<text x="846" y="418" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Keep the original quoted lines</text>
+</g>
+</g>
+<path d="M588 452v13m-5-5 5 5 5-5" fill="none" stroke="#46685C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="stage-2">
+<rect x="28" y="473" width="1124" height="264" rx="16" fill="#F4F8FF" stroke="#174C8A" stroke-opacity=".34"/>
+<rect x="44" y="487" width="51" height="36" rx="9" fill="#174C8A" />
+<text x="56" y="512" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="white">02</text>
+<text x="107" y="513" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#142F30">Interpret claims</text>
+<text x="48" y="545" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#174C8A">Scoped identities · organizer-confirmed aliases · exact excerpts · timestamps</text>
+<g id="role-07"><title>Event identity resolver</title>
+<rect x="46" y="561" width="357" height="73" rx="10" fill="#fff" stroke="#174C8A" stroke-opacity=".17"/>
+<g transform="translate(54 569)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D8E8FF" /><g transform="translate(1 3) scale(1.42)"><path d="M6 6V3h4v2h8V3h4v3" fill="#174C8A"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#174C8A"/><path d="M8 22h12l4 4v6H4v-6z" fill="#174C8A"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#174C8A" /><path transform="translate(33.5 33) scale(.92)" d="M2 4h15v12H2zM5 8h3v4H5zm6 0h4m-4 4h3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="579" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#174C8A">ROLE 07</text>
+<text x="116" y="602" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Event identity resolver</text>
+<text x="116" y="622" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Match the event and edition</text>
+</g>
+<g id="role-08"><title>Session resolver</title>
+<rect x="411" y="561" width="357" height="73" rx="10" fill="#fff" stroke="#174C8A" stroke-opacity=".17"/>
+<g transform="translate(419 569)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D8E8FF" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h8V1h3v3h5v3" fill="#174C8A"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#174C8A"/><path d="M8 22h12l4 4v6H4v-6z" fill="#174C8A"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#174C8A" /><path transform="translate(33.5 33) scale(.92)" d="M9 17V9m0 2L3 5m6 6 7-7M2 8V4h4m7-1h4v4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="579" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#174C8A">ROLE 08</text>
+<text x="481" y="602" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Session resolver</text>
+<text x="481" y="622" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Select the workshop in scope</text>
+</g>
+<g id="role-09"><title>Venue resolver</title>
+<rect x="776" y="561" width="357" height="73" rx="10" fill="#fff" stroke="#174C8A" stroke-opacity=".17"/>
+<g transform="translate(784 569)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D8E8FF" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h5V2h9v2h5v3" fill="#174C8A"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#174C8A"/><path d="M8 22h12l4 4v6H4v-6z" fill="#174C8A"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#174C8A" /><path transform="translate(33.5 33) scale(.92)" d="M10 17s6-6 6-10a6 6 0 0 0-12 0c0 4 6 10 6 10z M8 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="579" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#174C8A">ROLE 09</text>
+<text x="846" y="602" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Venue resolver</text>
+<text x="846" y="622" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Resolve building, entrance and room</text>
+</g>
+<g id="role-10"><title>Time resolver</title>
+<rect x="46" y="643" width="357" height="73" rx="10" fill="#fff" stroke="#174C8A" stroke-opacity=".17"/>
+<g transform="translate(54 651)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D8E8FF" /><g transform="translate(1 3) scale(1.42)"><path d="M3 7h21V5h-3V2H9v2H6v1H3z" fill="#174C8A"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#174C8A"/><path d="M8 22h12l4 4v6H4v-6z" fill="#174C8A"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#174C8A" /><path transform="translate(33.5 33) scale(.92)" d="M2 9a7 7 0 1 0 14 0A7 7 0 1 0 2 9z M9 4v6l4 2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="661" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#174C8A">ROLE 10</text>
+<text x="116" y="684" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Time resolver</text>
+<text x="116" y="704" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Compare activities and time zones</text>
+</g>
+<g id="role-11"><title>Evidence reviewer</title>
+<rect x="411" y="643" width="357" height="73" rx="10" fill="#fff" stroke="#174C8A" stroke-opacity=".17"/>
+<g transform="translate(419 651)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D8E8FF" /><g transform="translate(1 3) scale(1.42)"><path d="M6 6V3h4v2h8V3h4v3" fill="#174C8A"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#174C8A"/><path d="M8 22h12l4 4v6H4v-6z" fill="#174C8A"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#174C8A" /><path transform="translate(33.5 33) scale(.92)" d="M2 7a5 5 0 1 0 10 0 5 5 0 1 0-10 0zm9 4 6 6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="661" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#174C8A">ROLE 11</text>
+<text x="481" y="684" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Evidence reviewer</text>
+<text x="481" y="704" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Trace each claim to an excerpt</text>
+</g>
+<g id="role-12"><title>Freshness reviewer</title>
+<rect x="776" y="643" width="357" height="73" rx="10" fill="#fff" stroke="#174C8A" stroke-opacity=".17"/>
+<g transform="translate(784 651)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#D8E8FF" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h8V1h3v3h5v3" fill="#174C8A"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#174C8A"/><path d="M8 22h12l4 4v6H4v-6z" fill="#174C8A"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#174C8A" /><path transform="translate(33.5 33) scale(.92)" d="M3 2h12 M3 16h12 M5 2v3l8 8v3m0-14v3l-8 8v3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="661" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#174C8A">ROLE 12</text>
+<text x="846" y="684" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Freshness reviewer</text>
+<text x="846" y="704" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Check age, failures and cache</text>
+</g>
+</g>
+<path d="M588 738v13m-5-5 5 5 5-5" fill="none" stroke="#46685C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="stage-3">
+<rect x="28" y="759" width="1124" height="264" rx="16" fill="#FFF9F0" stroke="#874016" stroke-opacity=".34"/>
+<rect x="44" y="773" width="51" height="36" rx="9" fill="#874016" />
+<text x="56" y="798" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="white">03</text>
+<text x="107" y="799" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#142F30">Decide and publish</text>
+<text x="48" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#874016">Rank the issue → preview the change → organizer approves → publish the edition</text>
+<g id="role-13"><title>Conflict analyst</title>
+<rect x="46" y="847" width="357" height="73" rx="10" fill="#fff" stroke="#874016" stroke-opacity=".17"/>
+<g transform="translate(54 855)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#FFE2BD" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h5V2h9v2h5v3" fill="#874016"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#874016"/><path d="M8 22h12l4 4v6H4v-6z" fill="#874016"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#874016" /><path transform="translate(33.5 33) scale(.92)" d="M9 2v14m-5 0h10M2 5h15M4 5l-3 7h6zm10 0-3 7h6z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="865" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#874016">ROLE 13</text>
+<text x="116" y="888" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Conflict analyst</text>
+<text x="116" y="908" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Compare equivalent claims</text>
+</g>
+<g id="role-14"><title>Impact analyst</title>
+<rect x="411" y="847" width="357" height="73" rx="10" fill="#fff" stroke="#874016" stroke-opacity=".17"/>
+<g transform="translate(419 855)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#FFE2BD" /><g transform="translate(1 3) scale(1.42)"><path d="M3 7h21V5h-3V2H9v2H6v1H3z" fill="#874016"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#874016"/><path d="M8 22h12l4 4v6H4v-6z" fill="#874016"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#874016" /><path transform="translate(33.5 33) scale(.92)" d="M2 9a7 7 0 1 0 14 0A7 7 0 1 0 2 9z M6 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="865" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#874016">ROLE 14</text>
+<text x="481" y="888" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Impact analyst</text>
+<text x="481" y="908" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Find affected attendee instructions</text>
+</g>
+<g id="role-15"><title>Audit planner</title>
+<rect x="776" y="847" width="357" height="73" rx="10" fill="#fff" stroke="#874016" stroke-opacity=".17"/>
+<g transform="translate(784 855)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#FFE2BD" /><g transform="translate(1 3) scale(1.42)"><path d="M6 6V3h4v2h8V3h4v3" fill="#874016"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#874016"/><path d="M8 22h12l4 4v6H4v-6z" fill="#874016"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#874016" /><path transform="translate(33.5 33) scale(.92)" d="M2 4h2m3 0h10M2 9h2m3 0h8M2 14h2m3 0h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="865" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#874016">ROLE 15</text>
+<text x="846" y="888" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Audit planner</text>
+<text x="846" y="908" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Rank issues and explain urgency</text>
+</g>
+<g id="role-16"><title>Correction drafter</title>
+<rect x="46" y="929" width="357" height="73" rx="10" fill="#fff" stroke="#874016" stroke-opacity=".17"/>
+<g transform="translate(54 937)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#FFE2BD" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h8V1h3v3h5v3" fill="#874016"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#874016"/><path d="M8 22h12l4 4v6H4v-6z" fill="#874016"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#874016" /><path transform="translate(33.5 33) scale(.92)" d="M2 16l1-5L13 1l4 4L7 15z M10 4l4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="947" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#874016">ROLE 16</text>
+<text x="116" y="970" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Correction drafter</text>
+<text x="116" y="990" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Preview changes and destinations</text>
+</g>
+<g id="role-17"><title>Approval coordinator</title>
+<rect x="411" y="929" width="357" height="73" rx="10" fill="#fff" stroke="#874016" stroke-opacity=".17"/>
+<g transform="translate(419 937)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#FFE2BD" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h5V2h9v2h5v3" fill="#874016"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#874016"/><path d="M8 22h12l4 4v6H4v-6z" fill="#874016"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#874016" /><path transform="translate(33.5 33) scale(.92)" d="M3 8h13v9H3z M6 8V5a3.5 3.5 0 1 1 7 0v3m-4 4v2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="947" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#874016">ROLE 17</text>
+<text x="481" y="970" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Approval coordinator</text>
+<text x="481" y="990" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Reject stale or out-of-scope drafts</text>
+</g>
+<g id="role-18"><title>Publisher</title>
+<rect x="776" y="929" width="357" height="73" rx="10" fill="#fff" stroke="#874016" stroke-opacity=".17"/>
+<g transform="translate(784 937)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#FFE2BD" /><g transform="translate(1 3) scale(1.42)"><path d="M3 7h21V5h-3V2H9v2H6v1H3z" fill="#874016"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#874016"/><path d="M8 22h12l4 4v6H4v-6z" fill="#874016"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#874016" /><path transform="translate(33.5 33) scale(.92)" d="M2 5l7-3 8 3v9l-8 3-7-3zm0 0 7 4 8-4M9 9v8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="947" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#874016">ROLE 18</text>
+<text x="846" y="970" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Publisher</text>
+<text x="846" y="990" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Write one stable, versioned edition</text>
+</g>
+</g>
+<path d="M588 1024v13m-5-5 5 5 5-5" fill="none" stroke="#46685C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="stage-4">
+<rect x="28" y="1045" width="1124" height="264" rx="16" fill="#FAF6FF" stroke="#5D398C" stroke-opacity=".34"/>
+<rect x="44" y="1059" width="51" height="36" rx="9" fill="#5D398C" />
+<text x="56" y="1084" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="white">04</text>
+<text x="107" y="1085" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#142F30">Verify and follow up</text>
+<text x="48" y="1117" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5D398C">Read the guide and calendar independently · recheck external sources · follow up</text>
+<g id="role-19"><title>Guide verifier</title>
+<rect x="46" y="1133" width="357" height="73" rx="10" fill="#fff" stroke="#5D398C" stroke-opacity=".17"/>
+<g transform="translate(54 1141)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#ECDEFC" /><g transform="translate(1 3) scale(1.42)"><path d="M6 6V3h4v2h8V3h4v3" fill="#5D398C"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#5D398C"/><path d="M8 22h12l4 4v6H4v-6z" fill="#5D398C"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#5D398C" /><path transform="translate(33.5 33) scale(.92)" d="M2 3h6l2 2 2-2h5v12h-5l-2 2-2-2H2z M10 5v12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="1151" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#5D398C">ROLE 19</text>
+<text x="116" y="1174" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Guide verifier</text>
+<text x="116" y="1194" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Read the public facts back</text>
+</g>
+<g id="role-20"><title>Calendar verifier</title>
+<rect x="411" y="1133" width="357" height="73" rx="10" fill="#fff" stroke="#5D398C" stroke-opacity=".17"/>
+<g transform="translate(419 1141)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#ECDEFC" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h8V1h3v3h5v3" fill="#5D398C"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#5D398C"/><path d="M8 22h12l4 4v6H4v-6z" fill="#5D398C"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#5D398C" /><path transform="translate(33.5 33) scale(.92)" d="M2 5h15v12H2z M2 8h15M6 2v5m7-5v5m-7 4h2m3 0h2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="1151" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#5D398C">ROLE 20</text>
+<text x="481" y="1174" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Calendar verifier</text>
+<text x="481" y="1194" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Check the ICS identity and start</text>
+</g>
+<g id="role-21"><title>External-source verifier</title>
+<rect x="776" y="1133" width="357" height="73" rx="10" fill="#fff" stroke="#5D398C" stroke-opacity=".17"/>
+<g transform="translate(784 1141)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#ECDEFC" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h5V2h9v2h5v3" fill="#5D398C"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#5D398C"/><path d="M8 22h12l4 4v6H4v-6z" fill="#5D398C"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#5D398C" /><path transform="translate(33.5 33) scale(.92)" d="M3 7a7 7 0 0 1 12-3l2 2m0-5v5h-5m4 5a7 7 0 0 1-12 4l-2-2m0 5v-5h5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="1151" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#5D398C">ROLE 21</text>
+<text x="846" y="1174" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">External-source verifier</text>
+<text x="846" y="1194" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Recheck the publisher’s evidence</text>
+</g>
+<g id="role-22"><title>Publisher handoff assistant</title>
+<rect x="46" y="1215" width="357" height="73" rx="10" fill="#fff" stroke="#5D398C" stroke-opacity=".17"/>
+<g transform="translate(54 1223)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#ECDEFC" /><g transform="translate(1 3) scale(1.42)"><path d="M3 7h21V5h-3V2H9v2H6v1H3z" fill="#5D398C"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h5v4H8zm7 0h5v4h-5z" fill="#5D398C"/><path d="M8 22h12l4 4v6H4v-6z" fill="#5D398C"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#5D398C" /><path transform="translate(33.5 33) scale(.92)" d="M2 4h15v12H2z M2 5l7 6 8-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="116" y="1233" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#5D398C">ROLE 22</text>
+<text x="116" y="1256" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Publisher handoff assistant</text>
+<text x="116" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Draft a correction for the owner</text>
+</g>
+<g id="role-23"><title>Attendee recovery assistant</title>
+<rect x="411" y="1215" width="357" height="73" rx="10" fill="#fff" stroke="#5D398C" stroke-opacity=".17"/>
+<g transform="translate(419 1223)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#ECDEFC" /><g transform="translate(1 3) scale(1.42)"><path d="M6 6V3h4v2h8V3h4v3" fill="#5D398C"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M9 11h3v4H9zm7 0h3v4h-3z" fill="#5D398C"/><path d="M8 22h12l4 4v6H4v-6z" fill="#5D398C"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#5D398C" /><path transform="translate(33.5 33) scale(.92)" d="M8 17V2m-5 2h11l3 3-3 3H3z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="481" y="1233" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#5D398C">ROLE 23</text>
+<text x="481" y="1256" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Attendee recovery assistant</text>
+<text x="481" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Show directions and offline guide</text>
+</g>
+<g id="role-24"><title>Pilot reporting assistant</title>
+<rect x="776" y="1215" width="357" height="73" rx="10" fill="#fff" stroke="#5D398C" stroke-opacity=".17"/>
+<g transform="translate(784 1223)"><rect x="0" y="0" width="54" height="55" rx="9" fill="#ECDEFC" /><g transform="translate(1 3) scale(1.42)"><path d="M5 7V4h8V1h3v3h5v3" fill="#5D398C"/><path d="M6 7h16v2h2v11h-3v3H7v-3H4V9h2z" fill="#173432"/><path d="M7 9h14v9H7z" fill="#FFFCED"/><path d="M8 11h4v3H8zm8 1h4v2h-4z" fill="#5D398C"/><path d="M8 22h12l4 4v6H4v-6z" fill="#5D398C"/><path d="M10 23h7l-3 4z" fill="#FFFCED"/></g><rect x="31" y="30" width="22" height="23" rx="5" fill="#5D398C" /><path transform="translate(33.5 33) scale(.92)" d="M2 2v15h15M5 13V9m4 4V6m4 7V3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="846" y="1233" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#5D398C">ROLE 24</text>
+<text x="846" y="1256" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142F30">Pilot reporting assistant</text>
+<text x="846" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="15.8" font-weight="400" fill="#374D4D">Report consented activity and fixes</text>
+</g>
+</g>
+<rect x="28" y="1331" width="1124" height="216" rx="16" fill="#103832" />
+<text x="49" y="1371" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#FFFFF8">Where the workflow runs</text>
+<text x="49" y="1413" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ABEEBE">Organizer desk</text>
+<text x="49" y="1444" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">React + Vite · English poster OCR</text>
+<text x="49" y="1465" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">Compare sources, review drafts</text>
+<text x="49" y="1486" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">and approve a scoped correction.</text>
+<path d="M403 1391v94" stroke="#43645F"/>
+<text x="417" y="1413" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ABEEBE">Private workspace</text>
+<text x="417" y="1444" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">Node.js API · private Vercel Blob</text>
+<text x="417" y="1465" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">Local SQLite · revisions, source</text>
+<text x="417" y="1486" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">history and verification receipts.</text>
+<path d="M771 1391v94" stroke="#43645F"/>
+<text x="785" y="1413" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ABEEBE">Public attendee view</text>
+<text x="785" y="1444" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">Stable guide URL · QR · ICS</text>
+<text x="785" y="1465" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">Approved facts, directions and</text>
+<text x="785" y="1486" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#EAF4ED">cached guide after an online visit.</text>
+<path d="M49 1499h1080" stroke="#43645F"/>
+<text x="49" y="1526" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#ABEEBE">RUN TRACE</text>
+<text x="162" y="1526" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#EAF4ED">Run ID, tool, timestamp, evidence references and result. Re-audit to compare later observations.</text>
+</svg>
