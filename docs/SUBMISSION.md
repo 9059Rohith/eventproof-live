@@ -6,6 +6,12 @@ Recommended main track — **Open Build**
 
 EventProof helps organizers resolve conflicting event information, publish one approved arrival guide and calendar, and verify what attendees actually receive.
 
+## Bengaluru day judging · December 12
+
+Use the public app as the primary submission link. The finalist slot is 90 seconds, live links only. Open the [OJone on-site guide](https://eventproof-desk-9059.vercel.app/guide/530c6c26-3bb3-4624-abd8-83588ae9b40e) in a second tab. Close the pitch there by showing what a guest should do when the building is known but the hall is still unconfirmed.
+
+The organizer briefing schedules peer feedback at 3:15 PM IST, judging at 4:00 PM and finalist demos at 5:00 PM. The global sprint has a separate deadline. The portal requires genuine peer reviews and a shipped fix to unlock submission. Only a portal confirmation establishes entry.
+
 ## Problem and solution
 
 A venue change can reach the organizer’s page while an older listing or screenshot keeps circulating. An attendee needs a reliable destination. An organizer needs to know which details disagree, which source supports the correction and whether the published result is accurate.

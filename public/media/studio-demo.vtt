@@ -1,62 +1,74 @@
 WEBVTT
 
-00:00:00.280 --> 00:00:05.307
-Which venue would you travel to if two listings for the same event disagreed?
+00:00:00.187 --> 00:00:04.556
+Two event listings give you two different destinations. Which door should you walk through?
 
-00:00:05.567 --> 00:00:12.527
-EventProof gives the organizer an evidence desk, and gives the attendee one approved destination.
+00:00:04.729 --> 00:00:08.645
+EventProof lets the organizer resolve that question and lets attendees check the answer.
 
-00:00:14.280 --> 00:00:23.252
-The archived Bengaluru case preserves a real discrepancy. The organizer listed OJone. A second listing named Zo House.
+00:00:10.187 --> 00:00:14.679
+This archived Bengaluru case records OJone on the organizer page and Zo House on another listing.
 
-00:00:23.512 --> 00:00:30.346
-Each observation keeps its original words and capture date. A fresh audit can produce a different answer.
+00:00:14.853 --> 00:00:19.935
+Click a field to compare the actual excerpts and their capture dates. A later check can find agreement.
 
-00:00:31.280 --> 00:00:38.051
-Twenty-four specialists cover source collection, interpretation, publication and follow-up.
+00:00:22.187 --> 00:00:27.657
+Twenty-four specialists share four jobs: collect evidence, interpret it, approve a correction, and verify publication.
 
-00:00:38.311 --> 00:00:46.249
-In the directory, each profile describes a specific tool, the inputs it needs and the evidence it returns.
+00:00:27.830 --> 00:00:31.566
+In the directory, each specialist has its own inputs, tools and execution history.
 
-00:00:47.280 --> 00:00:56.437
-Here is the conflict analyst. Running this specialist creates an isolated practice case and compares the underlying claims.
+00:00:32.187 --> 00:00:35.033
+Open the conflict analyst and run it on the archived event.
 
-00:00:56.697 --> 00:01:04.119
-Open the resulting trace to inspect which fields conflicted, which agreed, and where a comparison needed more evidence.
+00:00:35.207 --> 00:00:40.839
+Its receipt identifies the conflicting field and the evidence used. The source observations stay attached to the result.
 
-00:01:06.280 --> 00:01:19.227
-Now the workflow studio combines all twenty-four roles. The complete practice run uses the archived listings, the organizer briefing, a poster and a public conference schedule.
+00:00:44.187 --> 00:00:51.606
+Here the organizer starts the complete workflow in a separate practice workspace. It reads the publisher pages, announcement, poster and session schedule.
 
-00:01:19.487 --> 00:01:29.338
-Independent stages can run together. The correction depends on the audit, and the guide and calendar checks wait for an approved practice edition.
+00:00:51.779 --> 00:00:58.935
+Independent stages can run together. The graph waits for the audit before drafting a correction, then waits for approval before checking the public outputs.
 
-00:01:30.280 --> 00:01:38.833
-Every completed stage contributes its actual tool result. The trace connects a decision to the observations it used.
+00:01:06.187 --> 00:01:12.993
+The completed trace records all twenty-four roles. Select the schedule reader to inspect its result, then open the verification stage.
 
-00:01:39.093 --> 00:01:51.113
-The verifier fetches the public guide and calendar separately. A practice publication stays separate from the organizer's active workspace and from an outside publisher's page.
+00:01:13.167 --> 00:01:22.067
+The guide verifier reads back the published facts. A second tool downloads the calendar and checks its edition, destination and start time. Each result is available to inspect.
 
-00:01:52.280 --> 00:02:00.057
-The assistant can answer an operational question against this workspace. Ask which venue the two listings name.
+00:01:28.187 --> 00:01:33.531
+Ask which venues the two sources name. The assistant reads this workspace and returns both observations.
 
-00:02:00.317 --> 00:02:10.342
-The reply is grounded in the saved evidence. An organizer can inspect the routed specialist work before deciding whether to change attendee instructions.
+00:01:33.704 --> 00:01:39.554
+Expand the tool trace to see how the answer was obtained. A question in chat leaves the approved destination unchanged.
 
-00:02:11.280 --> 00:02:19.731
-Run analytics summarizes the executions recorded in this browser. Completed stages and their timings can be inspected after the run.
+00:01:42.187 --> 00:01:49.349
+An organizer can also type an announcement in chat. Here the organizer prepares an arrival instruction, reviews the wording and publishes it to the guide.
 
-00:02:19.991 --> 00:02:25.347
-Practice activity is kept separate from evidence of an independent organizer or attendee.
+00:01:49.522 --> 00:01:55.075
+Only a confirmed hall belongs in the room field. When the room is unknown, the attendee sees that uncertainty.
 
-00:02:26.280 --> 00:02:31.602
-The integrations area shows the available connection paths and their configuration.
+00:01:56.187 --> 00:02:02.041
+Now open the public OJone guide on a phone-sized screen. The on-site board tells guests what to do after reaching the building.
 
-00:02:31.862 --> 00:02:37.340
-This practice walkthrough uses the public evidence and performs no external messaging.
+00:02:02.215 --> 00:02:08.282
+The published test instruction asks the attendee to check with the organizer for the room. It never invents Hall A or Hall B.
 
-00:02:38.280 --> 00:02:49.879
-Follow the practice guide as an attendee. OJone is the approved destination, with directions, a calendar download and recovery for anyone who followed the old listing.
+00:02:10.187 --> 00:02:16.849
+This is the actual Gmail sent message for the OJone test. It contains the approved venue, the room instruction and the public guide link.
 
-00:02:50.139 --> 00:02:59.342
-One traceable decision connects the organizer's evidence to the guest's next step. You can repeat the workflow from the public EventProof desk.
+00:02:17.022 --> 00:02:22.702
+Gmail accepted one message. The sent folder confirms dispatch; there is no recipient inbox receipt.
+
+00:02:24.187 --> 00:02:30.903
+The organizer sent one WhatsApp test after the participant joined the Twilio sandbox. Here is the message body from the provider record.
+
+00:02:31.076 --> 00:02:37.785
+The timeline shows delivery at fourteen thirty-four and fifty-two seconds, India time. WhatsApp reported it read about a minute later.
+
+00:02:42.187 --> 00:02:47.805
+A guest can open the guide without signing in, recover after following an old listing, or download the approved calendar.
+
+00:02:47.978 --> 00:02:56.288
+From the public desk, choose Run twenty-four-agent demo to repeat the workflow. The source evidence, approval, public output and verification are all available to inspect.
 
