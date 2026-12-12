@@ -76,7 +76,7 @@ def vtt_time(seconds):
     return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}.{ms%1000:03}"
 
 
-def audio_and_captions():
+def audio_and_captions(indian_english=False):
     lines = [sentence for _, _, sentences in CHAPTERS for sentence in sentences]
     (WORK / "sentences.json").write_text(json.dumps(lines), encoding="utf-8")
     ps = """
@@ -95,8 +95,21 @@ $voice.Dispose()
 """
     script = WORK / "narrate.ps1"
     script.write_text(ps, encoding="utf-8")
-    subprocess.run(["powershell.exe","-NoProfile","-ExecutionPolicy","Bypass","-File",str(script)],
-                   cwd=WORK, check=True)
+    if indian_english:
+        from concurrent.futures import ThreadPoolExecutor
+        from gtts import gTTS
+
+        def narrate(entry):
+            index, sentence = entry
+            clip = WORK / f"en-IN-{index}.mp3"
+            gTTS(sentence, lang="en", tld="co.in", timeout=20).save(str(clip))
+            ffmpeg("-i", clip, "-ac", 1, "-ar", 22050, WORK / f"line-{index}.wav")
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(narrate, enumerate(lines)))
+    else:
+        subprocess.run(["powershell.exe","-NoProfile","-ExecutionPolicy","Bypass","-File",str(script)],
+                       cwd=WORK, check=True)
     offset = 0
     index = 0
     audio = bytearray()

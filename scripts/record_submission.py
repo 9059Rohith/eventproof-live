@@ -77,6 +77,11 @@ def render():
     notice=json.loads((OUT/'notice-input.json').read_text(encoding='utf8'))
     proof_card('email','GMAIL SENT MAIL','One approved arrival update','Sender-side evidence from the OJone test.',[(W/'gmail-proof.jpg',80,320,1280,400)])
     proof_card('whatsapp','TWILIO MESSAGE DETAILS','WhatsApp delivery verified','Original message and delivery steps for the same sandbox test.',[(W/'wa-body.jpg',80,255,1260,150),(W/'wa-timeline.jpg',80,443,1160,415)])
+    message = Image.open(Path(__file__).resolve().parents[1]/'docs/media/whatsapp-received.webp')
+    message = message.resize((1440, round(1440*message.height/message.width)), Image.Resampling.LANCZOS)
+    frame = Image.new('RGB', (1440, 900), '#eeeae3')
+    frame.paste(message, (0, (900-message.height)//2))
+    frame.save(OUT/'whatsapp-body.png')
     proof_card('board','PUBLIC GUEST GUIDE','Already at OJone?','The organizer can publish a hall, or explicitly leave it unconfirmed.',[(OUT/'guide.png',540,250,540,600)])
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
@@ -88,7 +93,8 @@ def render():
     original_media=r.MEDIA
     r.MEDIA=OUT
     r.CHAPTERS=[(title,sec,lines) for title,sec,_,lines in SCENES]
-    r.audio_and_captions()
+    if "--reuse-audio" not in sys.argv:
+        r.audio_and_captions(indian_english=True)
     fullvtt=(OUT/'studio-demo.vtt').read_text(encoding='utf8')
     def timestamp(x):
         h,m,s=x.split(':');return int(h)*3600+int(m)*60+float(s)
@@ -107,6 +113,11 @@ def render():
             secs=notice['seconds'];args=['-sseof',-secs,'-i',notice['path']]
         else:
             secs=n;args=['-loop',1,'-framerate',24,'-i',OUT/(source+'.png')]
+        if source=='whatsapp':
+            args=['-loop',1,'-framerate',24,'-i',OUT/'whatsapp-body.png','-loop',1,'-framerate',24,'-i',OUT/'whatsapp.png','-filter_complex',"[0:v][1:v]overlay=enable='gte(t,16)'[card]",'-map','[card]']
+            r.ffmpeg(*args,'-t',n,'-an','-c:v','libx264','-threads',4,'-preset','ultrafast','-crf',19,'-pix_fmt','yuv420p',target)
+            files.append("file '"+target.name+"'")
+            continue
         r.ffmpeg(*args,'-an','-vf',f'setpts={n/secs:.8f}*(PTS-STARTPTS),fps=24,tpad=stop_mode=clone:stop_duration=1','-t',n,'-c:v','libx264','-threads',4,'-preset','ultrafast','-crf',19,'-pix_fmt','yuv420p',target)
         files.append("file '"+target.name+"'")
     (OUT/'all.txt').write_text('\n'.join(files),encoding='utf8')

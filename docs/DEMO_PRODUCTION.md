@@ -2,14 +2,14 @@
 
 The underlying workflow recording was captured from the deployed production alias on December 12, 2026. It follows ten actual browser chapters in a fresh practice workspace and demonstrates all 24 specialists against the release’s real practice inputs. Its camera is a 1440 × 900 Chromium screen capture. Windows SAPI generates the English narration, FFmpeg synchronizes speech to chapter boundaries, and each spoken passage receives a timed caption. The MP4 includes an English subtitle stream. The HTML player also offers a WebVTT track for browser caption controls.
 
-The submission edit adds the on-site board, organizer announcement, Gmail Sent record and Twilio WhatsApp timeline. The five-minute master includes analytics and integration settings. Removing those final 30 seconds and applying 1.5× playback produces the three-minute judging film. The WhatsApp screen is the provider record. The Gmail screen confirms dispatch.
+The submission cut uses Indian English narration generated with gTTS (English, co.in). The submission edit adds the on-site board, organizer announcement, Gmail Sent record and Twilio WhatsApp timeline. The five-minute master includes analytics and integration settings. Removing those final 30 seconds and applying 1.5× playback produces the three-minute judging film. The WhatsApp screen is the provider record. The Gmail screen confirms dispatch.
 
 ## Reproduce on Windows
 
 Use the repository's Node.js 24 environment and a deployed or locally served application. Install the Python recording dependencies and Chromium. Windows needs a working SAPI voice.
 
 ```sh
-python -m pip install -r tests/requirements.txt imageio-ffmpeg
+python -m pip install -r tests/requirements.txt imageio-ffmpeg gTTS
 python -m playwright install chromium
 python scripts/record_studio.py --base https://eventproof-desk-9059.vercel.app
 python scripts/record_submission.py extra render
