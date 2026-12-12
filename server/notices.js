@@ -33,6 +33,9 @@ export function makeNotice(data, input) {
     ...current,
   ];
 }
+function hasMessagingKey(env) {
+  return /^SK[a-fA-F0-9]{32}$/.test(env.TWILIO_API_KEY_SID || '') && Boolean(env.TWILIO_API_KEY_SECRET);
+}
 function sandbox(env) {
   return env.TWILIO_WHATSAPP_SANDBOX === 'true' && env.TWILIO_WHATSAPP_FROM === '+14155238886';
 }
@@ -40,7 +43,7 @@ export function channels(id, env = process.env) {
   const allowed = Boolean(id && env.EVENTPROOF_ALERT_WORKSPACE === id);
   const twilio =
     allowed &&
-    Boolean(/^AC[a-fA-F0-9]{32}$/.test(env.TWILIO_ACCOUNT_SID || '') && env.TWILIO_AUTH_TOKEN);
+    Boolean(/^AC[a-fA-F0-9]{32}$/.test(env.TWILIO_ACCOUNT_SID || '') && (hasMessagingKey(env) || env.TWILIO_AUTH_TOKEN));
   return {
     email: allowed && Boolean((env.RESEND_API_KEY && env.EVENTPROOF_EMAIL_FROM) || (env.GMAIL_SMTP_USER && env.GMAIL_SMTP_APP_PASSWORD)),
     sms: twilio && Boolean(env.TWILIO_SMS_FROM),
@@ -107,7 +110,7 @@ async function deliver(channel, to, data, notice, env, network, key) {
       headers: {
         Authorization:
           'Basic ' +
-          Buffer.from(env.TWILIO_ACCOUNT_SID + ':' + env.TWILIO_AUTH_TOKEN).toString('base64'),
+          Buffer.from(hasMessagingKey(env) ? env.TWILIO_API_KEY_SID + ':' + env.TWILIO_API_KEY_SECRET : env.TWILIO_ACCOUNT_SID + ':' + env.TWILIO_AUTH_TOKEN).toString('base64'),
       },
       body: new URLSearchParams(params),
     };

@@ -92,7 +92,14 @@ test('Provider contract tests reserve each recipient once, retain ambiguous resu
   assert.equal((await run('sms', ['+10000000001'])).results[0].status, 'accepted');
   assert.equal((await run('whatsapp', ['+10000000001'])).results[0].status, 'uncertain');
   assert.equal((await run('whatsapp', ['+10000000001'])).results[0].repeated, true);
-  assert.equal(calls.length, 3);
+  const scoped = {...env, TWILIO_AUTH_TOKEN:'', TWILIO_API_KEY_SID:'SK'+'1'.repeat(32), TWILIO_API_KEY_SECRET:'unit-secret',TWILIO_WHATSAPP_FROM:'+14155238886',TWILIO_WHATSAPP_SANDBOX:'true',TWILIO_WHATSAPP_CONTENT_SID:''};
+  assert.ok(channels(data.id,scoped).whatsapp);
+  const sandboxResult=await sendNotice(record,{channel:'whatsapp',to:['+10000000002'],approved:true,consent:true,edition:1,noticeId:record.notices[0].id},{env:scoped,read,write,network});
+  assert.equal(sandboxResult.results[0].status,'accepted');
+  assert.equal(calls[3][1].headers.Authorization,'Basic '+Buffer.from(scoped.TWILIO_API_KEY_SID+':unit-secret').toString('base64'));
+  assert.match(calls[3][1].body.get('Body'),/Hall A/);
+  assert.equal(calls[3][1].body.has('ContentSid'),false);
+  assert.equal(calls.length, 4);
   assert.match(calls[2][1].body.get('To'), /^whatsapp:/);
   assert.equal(JSON.parse(calls[2][1].body.get('ContentVariables'))[4], 'Hall A');
   assert.doesNotMatch(JSON.stringify([...rows]), /test@example.org|10000000001/);
