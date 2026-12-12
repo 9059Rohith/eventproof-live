@@ -1,38 +1,15 @@
-# EventProof delivery
+# EventProof Live release handoff
 
-## Product and track
+**Track — Merry Shipmas Open Build.** The organizer can compare two sources for an event, inspect cited disagreements, approve an event or individual workshop guide and independently verify the public guide and calendar. [Live app](https://eventproof-desk-9059.vercel.app) · [GitHub repository](https://github.com/9059Rohith/eventproof-live)
 
-EventProof helps organizers settle conflicting venue, room and schedule claims. Each correction has inspectable source evidence, organizer approval and a revision. Attendees receive a public guide and calendar. Open Build is the recommended Merry Shipmas track.
-
-## Public deliverables
-
-- [Launch EventProof](https://eventproof-desk-9059.vercel.app)
-- [Browse the public GitHub repository](https://github.com/9059Rohith/eventproof-live)
-- [Watch the narrated live demonstration](https://eventproof-desk-9059.vercel.app/demo/)
-- [Download the MP4](https://eventproof-desk-9059.vercel.app/media/eventproof-demo.mp4)
-
-## Implementation
-
-| Phase | Completed work |
+| Milestone | Implemented evidence |
 | --- | --- |
-| Requirements and planning | Defined acceptance around the real Bengaluru venue discrepancy. Wrote a master plan and ten independently usable prompts. |
-| Architecture and storage | Defined organizer and attendee boundaries, SQLite and private Blob persistence, revisioned writes and bounded source reads. |
-| Evidence and analysis | Implemented structured URL ingestion, pasted input, on-device English OCR, local NLP, calendar normalization, ambiguity and alias handling. |
-| Correction and verification | Bound drafts to a revision. Produced stable-UID calendars, attendee guides and independent readback checks. |
-| Product interfaces | Delivered a responsive evidence desk, private three-agent review, source editor, history, public attendee guide, recovery directions and calendar download. |
-| Verification and performance | Exercised the entire workflow locally and in production, including a simultaneous-write race and browser OCR. Recorded warm-compute and production-network latency. |
-| Release and demonstration | Published public source and deployment. Recorded the actual live interface with narration and captions. |
+| Baseline | The existing application and 24 baseline tests ran before the upgrade. A pre-upgrade production guide and calendar were captured for comparison. |
+| Event audit and publication | Two-source intake, dated runs, immutable observation IDs, comparison history, guarded drafts, stable publication, independent output receipts, copyable attendee link and QR. |
+| Sessions and unstructured input | A real Sessionize import, scoped session corrections, independently versioned outputs, reviewed English OCR and original announcement excerpts. |
+| Returning organizers and pilots | Saved event history, revocable public summary, publisher handoff, attendee recovery, explicit event enrollment and evidence-backed reporting. |
+| Verification and delivery | Individual checks for each of the 24 roles, full regression suite, real-source browser and HTTP acceptance, mobile-width and accessibility checks. Detailed outcomes are recorded in the testing report. |
 
-## Technology and evidence
+The current event pages named OJone when checked. The older venue discrepancy is clearly labeled in the desk. A public Sessionize schedule served as a separate practice case. Product QA supplies technical evidence. An independent organizer pilot and a physical phone scan are awaiting real participants or hardware. The participant must complete the competition's peer-feedback gate to submit.
 
-React, Vite, Node.js 24, WinkNLP, chrono-node, Tesseract, SQLite and private Vercel Blob. The test tooling uses Node's test runner, Python, Chromium and Playwright. FFmpeg encodes the screen recording.
-
-The 24 unit tests, production API regression and browser scenarios cover the main path and failure cases. Timing methodology, defects and rerun instructions are in the [testing report](TESTING_REPORT.md).
-
-[Setup and evaluator walkthrough](README.md) · [Requirements](REQUIREMENTS.md) · [Plan](PROJECT_EXECUTION_PLAN.md) · [Prompts](execution_prompts/) · [Roadmap](IMPLEMENTATION_ROADMAP.md) · [Risks](RISK_REGISTER.md) · [Architecture](docs/ARCHITECTURE.md) · [Checklist](TASK_CHECKLIST.md) · [Video plan](DEMO_VIDEO_PLAN.md) · [Script](docs/RECORDING_SCRIPT.md)
-
-## Completion and limits
-
-The product, public repository and narrated demo are delivered. The seeded disagreement is historical. During live testing both current event sources named OJone. Third-party listing owners retain publishing authority. OCR supports English. Editing access belongs to the browser that created a workspace. The in-process limiter bounds requests within an API instance and does not implement a distributed quota. The app uses local NLP and deterministic workflow orchestration.
-
-Organizer enrollment, the peer-feedback gate and competition submission are separate from product delivery. No prize or selection outcome has been established.
+[Testing and acceptance](TESTING_REPORT.md) · [Role matrix](docs/ROLE_MATRIX.md) · [Operator guide](docs/OPERATOR_GUIDE.md) · [90-second finalist instructions](docs/SUBMISSION.md) · [Three-minute recording script](docs/THREE_MINUTE_SCRIPT.md)

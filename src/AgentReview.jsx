@@ -1,4 +1,5 @@
 import React from 'react';
+import { Trace } from './AuditResult';
 export default function AgentReview({ review, revision, busy, run, follow }) {
   const stale = review && review.revision !== revision;
   return (
@@ -62,6 +63,7 @@ export default function AgentReview({ review, revision, busy, run, follow }) {
               {review.decision.label}
             </button>
           </div>
+          <Trace steps={review.run?.trace} />
         </>
       )}
     </section>

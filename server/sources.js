@@ -1,4 +1,5 @@
 import { parse } from 'parse5';
+import { randomUUID, createHash } from 'node:crypto';
 import { extract } from './evidence.js';
 
 export const urls = {
@@ -30,7 +31,23 @@ export function safeUrl(input) {
 export function observation(text, kind = 'paste', url = null, stamp = new Date().toISOString()) {
   if (typeof text !== 'string' || !text.trim() || text.length > 12000)
     throw new Error('Evidence must contain 1–12,000 characters.');
-  return { text, kind, url, observed: stamp, ...extract(text), error: null };
+  return { id: randomUUID(), text, kind, url, observed: stamp, ...extract(text), error: null };
+}
+export function obsId(source) {
+  return (
+    source.id ||
+    'legacy-' +
+      createHash('sha256')
+        .update(JSON.stringify([source.kind, source.url, source.observed, source.text]))
+        .digest('hex')
+        .slice(0, 32)
+  );
+}
+export function identityConfirmed(data) {
+  return (
+    data.identity?.official === obsId(data.official) &&
+    data.identity?.listing === obsId(data.listing)
+  );
 }
 export function seedSources() {
   return {
@@ -52,7 +69,7 @@ function flatten(x) {
   if (!x || typeof x !== 'object') return [];
   return Array.isArray(x) ? x.flatMap(flatten) : [x, ...flatten(x['@graph'])];
 }
-export function fromHTML(html) {
+function eventRecord(html) {
   const pending = [parse(html)];
   let event;
   while (pending.length) {
@@ -82,7 +99,7 @@ export function fromHTML(html) {
     Date: dt.slice(0, 10),
     Start: start ? start[1] + ' ' + (start[2] || '') : null,
   };
-  return Object.entries(entries)
+  const text = Object.entries(entries)
     .filter(([, v]) => v)
     .map(
       ([k, v]) =>
@@ -93,9 +110,25 @@ export function fromHTML(html) {
           .slice(0, 240),
     )
     .join('\n');
+  return {
+    text,
+    fields: {
+      event: { path: 'Event.name', value: String(event.name) },
+      venue: {
+        path: typeof location === 'string' ? 'Event.location' : 'Event.location.name',
+        value: String(entries.Venue || ''),
+      },
+      date: { path: 'Event.startDate', value: dt },
+      start: { path: 'Event.startDate', value: dt },
+    },
+  };
+}
+export function fromHTML(html) {
+  return eventRecord(html).text;
 }
 export async function importUrl(input) {
-  let url = safeUrl(input);
+  const requestedUrl = safeUrl(input);
+  let url = requestedUrl;
   const timeout = AbortSignal.timeout(7000);
   for (let hops = 0; hops < 5; hops++) {
     const res = await fetch(url, {
@@ -125,7 +158,17 @@ export async function importUrl(input) {
       }
       chunks.push(value);
     }
-    return observation(fromHTML(Buffer.concat(chunks).toString('utf8')), 'live', url);
+    const record = eventRecord(Buffer.concat(chunks).toString('utf8'));
+    const source = observation(record.text, 'live', url);
+    source.requestedUrl = requestedUrl;
+    for (const [field, claim] of Object.entries(source.claims)) {
+      if (record.fields[field])
+        claim.document = {
+          path: record.fields[field].path,
+          value: record.fields[field].value.slice(0, 500),
+        };
+    }
+    return source;
   }
   throw new Error('Publisher redirected too many times.');
 }

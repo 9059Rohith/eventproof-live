@@ -15,7 +15,34 @@ export async function readPoster(file) {
     corePath: new URL(corePath, location.origin).href,
   });
   try {
-    return (await worker.recognize(file)).data.text.trim().slice(0, 12000);
+    const { data } = await worker.recognize(file, {}, { text: true, blocks: true });
+    const originalText = data.text.trim();
+    if (!originalText)
+      throw Error('No English text was recognized. Try a clearer crop or paste the announcement.');
+    if (originalText.length > 12000)
+      throw Error(
+        'Crop the poster to its arrival instructions and try again (12,000 characters maximum).',
+      );
+    const lines = (data.blocks || []).flatMap((block) => block.paragraphs.flatMap((p) => p.lines));
+    const lowConfidence = lines
+      .map((item, i) => ({
+        line: i + 1,
+        text: item.text.trim().slice(0, 200),
+        confidence: Math.round(item.confidence),
+      }))
+      .filter((item) => Number.isFinite(item.confidence) && item.confidence < 80)
+      .slice(0, 20);
+    const bytes = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+    const sha256 = Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join(
+      '',
+    );
+    return {
+      name: file.name.slice(0, 180),
+      sha256,
+      method: 'Tesseract English OCR',
+      originalText,
+      lowConfidence,
+    };
   } finally {
     await worker.terminate();
   }

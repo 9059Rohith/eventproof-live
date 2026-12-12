@@ -1,65 +1,50 @@
-# EventProof verification
+# EventProof release verification
 
-Tested on December 12, 2026 with Node 24.11.1, desktop Chromium and a 390 × 844 mobile viewport. Network timings were measured from the builder's machine against the public deployment. The tests use private, disposable organizer workspaces and independently opened attendee sessions.
+Tested December 12, 2026 with Node.js 24, Python and Chromium. The 24 existing tests passed before the upgrade. The expanded suite passed **73 of 73 tests**. The separate sequential runner also passed **24 of 24 specialist roles**. The Vite production build passed. The npm registry audit reported zero known vulnerabilities for the installed tree. [Role matrix](docs/ROLE_MATRIX.md) · [Previous release measurements](https://github.com/9059Rohith/eventproof-live/blob/d30960a/TESTING_REPORT.md)
 
-## Results
+## Acceptance results
 
-| Area | Exercise | Result |
+| # | Requirement | Observed result |
 | --- | --- | --- |
-| Extraction and provenance | Compare the archived venue excerpts, normalize dates and offsets, distinguish breakfast from doors and kickoff | Passed |
-| Uncertainty | Missing data, ambiguous venues, ambiguous official dates, different event identities, partial dates and time zones | Passed |
-| Import | Read JSON-LD graphs and retain fractional-second offsets. Validate known publisher URLs. Import both current pages through the production UI | Passed. Both publishers returned OJone, 12 December 2026, 10:00 +05:30 during testing |
-| Provider failure | Simulate unavailable providers, retain last evidence, block a proposal from a failed official source | Passed |
-| Poster | Upload a generated English poster, run actual OCR, check extracted room, save the reviewed text as OCR evidence | Passed in Chromium locally and in production |
-| Organizer workflow | Clear a venue discrepancy with an alias, replace inputs, review a room conflict, invalidate a draft, approve a fresh draft and inspect history | Passed |
-| Race and retries | Send competing same-revision edits. Replay an approved proposal. Publish a second edition | One competing write succeeded and one received 409. Retry preserved edition 1. A fresh approval created edition 2 |
-| Privacy | Check anonymous organizer read, unpublished guide, wrong workspace credential and restricted public field projection | Passed |
-| Attendee | Open an independently owned browser, read the guide, open directions, download the calendar and verify the UTC start | Passed |
-| Readback | Fetch guide and ICS separately. Exercise stale guide, altered calendar start and a single unavailable output | Passed |
-| Mobile and continuity | Reload the private workspace. Use mobile navigation and check viewport width | Passed. No horizontal overflow on the tested viewport |
-| Build and dependencies | Vite production build and npm audit | Built successfully. The npm registry audit reported zero known vulnerabilities at verification time |
+| 1 | Current sources agree | On the public deployment, Chromium submitted the Luma and Palaner URLs, saw “No conflict found in the checked sources” and found OJone on both. Palaner redirected its submitted URL to another page on its own site. |
+| 2 | Archived discrepancy | The desk labels the original OJone and Zo House observations with their capture dates. A live read shows a new observation. |
+| 3 | Unstructured input | A deployed practice workspace preserved the exact supplied Bengaluru venue line. Browser OCR also processed the existing EventProof artwork as a project poster. |
+| 4 | Ambiguous identity or instruction | The real briefing excerpt lacks the event name. Paired with the live reference, it requested clarification. Local regressions cover city suffixes, missing entrances and duplicate session titles. |
+| 5 | Source failure | Local controlled provider failures after success retained the prior evidence ID, wording and timestamp. The audit reported unavailability. |
+| 6 | Approval races and retries | HTTP and workflow tests exercised competing writes, stale rejection and duplicate approval. An accepted proposal produced one edition. |
+| 7 | Independent session updates | Production imported 603 sessions and 37 rooms from a public Sessionize schedule and published a practice session. An offline regression changed one room and compared the other session’s guide and ICS before and after. |
+| 8 | Independent output reads | An actual production session produced verified guide and calendar reads. Separate regression tests caused a mismatched or unavailable output while preserving the other result. |
+| 9 | Stable attendee link and updated edition | A separate phone-width Chromium context opened the production session URL without login. Automated checks covered the QR contents, an updated edition and reopening a cached guide offline. A physical camera and handset test is pending. |
+| 10 | Usage isolation | Practice acceptance retained zero pilot activity. Tests exclude polling, automation and editor sessions, require an intentional action and consent, deduplicate action IDs and isolate event enrollments. |
+| 11 | Outside organizer | **Awaiting pilot.** A real organizer must complete the audit unaided before it can count. |
+| 12 | Previously shared links | A real guide created on the pre-upgrade production release opened on the new deployment. The public JSON projection was identical and its ICS matched byte for byte. |
 
-The original release suite had 17 tests. The agent-review release expands it to 24. The API script exercises the complete HTTP workflow independently, including genuine parallel requests against the private Blob store. The browser suite covers the production UI and collects uncaught page exceptions. A separate provider suite exercises live URLs. These suites were run repeatedly during bug fixing.
+Live event, announcement and schedule checks run in isolated practice workspaces. Local fixture-based API and browser smoke scripts restrict execution to loopback. Deliberately failed upstream reads and conflicting sessions use controlled regression inputs. [Session evidence](docs/SESSION_SCHEDULE.md) · [Pilot evidence](docs/PILOT_OPERATIONS.md) · [Accessibility and attendee test method](docs/ATTENDEE_GUIDE.md)
+
+## Deployed browser and privacy checks
+
+The final public build passed the full attendee script. ZXing decoded the actual event QR and scoped workshop QR to their exact public URLs. Chromium downloaded the published ICS, opened a fresh attendee session, displayed a changed edition, reopened a cached guide offline and refreshed after reconnection. The dedicated accessibility run recorded zero detected WCAG 2.0/2.1 A/AA violations across eight tested screens. This was automated browser testing.
+
+The final operations script verified both public outputs, followed the real Palaner redirect and left the handoff open for review. The anonymous summary exposed seven allowlisted fields and returned HTTP 404 after the organizer revoked it. Every pilot metric remained zero throughout the practice run. The deployed JavaScript and CSS entry files matched the local production build byte for byte.
 
 ## Latency
 
-| Operation | Sample | Median | p95 | Maximum or p99 |
-| --- | --- | ---: | ---: | ---: |
-| Extract both archived texts and compare | 40 warm-ups, 500 local operations | 0.1234 ms | 0.2190 ms | p99 0.5390 ms |
-| Compare already-extracted claims | 40 warm-ups, 500 local operations | 0.0008 ms | 0.0014 ms | p99 0.0021 ms |
-| Read public guide over HTTPS, including storage | Two production runs of ten sequential GETs, pooled | 145.05 ms | 599.6 ms | max 1,338.8 ms |
+Twenty consecutive HTTPS reads of one pre-upgrade public guide on the upgraded deployment took **138.1 ms median**, **199.1 ms p95** and **202.1 ms maximum** from the builder's machine using one HTTP session. On 500 warm local runs, extracting and comparing the archived texts took **0.541 ms median** and **2.279 ms p95**. Comparing stored claims took **0.008 ms p95**. These measure one guide and one source pair. First-use OCR, cold start and external publisher latency have separate costs.
 
-Production latencies use a persistent HTTP session and nearest-rank p95. The two run medians were 148.15 ms and 138.55 ms. The small sample includes a slow outlier. These figures describe this release check. They do not measure visitor traffic, simultaneous load or time to first interaction. Provider fetches use a seven-second deadline. Browser OCR downloads its model and runtime on demand, outside the initial desk load. The release build reported 78.48 kB gzip for the entry JavaScript and 2.75 kB gzip for CSS.
+## Reproduce the checks
 
-## Defects fixed and retested
+Run the Node commands and local regression commands in the README. The real-source scripts below take a base URL. Public acceptance uses genuine source material and leaves the workspace in practice. Install the Python requirements and Chromium before running them. The Python requirements include ZXing for independent QR decoding.
 
-- Compressed private Blob reads produced a weak ETag and rejected valid updates. Reads now request the stored representation. Successful updates and two-writer races were verified against production.
-- The OCR runtime failed to initialize from a language byte-array object. The build now serves the English model at the name the worker resolves. Browser automation checked recognized text on an actual image.
-- Imported ISO timestamps could lose an offset after fractional seconds. Tests now preserve offsets and check signed midnight rollovers and meridiem times.
-- Conflicting official dates could pass a preliminary proposal check. The coordinator now requires an unambiguous date before drafting.
+```sh
+npm test
+npm run test:roles
+npm run build
+npm audit
+npm run bench
+python tests/real_event_acceptance.py <base-url>
+python tests/session_acceptance.py <base-url>
+python tests/operations_acceptance.py <base-url>
+python tests/attendee_browser.py <base-url> --offline-reload --accessibility
+```
 
-## Reproduce
-
-Use the commands in the [README](README.md). The external-source check is `python tests/provider_smoke.py https://eventproof-desk-9059.vercel.app`. The release check is `python tests/release_smoke.py`. A working production instance and access to each publisher are prerequisites for the network checks.
-
-The video was encoded from a live Chromium session. FFmpeg decoded the complete 62.67-second file and reported H.264 video at 1360 × 900, 25 fps and mono AAC narration. Sample frames across all six scenes showed the organizer desk, proposal, independent readback, attendee guide and GitHub repository. The measured audio peak was -0.3 dB. A representative desktop screenshot is included in [the repository](docs/media/evidence-desk.png).
-
-
-On the final production release, a further ten guide requests had a 124.65 ms median and a 250.0 ms maximum. The anonymous release check confirmed the hosted MP4 matched the local file byte for byte, byte-range seeking returned HTTP 206, Chromium playback advanced, and the English captions loaded.
-
-## Agent-review release verification
-
-The expanded Node suite passed all 24 tests on two consecutive runs. Browser and API tests passed locally and on two production runs using fresh organizer workspaces. The production build completed and the dependency audit reported zero known vulnerabilities at the time of testing.
-
-| Check | Observed result |
-| --- | --- |
-| Authenticated agent endpoint | Returned the revision, two source reports, field decisions and a recommended action. Anonymous access returned 403. A stale revision returned 409. |
-| Agent actions | Browser followed the recommendation to prepare a draft, inspected the draft, rejected a stale recommendation, and verified both published outputs. A missing date on mobile led back to the source editor. |
-| Claim regressions | Separate breakfast, doors and kickoff times on one line retained the correct clocks and original excerpt. Two distinct ISO dates on one line required clarification. Unresolved event identity and duplicate aliases were rejected. |
-| Existing features | Repeated OCR, source editing, live imports, aliases, stale approval, parallel writes, idempotent approval, independent attendee access, directions, calendar download, edition history and mobile navigation. |
-| Provider availability | Both production import runs returned OJone and 10:00 +05:30 for the December 12 event. |
-| Production guide latency | Two ten-read runs had medians of 147.2 and 141.15 ms. Across all 20 requests the median was 144.1 ms, p95 was 202.6 ms and maximum was 217.2 ms. |
-| Local compute | Across 500 warm operations, extracting and comparing the archived sources took 0.2873 ms median and 0.9011 ms at p95. Comparing stored claims took 0.0017 ms at p95. |
-| Browser startup payload | Vite reported 79.14 kB gzip for the main JavaScript and 2.75 kB gzip for CSS. OCR assets load separately. |
-
-Running two local dev servers uncovered a collision on the hot-reload WebSocket port. Binding hot reload to each application's HTTP server fixed it. The subsequent local browser run completed with zero uncaught page errors. Release checks cover Chromium desktop and phone-width emulation. Native mobile browsers and sustained load were outside this test run.
+[Operator guide](docs/OPERATOR_GUIDE.md) · [Published application](https://eventproof-desk-9059.vercel.app) · [Implementation and test code](tests/)

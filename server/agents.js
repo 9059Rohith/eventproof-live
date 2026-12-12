@@ -1,4 +1,6 @@
 import { compare } from './evidence.js';
+import { identityConfirmed } from './sources.js';
+import { auditCase } from './audits.js';
 
 export function publicFields(source) {
   return Object.fromEntries(
@@ -63,7 +65,9 @@ function coordinate(data, findings) {
     label: 'Prepare correction',
     reason: conflicts.length
       ? 'Review a draft covering the disputed fields: ' + conflicts.join(', ') + '.'
-      : 'The organizer has sufficient evidence to draft an arrival guide.',
+      : findings.some((f) => f.reason === 'Event identity needs confirmation')
+        ? 'Confirm that both records describe the same edition before acting on the comparison. The organizer reference can supply a standalone arrival guide.'
+        : 'The organizer has sufficient evidence to draft an arrival guide.',
   };
 }
 
@@ -73,12 +77,13 @@ export function runReview(data) {
     scout(data.official, 'Organizer reference'),
     scout(data.listing, 'Compared listing'),
   ];
-  const findings = compare(data.official, data.listing, data.aliases);
+  const findings = compare(data.official, data.listing, data.aliases, identityConfirmed(data));
   return {
     revision: data.revision,
     checkedAt: new Date().toISOString(),
     sources,
     findings: findings.map(({ field, status, reason }) => ({ field, status, reason })),
     decision: coordinate(data, findings),
+    run: auditCase(data),
   };
 }

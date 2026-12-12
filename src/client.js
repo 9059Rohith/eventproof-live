@@ -1,4 +1,5 @@
-import { calendarStart } from '../shared/clock.js';
+import { verifyGuide, verifyCalendar } from '../shared/readback.js';
+import { sessionQuery } from './attendee.js';
 export async function request(path, options = {}) {
   const res = await fetch('/api/' + path, {
     ...options,
@@ -46,39 +47,39 @@ export async function change(desk, op, values = {}) {
     body: JSON.stringify({ revision: desk.revision, ...values }),
   });
 }
-export async function readOutputs(id, published) {
-  const path = 'public/' + id + '/';
-  const check = async (fn) => {
+export async function readOutputs(id, published, session = published.sessionId || null) {
+  const path = 'public/' + id + '/',
+    query = sessionQuery(session);
+  async function checked(run) {
+    const checkedAt = new Date().toISOString();
     try {
-      return (await fn()) ? 'Verified' : 'Mismatch';
-    } catch {
-      return 'Unavailable';
+      return { ...(await run()), checkedAt };
+    } catch (e) {
+      return { status: 'Unavailable', fields: [], error: e.message, checkedAt };
     }
-  };
+  }
   const [guide, calendar] = await Promise.all([
-    check(async () => {
-      const actual = await request(path + 'guide');
-      return (
-        actual.edition === published.edition &&
-        Object.entries(published.facts).every(([k, v]) => actual.facts[k] === v)
-      );
-    }),
-    check(async () => {
-      const r = await fetch('/api/' + path + 'calendar.ics', { cache: 'no-store' });
-      if (!r.ok) throw Error();
-      const ics = (await r.text()).replace(/\r\n /g, '');
-      const clean = (s) =>
-        String(s).replaceAll('\\', '\\\\').replaceAll(';', '\\;').replaceAll(',', '\\,');
-      const loc = clean([published.facts.venue, published.facts.room].filter(Boolean).join(' · '));
-      const lines = ics.split('\r\n');
-      return (
-        lines.includes(calendarStart(published.date, published.facts.start)) &&
-        lines.includes('UID:' + id + '@eventproof') &&
-        lines.includes('SEQUENCE:' + published.edition) &&
-        lines.includes('LOCATION:' + loc) &&
-        lines.includes('SUMMARY:' + clean(published.facts.event))
-      );
+    checked(async () =>
+      verifyGuide(
+        id,
+        published,
+        await request(path + 'guide' + query, { signal: AbortSignal.timeout(9000) }),
+        session,
+      ),
+    ),
+    checked(async () => {
+      const response = await fetch('/api/' + path + 'calendar.ics' + query, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(9000),
+      });
+      if (!response.ok) throw new Error('Calendar returned HTTP ' + response.status + '.');
+      return verifyCalendar(id, published, await response.text(), session);
     }),
   ]);
-  return { guide, calendar, at: new Date().toISOString() };
+  return {
+    guide: guide.status,
+    calendar: calendar.status,
+    details: { guide, calendar },
+    at: new Date().toISOString(),
+  };
 }

@@ -31,17 +31,21 @@ export function Sources({ data, act, busy }) {
 function Editor({ side, source, act, busy }) {
   const [mode, setMode] = useState('paste'),
     [text, setText] = useState(source.text),
-    [url, setUrl] = useState(source.url || ''),
+    [url, setUrl] = useState(source.requestedUrl || source.url || ''),
     [error, setError] = useState(''),
+    [artifact, setArtifact] = useState(null),
     [scanning, scan] = useState(false);
   async function upload(e) {
     const file = e.target.files[0];
     if (!file) return;
     scan(true);
+    setArtifact(null);
     setError('');
     try {
       const { readPoster } = await import('./ocr');
-      setText(await readPoster(file));
+      const observation = await readPoster(file);
+      setArtifact(observation);
+      setText(observation.originalText);
     } catch (x) {
       setError(x.message);
     } finally {
@@ -51,13 +55,20 @@ function Editor({ side, source, act, busy }) {
   return (
     <div className="editor">
       <p className="muted">
-        Evidence type: {source.kind} · Observed {source.observed.slice(0, 10)}{' '}
+        Evidence type: {source.kind} · Observed {source.observed || 'time unavailable'}{' '}
         {source.url && (
           <a href={source.url} target="_blank" rel="noreferrer">
             Open source <ExternalLink size={13} />
           </a>
         )}
       </p>
+      {source.kind === 'ocr' && source.artifact && (
+        <details>
+          <summary>Original poster transcription</summary>
+          <p>{source.artifact.name}</p>
+          <pre>{source.artifact.originalText}</pre>
+        </details>
+      )}
       <div className="modes">
         {[
           ['paste', FileText, 'Paste text'],
@@ -102,6 +113,25 @@ function Editor({ side, source, act, busy }) {
               />
             </label>
           )}
+          {mode === 'ocr' && artifact && (
+            <div className="notice">
+              <strong>{artifact.name}</strong>
+              {artifact.lowConfidence.length ? (
+                <>
+                  <p>Check these lines before saving. OCR confidence was below 80%.</p>
+                  <ul>
+                    {artifact.lowConfidence.map((line) => (
+                      <li key={line.line}>
+                        Line {line.line} · {line.confidence}% · {line.text}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p>Review venue names, times and room numbers against the poster.</p>
+              )}
+            </div>
+          )}
           <label>
             {mode === 'ocr' ? 'Review recognized text' : 'Announcement text'}
             <textarea
@@ -112,8 +142,8 @@ function Editor({ side, source, act, busy }) {
             />
           </label>
           <p className="hint">
-            Use one detail per line: Event, Venue, Room, Date, Start, Doors, Breakfast. Include a
-            full date and time zone.
+            Enter one detail per line. Include the event, venue, room or entrance, full date and
+            start time with a time zone. Use the original wording where possible.
           </p>
         </>
       )}
@@ -124,8 +154,14 @@ function Editor({ side, source, act, busy }) {
       )}
       <button
         className="primary"
-        disabled={busy || scanning}
-        onClick={() => act('source', { side, mode, text, url }, 'Evidence saved')}
+        disabled={busy || scanning || (mode === 'ocr' && !artifact)}
+        onClick={() =>
+          act(
+            'source',
+            { side, mode, text, url, ...(mode === 'ocr' ? { artifact } : {}) },
+            'Evidence saved',
+          )
+        }
       >
         {mode === 'url' ? 'Import source' : 'Save evidence'}
       </button>

@@ -1,6 +1,7 @@
 """Exercise the released browser UI. Install playwright, Pillow and Chromium first."""
 
 import argparse
+from urllib.parse import urlparse
 import io
 import re
 from pathlib import Path
@@ -152,4 +153,7 @@ def run(base):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("base")
-    run(parser.parse_args().base.rstrip("/"))
+    base = parser.parse_args().base.rstrip("/")
+    if urlparse(base).hostname not in {"localhost", "127.0.0.1", "::1"}:
+        parser.error("Run fixture-based regression checks against a local instance.")
+    run(base)

@@ -8,7 +8,11 @@ An organizer can open the public landing page and immediately create an isolated
 
 The source reader ingests public event metadata from supported Luma and Palaner pages, reviewed poster OCR, and pasted announcements. URL imports use an explicit HTTPS host allowlist, validate each redirect and cap response bytes and elapsed time. Poster recognition runs in the browser. The organizer can correct its transcription before saving. The evidence record retains the original excerpt, observation date, source kind and available URL.
 
-The extractor distinguishes seven claim types. It normalizes date and clock values for comparison, retains the words used by each source for inspection, and marks conflicting or incomplete observations for review. The verifier checks event identity before comparing venue or room. A scoped venue alias requires an unresolved venue conflict between comparable events. Current external pages can differ from a historical snapshot.
+The extractor distinguishes event identity, venue, campus, building, entrance, room, address, coordinates, date, start, doors and breakfast. It normalizes date and clock values for comparison, retains the words used by each source for inspection, and marks conflicting or incomplete observations for review. The verifier checks event identity before comparing venue or room. A scoped venue alias requires an unresolved venue conflict between comparable events. Current external pages can differ from a historical snapshot.
+
+## Event audit and saved observations
+
+A paired intake reads the designated inputs and records one revision after both succeed. Each audit stores a unique run ID, immutable observation references and the results of the roles that actually ran. Audits retain the observed values, deltas from the previous run, failure times, questions, and output impact. The private evidence archive holds observations referenced by retained audits or a current proposal or publication. Legacy observations without IDs receive stable derived identifiers. A provider redirect retains its submitted URL and final observed URL. [Audit implementation](../server/audits.js) · [Role contracts](ROLE_MATRIX.md)
 
 ## Read-only agent review
 
@@ -27,6 +31,12 @@ The coordinator directs the organizer to sources if required official evidence i
 A prepared correction is bound to the workspace revision. Approval compares the submitted revision and proposal ID, then writes the next publication atomically. Locally, SQLite checks the revision during update. In production, private Blob writes check the ETag of the stored representation. A concurrent writer receives HTTP 409. An approval replay with the same publication ID returns the existing edition.
 
 The viewer fetches the published JSON guide and iCalendar separately and in parallel. It checks the guide edition and facts, and checks the calendar UID, sequence, start, summary and location. A failure in one output leaves the other check visible. The external listing has its own observed status. EventProof can generate directions and a new attendee calendar, while external corrections remain the publisher’s responsibility.
+
+## Session, attendee and pilot boundaries
+
+A Sessionize import stores the schedule and provider IDs privately. Organizer-confirmed sessions receive separate revision-bound drafts and stable public identities. A fresh browser can open a published session directly. A service worker caches only the public shell. Attendee recovery uses the saved approved guide and shows the last confirmed time when offline. A new edition identifies changed fields. [Session scope](SESSION_SCHEDULE.md) · [Attendee readback](ATTENDEE_GUIDE.md)
+
+A separate operations ledger records deliberate, consented attendee interactions for an explicitly enrolled real event. Reports isolate practice, organizer visits and automated checks. Independent public readback stores field-level receipts. Summary sharing publishes a limited projection and can be revoked. Publisher handoff preparation, reported contact and verification have separate records. [Operations and deduplication methodology](PILOT_OPERATIONS.md)
 
 ## Deployment and operating limits
 

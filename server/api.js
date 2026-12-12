@@ -1,5 +1,7 @@
 import { createCase, authorized, desk, mutate, Problem, fail, checkRevision } from './workflow.js';
 import { runReview } from './agents.js';
+import { publicSession, listPublishedSessions, sessionUID } from './sessions.js';
+import { pilotReport, publicAuditSummary, recordInteraction } from './operations.js';
 import { readCase, saveCase } from './store.js';
 import { calendar } from './calendar.js';
 const validId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
@@ -29,12 +31,12 @@ async function input(req) {
     const chunks = [];
     for await (const chunk of req) {
       bytes += Buffer.byteLength(chunk);
-      if (bytes > 20000) fail(413, 'Request too large.');
+      if (bytes > 131072) fail(413, 'Request too large.');
       chunks.push(chunk);
     }
     raw = Buffer.concat(chunks).toString();
   }
-  if (Buffer.byteLength(typeof raw === 'string' ? raw : JSON.stringify(raw)) > 20000)
+  if (Buffer.byteLength(typeof raw === 'string' ? raw : JSON.stringify(raw)) > 131072)
     fail(413, 'Request too large.');
   if (typeof raw === 'string') {
     try {
@@ -65,7 +67,10 @@ export async function api(req, res) {
     if (!post && req.method !== 'GET') fail(405, 'Unsupported method.');
     if (post) {
       rate(req);
-      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
+      if (
+        req.headers.origin &&
+        (!URL.canParse(req.headers.origin) || new URL(req.headers.origin).host !== req.headers.host)
+      )
         fail(403, 'Origin mismatch.');
     }
     if (post && path === 'cases') {
@@ -78,24 +83,55 @@ export async function api(req, res) {
     if (!validId.test(id || '') || rest.length) fail(404, 'Workspace not found.');
     const rec = await readCase(id);
     if (!rec) fail(404, 'Workspace not found.');
+    const canEdit = authorized(
+      rec.data,
+      String(req.headers.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1],
+    );
+    if (prefix === 'public' && !post && action === 'summary')
+      return send(200, publicAuditSummary(rec.data));
+    if (prefix === 'public' && post && action === 'interaction') {
+      const body = await input(req);
+      const result = await recordInteraction(rec.data, body, {
+        organizer:
+          canEdit ||
+          /HeadlessChrome|Playwright|webdriver|bot\b/i.test(
+            String(req.headers['user-agent'] || ''),
+          ),
+      });
+      return send(200, result || { recorded: false });
+    }
     if (prefix === 'public' && !post && ['guide', 'calendar.ics'].includes(action)) {
-      const p = rec.data.published;
+      const scope = u.searchParams.get('session');
+      const p = scope ? publicSession(rec.data, scope) : rec.data.published;
       if (!p) fail(404, 'The organizer has not published this guide.');
       if (action === 'calendar.ics') {
         res.setHeader('content-disposition', 'attachment; filename="eventproof.ics"');
-        return send(200, calendar(id, p), 'text/calendar; charset=utf-8');
+        return send(
+          200,
+          calendar(scope ? sessionUID(id, scope) : id, p),
+          'text/calendar; charset=utf-8',
+        );
       }
-      return send(200, { id, edition: p.edition, publishedAt: p.publishedAt, facts: p.facts });
+      const sessions = listPublishedSessions(rec.data);
+      return send(200, {
+        id,
+        edition: p.edition,
+        publishedAt: p.publishedAt,
+        facts: p.facts,
+        ...(scope ? { sessionId: scope, publicEventAvailable: Boolean(rec.data.published) } : {}),
+        ...(sessions.length ? { publicSessions: sessions } : {}),
+      });
     }
     if (prefix !== 'cases') fail(404, 'Unknown endpoint.');
-    if (
-      !authorized(
-        rec.data,
-        String(req.headers.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1],
-      )
-    )
+    if (!canEdit)
       fail(403, 'Organizer access required. Use the browser that created this workspace.');
     if (!post && !action) return send(200, desk(rec.data));
+    if (!post && action === 'report') return send(200, await pilotReport(rec.data));
+    if (!post && action === 'observation') {
+      const item = rec.data.observationRecords?.[u.searchParams.get('id')];
+      if (!item?.id) fail(404, 'Observation is outside the saved audit window.');
+      return send(200, item);
+    }
     if (!post || !action) fail(405, 'Unsupported method.');
     const payload = await input(req);
     if (action === 'review') {

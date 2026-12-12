@@ -10,6 +10,7 @@
     "dev": "node scripts/dev.js",
     "build": "vite build",
     "test": "node --test tests/*.test.js",
+    "test:roles": "node scripts/test-roles.js",
     "bench": "node scripts/benchmark.js"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "chrono-node": "^2.10.3",
     "lucide-react": "^1.91.0",
     "parse5": "^8.1.1",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tesseract.js": "^7.0.0",
@@ -28,6 +30,7 @@
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
     "prettier": "^3.10.2",
     "vite": "^8.4.2"
   },

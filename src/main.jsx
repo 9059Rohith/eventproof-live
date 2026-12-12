@@ -23,6 +23,11 @@ import {
 import { openDesk, change, readOutputs } from './client';
 import { Sources } from './Sources';
 import AgentReview from './AgentReview';
+import CheckEvent from './CheckEvent';
+import Share from './Share';
+import { Sessions } from './Sessions';
+import Operations, { Summary } from './Operations';
+import { AuditResult, OutputDetails, Trace } from './AuditResult';
 import Guide from './Guide';
 import './style.css';
 
@@ -30,6 +35,8 @@ const tabs = [
   ['Evidence desk', Layers],
   ['Sources', Files],
   ['Agent review', Workflow],
+  ['Sessions', CalendarDays],
+  ['Operations', ClipboardCheck],
   ['Change history', History],
 ];
 function Badge({ status }) {
@@ -52,9 +59,14 @@ function EvidenceCard({ side, claim, source }) {
       <span className="eyebrow">{side}</span>
       <h3>{claim?.value || 'Evidence missing'}</h3>
       <div className="excerpt">{claim?.excerpt || 'No equivalent claim supplied.'}</div>
+      {claim?.document && (
+        <small className="hint">
+          {claim.document.path} · {claim.document.value}
+        </small>
+      )}
       <div className="sourcefoot">
         <span>
-          {source.kind} · {source.observed.slice(0, 10)}
+          {source.kind} · {source.observed?.slice(0, 10) || 'Observation date unavailable'}
         </span>
         {source.url && (
           <a href={source.url} rel="noreferrer" target="_blank">
@@ -102,7 +114,24 @@ function App() {
       saveProof(null);
       time(Math.round(performance.now() - t));
       tell(message);
-      if (op === 'approve') saveProof(await readOutputs(next.id, next.published));
+      if (op === 'approve' || op === 'session-approve') {
+        const scope = op === 'session-approve' ? values.sessionId : null;
+        try {
+          const recorded = await change(next, 'op-verify', { session: scope });
+          const p = recorded.operations.proofs.at(-1);
+          if (!scope)
+            saveProof({
+              guide: p.guide.status,
+              calendar: p.calendar.status,
+              details: { guide: p.guide, calendar: p.calendar },
+            });
+          set(recorded);
+          return recorded;
+        } catch {
+          if (!scope) saveProof(await readOutputs(next.id, next.published));
+          tell('Published. Use Operations to retry recording the verification.');
+        }
+      }
       return next;
     } catch (e) {
       report(e.message);
@@ -143,6 +172,7 @@ function App() {
   }
   async function audit() {
     const next = await act('refresh', {}, 'Source check finished');
+    if (next?.audits?.at(-1)?.priority?.field) choose(next.audits.at(-1).priority.field);
     if (next?.published) saveProof(await readOutputs(next.id, next.published));
   }
   const f = d?.findings.find((x) => x.field === field) || d?.findings[0];
@@ -188,19 +218,36 @@ function App() {
           <div>
             <h1>{tab}</h1>
             <p>
-              {tab === 'Evidence desk'
-                ? 'Compare event claims, approve corrections, and verify the published result.'
-                : tab === 'Sources'
-                  ? 'Inspect or replace the evidence used in this workspace.'
-                  : tab === 'Agent review'
-                    ? 'Review the saved evidence and inspect the recommended next action.'
-                    : 'A revision-by-revision record of organizer decisions.'}
+              {tab === 'Check my event'
+                ? 'Check the event information your attendees receive.'
+                : tab === 'Operations'
+                  ? 'Review pilot activity, publisher follow-up and evidence of delivery.'
+                  : tab === 'Sessions'
+                    ? 'Import a published schedule and review a change to one session.'
+                    : tab === 'Evidence desk'
+                      ? 'Compare event claims, approve corrections, and verify the published result.'
+                      : tab === 'Sources'
+                        ? 'Inspect or replace the evidence used in this workspace.'
+                        : tab === 'Agent review'
+                          ? 'Review the saved evidence and inspect the recommended next action.'
+                          : 'A revision-by-revision record of organizer decisions.'}
             </p>
           </div>
-          <button className="primary run" disabled={!d || busy} onClick={audit}>
-            {busy ? <RefreshCw className="spin" size={16} /> : <Play size={16} />}{' '}
-            {busy ? 'Working…' : 'Run audit'}
-          </button>
+          <div className="actions toolbar">
+            {tab === 'Evidence desk' && (
+              <button
+                className="primary"
+                disabled={!d || busy}
+                onClick={() => select('Check my event')}
+              >
+                Check my event
+              </button>
+            )}
+            <button className="primary run" disabled={!d || busy} onClick={audit}>
+              {busy ? <RefreshCw className="spin" size={16} /> : <Play size={16} />}{' '}
+              {busy ? 'Working…' : 'Run audit'}
+            </button>
+          </div>
         </header>
         {err && (
           <div role="alert" className="warn">
@@ -221,7 +268,11 @@ function App() {
           <>
             <div className="caseband">
               <div>
-                <span className="eyebrow">Active case</span>
+                <span className="eyebrow">
+                  {d.official.kind === 'snapshot' && d.listing.kind === 'snapshot'
+                    ? 'Archived observations · ' + (d.official.observed || 'date unavailable')
+                    : 'Active case'}
+                </span>
                 <h2>{title}</h2>
               </div>
               <div className="casemeta">
@@ -236,8 +287,14 @@ function App() {
                 </span>
               </div>
             </div>
-            {tab === 'Sources' ? (
+            {tab === 'Check my event' ? (
+              <CheckEvent act={act} select={select} busy={busy} />
+            ) : tab === 'Sources' ? (
               <Sources data={d} act={act} busy={busy} />
+            ) : tab === 'Sessions' ? (
+              <Sessions data={d} act={act} busy={busy} />
+            ) : tab === 'Operations' ? (
+              <Operations data={d} act={act} busy={busy} />
             ) : tab === 'Agent review' ? (
               <AgentReview
                 review={review}
@@ -260,9 +317,31 @@ function App() {
                     </li>
                   ))}
                 </ol>
+                <Trace steps={d.actionTrace} />
+                {d.audits?.map((run) => (
+                  <details key={run.id}>
+                    <summary>
+                      Audit {new Date(run.at).toLocaleString()} · {run.status}
+                    </summary>
+                    <AuditResult
+                      caseId={d.id}
+                      run={run}
+                      revision={d.revision}
+                      act={act}
+                      busy={busy}
+                    />
+                  </details>
+                ))}
               </section>
             ) : (
               <>
+                <AuditResult
+                  caseId={d.id}
+                  run={d.audits?.at(-1)}
+                  revision={d.revision}
+                  act={act}
+                  busy={busy}
+                />
                 <section className="panel">
                   <div className="sectionhead">
                     <div>
@@ -273,9 +352,11 @@ function App() {
                             f.field.slice(1) +
                             (f.status === 'conflict'
                               ? ' mismatch'
-                              : f.status === 'uncertain'
-                                ? ' needs review'
-                                : ' verified')
+                              : f.status === 'unavailable'
+                                ? ' unable to verify'
+                                : f.status === 'uncertain'
+                                  ? ' needs review'
+                                  : ' verified')
                           : 'Insufficient source details'}
                       </h2>
                     </div>
@@ -340,20 +421,40 @@ function App() {
                       {d.proposal ? 'Prepare fresh correction' : 'Prepare correction'}
                     </button>
                     {d.published && (
-                      <a
-                        className="outline"
-                        href={'/guide/' + d.id}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Open arrival guide <ArrowUpRight size={15} />
-                      </a>
+                      <>
+                        <a
+                          className="outline"
+                          href={'/guide/' + d.id}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open arrival guide <ArrowUpRight size={15} />
+                        </a>
+                        <Share id={d.id} />
+                      </>
                     )}
                   </div>
                   {d.proposal && (
                     <div className="proposal">
                       <span className="eyebrow">Draft · revision {d.proposal.base}</span>
                       <pre>{d.proposal.correction}</pre>
+                      <p>
+                        <strong>Publication targets</strong> · Event-wide arrival guide and calendar
+                        file
+                      </p>
+                      <ul>
+                        {d.proposal.changes?.map((c) => (
+                          <li key={c.field}>
+                            {c.field}: {c.before ?? 'Previously unpublished'} →{' '}
+                            {c.after ?? 'Removed'}
+                          </li>
+                        ))}
+                      </ul>
+                      {d.proposal.observations && (
+                        <small className="hint">
+                          Source observations · {Object.values(d.proposal.observations).join(' · ')}
+                        </small>
+                      )}
                       <p>
                         Affected claims:{' '}
                         {d.proposal.impact.join(', ') || 'none in supplied comparison'}.{' '}
@@ -394,19 +495,7 @@ function App() {
                       {[
                         [PanelTop, 'Attendee guide', proof?.guide],
                         [CalendarDays, 'Calendar file', proof?.calendar],
-                        [
-                          Link2,
-                          'External listing',
-                          !d.sourceFresh
-                            ? 'Unavailable'
-                            : count
-                              ? 'Still conflicts'
-                              : d.findings.some((x) => x.status === 'uncertain')
-                                ? 'Needs review'
-                                : d.listing.kind === 'live'
-                                  ? 'Observed match'
-                                  : 'Supplied text matches',
-                        ],
+                        [Link2, 'External listing', d.externalCheck?.status],
                       ].map(([Icon, name, s]) => (
                         <div key={name}>
                           <Icon size={17} />
@@ -415,6 +504,17 @@ function App() {
                         </div>
                       ))}
                     </div>
+                    <OutputDetails proof={proof} />
+                    <details className="trace">
+                      <summary>External source compared with the approved edition</summary>
+                      <p>{d.externalCheck?.status}</p>
+                      {d.externalCheck?.fields.map((x) => (
+                        <p className="hint" key={x.field}>
+                          {x.field} · Approved: {x.expected} · Observed: {x.observed ?? 'Missing'} ·{' '}
+                          {x.status}
+                        </p>
+                      ))}
+                    </details>
                     <p className="hint">
                       Readback checks the published edition. Run audit to fetch current external
                       evidence. Third-party edits require their publisher.
@@ -439,4 +539,7 @@ function App() {
   );
 }
 const guide = location.pathname.match(/^\/guide\/([a-f0-9-]+)\/?$/);
-createRoot(document.getElementById('root')).render(guide ? <Guide id={guide[1]} /> : <App />);
+const summary = location.pathname.match(/^\/summary\/([a-f0-9-]+)\/?$/);
+createRoot(document.getElementById('root')).render(
+  guide ? <Guide id={guide[1]} /> : summary ? <Summary id={summary[1]} /> : <App />,
+);

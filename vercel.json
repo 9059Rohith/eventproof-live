@@ -16,6 +16,10 @@
     {
       "source": "/guide/:id",
       "destination": "/index.html"
+    },
+    {
+      "source": "/summary/:id",
+      "destination": "/index.html"
     }
   ],
   "headers": [

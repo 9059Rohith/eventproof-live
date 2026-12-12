@@ -590,3 +590,52 @@ footer span:last-child {
     animation: none;
   }
 }
+
+.trace {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.trace summary,
+.panel details summary {
+  cursor: pointer;
+  color: #174e3e;
+  padding: 0.4rem 0;
+}
+.trace pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+.trace li {
+  padding: 0.45rem 0;
+}
+.trace small {
+  display: block;
+}
+.toolbar {
+  flex-shrink: 0;
+}
+.panel fieldset {
+  min-width: 0;
+  border: 1px solid #c4d3ca;
+  border-radius: 0.5rem;
+  padding: 0.8rem;
+}
+.panel :is(input, textarea, select) {
+  max-width: 100%;
+}
+.hint,
+.panel li,
+.panel dd {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .toolbar {
+    flex-shrink: 1;
+    justify-content: flex-end;
+  }
+  .pagehead {
+    flex-wrap: wrap;
+  }
+}

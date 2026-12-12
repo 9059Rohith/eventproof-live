@@ -1,6 +1,7 @@
 """Run against an explicitly selected EventProof instance using isolated guest workspaces."""
 
 import argparse
+from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
 from statistics import median
 from time import perf_counter
@@ -9,6 +10,8 @@ import requests
 p = argparse.ArgumentParser()
 p.add_argument("base")
 base = p.parse_args().base.rstrip("/")
+if urlparse(base).hostname not in {"localhost", "127.0.0.1", "::1"}:
+    p.error("Run fixture-based regression checks against a local instance.")
 s = requests.Session()
 
 

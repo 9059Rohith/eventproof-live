@@ -10,7 +10,7 @@ EventProof helps organizers resolve conflicting event information, publish one a
 
 A venue change can reach the organizer’s page while an older listing or screenshot keeps circulating. An attendee needs a reliable destination. An organizer needs to know which details disagree, which source supports the correction and whether the published result is accurate.
 
-EventProof turns a URL, pasted announcement or English event poster into source-backed claims. Three review agents inspect the evidence, compare fields and explain the next organizer action. Human approval publishes a mobile guide and a calendar edition. Independent reads check both outputs. The organizer sees the status of the external listing separately.
+EventProof turns a URL, pasted announcement or English event poster into source-backed claims. A bounded workflow selects from 24 specialist roles to inspect evidence, resolve identities, compare fields and explain the next organizer action. Each run records which roles executed and which observations they used. Human approval publishes a mobile guide and a calendar edition. Independent reads check both outputs. The organizer sees the external listing’s status and can prepare a handoff for its publisher. A Sessionize schedule can also supply an individual workshop with its own versioned guide, QR and calendar.
 
 ## Live demo route for finalists
 
@@ -29,6 +29,8 @@ The starting example is archived. When checked during release testing, both curr
 - [Live application](https://eventproof-desk-9059.vercel.app)
 - [Public GitHub repository](https://github.com/9059Rohith/eventproof-live)
 - [Existing narrated demo](https://eventproof-desk-9059.vercel.app/demo/)
+- [Three-minute recording script](THREE_MINUTE_SCRIPT.md)
+- [Role matrix](ROLE_MATRIX.md)
 - [Technical and performance evidence](../TESTING_REPORT.md)
 
 The participant briefing specifies giving feedback on two projects for at least two minutes each, receiving two reviews and shipping one fix. Record genuine participant feedback and the change it led to when completing the portal gate.

@@ -1,0 +1,62 @@
+.guide-qr {
+  flex-basis: 100%;
+  margin: 10px 0 0;
+  padding: 16px;
+  background: #f4f8f2;
+  border-radius: 8px;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.guide-qr canvas {
+  max-width: 100%;
+  height: auto !important;
+  background: white;
+}
+.guide-qr figcaption {
+  font-weight: 650;
+}
+.guest .guide-title {
+  margin: 0.25em 0 0.15em;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.15rem, 6.7vw, 3.3rem);
+}
+.guest .actions > a,
+.guest .actions > button,
+.guest .quiet {
+  min-height: 44px;
+}
+.guest .location-lines p,
+.guest .location-lines h2 {
+  margin: 6px 0;
+}
+.guest .consent-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #364d40;
+}
+.guest .consent-choice input {
+  width: auto;
+  margin: 4px 0;
+}
+.guest .session-options select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  font: inherit;
+  padding: 6px;
+  margin-top: 4px;
+}
+.guest .guide-changes {
+  border-inline-start: 3px solid #337452;
+  padding-inline-start: 14px;
+  margin: 14px 0;
+}
+.guest .guide-changes ul {
+  padding-inline-start: 20px;
+  margin: 6px 0;
+}
